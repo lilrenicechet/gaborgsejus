@@ -1,0 +1,1158 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GABOrg SEJUS · Estrutura Organizacional</title>
+<meta name="claude:search" content="Sistema de gestão da estrutura organizacional de uma secretaria estadual: painel, organograma interativo, unidades, quadro de cargos em comissão e funções de confiança (DGA), chefias e valores. A pessoa navega pelo organograma, abre cada unidade e edita dados, DGAs e chefias. Visual azul-marinho com detalhes dourados, caixas coloridas por nível hierárquico.">
+<meta name="theme-color" content="#0f2a4a">
+<style>
+:root{--azul:#0f2a4a;--azul2:#173c66;--ouro:#c08a1e;--fundo:#f3f5f8;--card:#fff;--borda:#dde3ea;--texto:#1e293b;--suave:#64748b;--ok:#15803d;--alerta:#b45309;--erro:#b91c1c;--raio:10px;--sombra:0 1px 2px rgba(15,42,74,.06),0 4px 14px rgba(15,42,74,.06)}
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--texto);background:var(--fundo)}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:var(--azul2)}
+.oculto{display:none!important}
+/* ---------- login ---------- */
+#login{min-height:100%;display:flex;align-items:center;justify-content:center;padding:24px;background:linear-gradient(160deg,#0f2a4a 0%,#173c66 55%,#24507f 100%)}
+.cx-login{background:#fff;border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,.25);width:100%;max-width:400px;padding:30px 30px 24px}
+.marca{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.marca svg{flex:none}
+.marca b{font-size:20px;letter-spacing:.3px;color:var(--azul)}
+.marca small{display:block;color:var(--suave);font-size:12px;line-height:1.3}
+.cx-login h2{font-size:15px;margin:18px 0 12px;color:var(--azul)}
+.campo{display:flex;flex-direction:column;gap:4px;margin-bottom:12px}
+.campo label{font-size:12px;font-weight:600;color:#334155}
+.campo input,.campo select,.campo textarea{border:1px solid var(--borda);border-radius:8px;padding:9px 10px;background:#fff;outline:none;min-width:0}
+.campo textarea{min-height:70px;resize:vertical}
+.campo input:focus,.campo select:focus,.campo textarea:focus{border-color:var(--azul2);box-shadow:0 0 0 3px rgba(23,60,102,.12)}
+.campo input[readonly]{background:#f8fafc;color:var(--suave)}
+.btn{border:1px solid var(--borda);background:#fff;border-radius:8px;padding:8px 13px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;font-weight:500}
+.btn:hover{background:#f1f5f9}.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn.pri{background:var(--azul);border-color:var(--azul);color:#fff}.btn.pri:hover{background:var(--azul2)}
+.btn.ouro{background:var(--ouro);border-color:var(--ouro);color:#fff}
+.btn.perigo{color:var(--erro);border-color:#fecaca}.btn.perigo:hover{background:#fef2f2}
+.btn.peq{padding:4px 9px;font-size:12.5px}.btn.lg{width:100%;justify-content:center;padding:11px}
+.btn.link{border:0;background:none;color:var(--azul2);padding:4px 2px;text-decoration:underline}
+.msg{border-radius:8px;padding:9px 11px;font-size:13px;margin:8px 0}
+.msg.erro{background:#fef2f2;color:var(--erro);border:1px solid #fecaca}
+.msg.info{background:#eff6ff;color:#1e3a8a;border:1px solid #bfdbfe}
+.msg.ok{background:#f0fdf4;color:var(--ok);border:1px solid #bbf7d0}
+.msg.alerta{background:#fffbeb;color:#92400e;border:1px solid #fde68a}
+.chk{display:flex;align-items:center;gap:7px;font-size:13px;margin:4px 0 12px}
+details.cfg{margin-top:14px;font-size:13px;color:var(--suave)}details.cfg summary{cursor:pointer}
+/* ---------- estrutura do app ---------- */
+#app{display:flex;flex-direction:column;min-height:100%}
+header.topo{background:var(--azul);color:#fff;display:flex;align-items:center;gap:14px;padding:0 16px;height:56px;position:sticky;top:0;z-index:30}
+header.topo .marca b{color:#fff;font-size:17px}header.topo .marca small{color:#b8c7da}
+nav.menu{display:flex;gap:2px;overflow-x:auto;flex:1;scrollbar-width:none}
+nav.menu a{color:#d7e2ef;text-decoration:none;padding:8px 11px;border-radius:7px;white-space:nowrap;font-size:13.5px}
+nav.menu a:hover{background:rgba(255,255,255,.08);color:#fff}
+nav.menu a.ativo{background:rgba(255,255,255,.14);color:#fff;font-weight:600;box-shadow:inset 0 -2px 0 var(--ouro)}
+.usuario{display:flex;align-items:center;gap:8px;position:relative;margin-left:auto}
+.avatar{width:32px;height:32px;border-radius:50%;background:var(--ouro);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;cursor:pointer;border:0}
+.menu-u{position:absolute;right:0;top:42px;background:#fff;color:var(--texto);border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.18);min-width:250px;padding:8px;z-index:40}
+.menu-u .cab{padding:8px 10px 10px;border-bottom:1px solid var(--borda);margin-bottom:6px}
+.menu-u .cab small{color:var(--suave)}
+.menu-u button{display:block;width:100%;text-align:left;border:0;background:none;padding:8px 10px;border-radius:7px;cursor:pointer}
+.menu-u button:hover{background:#f1f5f9}
+.faixa-demo{background:#fffbeb;color:#92400e;border-bottom:1px solid #fde68a;padding:6px 16px;font-size:13px;text-align:center}
+.sinc{font-size:12px;color:#b8c7da;white-space:nowrap}
+main{flex:1;padding:18px 20px 40px;max-width:1500px;width:100%;margin:0 auto}
+.titulo{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.titulo h1{font-size:21px;margin:0;color:var(--azul)}
+.titulo p{margin:3px 0 0;color:var(--suave);font-size:13px}
+.acoes{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.card{background:var(--card);border:1px solid var(--borda);border-radius:var(--raio);box-shadow:var(--sombra);padding:16px}
+.card h3{margin:0 0 12px;font-size:14.5px;color:var(--azul)}
+.grade{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(360px,1fr))}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:14px}
+.kpi{background:#fff;border:1px solid var(--borda);border-radius:var(--raio);padding:13px 15px;box-shadow:var(--sombra);border-top:3px solid var(--azul)}
+.kpi small{color:var(--suave);font-size:12px;display:block}
+.kpi b{font-size:24px;color:var(--azul);display:block;margin-top:2px;font-variant-numeric:tabular-nums}
+.kpi span{font-size:12px;color:var(--suave)}
+.barras .lin{display:grid;grid-template-columns:minmax(120px,36%) 1fr auto;gap:10px;align-items:center;padding:5px 0;font-size:13px}
+.barras .trilho{background:#eef2f6;border-radius:5px;height:12px;overflow:hidden}
+.barras .enche{height:100%;border-radius:5px;background:var(--azul2)}
+.barras .val{font-variant-numeric:tabular-nums;color:#334155;font-size:12.5px;text-align:right;min-width:90px}
+.barras .rot{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* ---------- tabelas ---------- */
+.filtros{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;align-items:center}
+.filtros input,.filtros select{border:1px solid var(--borda);border-radius:8px;padding:8px 10px;background:#fff;min-width:0}
+.filtros input[type=search]{flex:1;min-width:220px}
+.tab-wrap{overflow:auto;border:1px solid var(--borda);border-radius:var(--raio);background:#fff;box-shadow:var(--sombra)}
+table.t{border-collapse:collapse;width:100%;font-size:13px}
+table.t th{position:sticky;top:0;background:#f8fafc;text-align:left;font-weight:600;color:#334155;padding:9px 10px;border-bottom:1px solid var(--borda);white-space:nowrap;z-index:1}
+table.t td{padding:8px 10px;border-bottom:1px solid #eef2f6;vertical-align:top}
+table.t tr.clic{cursor:pointer}table.t tr.clic:hover td{background:#f8fafc}
+table.t td.n,table.t th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+table.t tr.grupo td{background:#f1f5f9;font-weight:600;color:var(--azul)}
+table.t tr.total td{background:#f8fafc;font-weight:700;border-top:2px solid var(--borda)}
+table.t input,table.t select{border:1px solid var(--borda);border-radius:6px;padding:5px 7px;width:100%;background:#fff}
+table.t input.num{text-align:right;max-width:110px}
+table.t select{min-width:96px}
+.tag{display:inline-block;border-radius:999px;padding:1px 8px;font-size:11.5px;font-weight:600;background:#eef2f6;color:#334155;white-space:nowrap}
+.tag.ok{background:#dcfce7;color:#166534}.tag.alerta{background:#fef3c7;color:#92400e}.tag.erro{background:#fee2e2;color:#991b1b}.tag.azul{background:#dbeafe;color:#1e3a8a}
+.sub{color:var(--suave);font-size:12px}
+.vazio{padding:28px;text-align:center;color:var(--suave)}
+/* ---------- organograma ---------- */
+.org-barra{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.org-barra select,.org-barra input{border:1px solid var(--borda);border-radius:8px;padding:7px 9px;background:#fff;max-width:min(380px,100%)}
+.org-palco{background:#fff;border:1px solid var(--borda);border-radius:var(--raio);box-shadow:var(--sombra);overflow:auto;height:calc(100vh - 200px);min-height:420px;position:relative;cursor:grab}
+.org-palco.arrastando{cursor:grabbing;user-select:none}
+.org{display:inline-block;min-width:100%;padding:24px 30px 60px}
+.org ul{padding-top:20px;position:relative;display:flex;justify-content:center;justify-content:safe center;margin:0;padding-left:0}
+.org>ul{padding-top:0}
+.org li{list-style:none;position:relative;padding:20px 5px 0;display:flex;flex-direction:column;align-items:center;align-items:safe center;flex:none}
+.org>ul>li{padding-top:0}
+.org li::before,.org li::after{content:'';position:absolute;top:0;right:50%;border-top:2px solid #9fb0c4;width:50%;height:20px}
+.org li::after{right:auto;left:50%;border-left:2px solid #9fb0c4}
+.org li:only-child::before,.org li:only-child::after{display:none}
+.org li:only-child{padding-top:0}
+.org li:first-child::before,.org li:last-child::after{border:0 none}
+.org li:last-child::before{border-right:2px solid #9fb0c4;border-radius:0 6px 0 0}
+.org li:first-child::after{border-radius:6px 0 0 0}
+.org ul ul::before{content:'';position:absolute;top:0;left:50%;border-left:2px solid #9fb0c4;height:20px}
+.org>ul>li::before,.org>ul>li::after{display:none}
+.no{width:200px;background:#fff;border:1px solid #cfd8e3;border-radius:9px;box-shadow:0 1px 3px rgba(15,42,74,.08);cursor:pointer;position:relative;text-align:left;overflow:hidden;transition:box-shadow .15s,transform .15s}
+.no:hover{box-shadow:0 4px 14px rgba(15,42,74,.16);transform:translateY(-1px)}
+.no .faixa{height:5px}
+.no .corpo{padding:7px 9px 8px}
+.no .tp{font-size:10.5px;text-transform:uppercase;letter-spacing:.4px;color:var(--suave);font-weight:700;display:flex;justify-content:space-between;gap:4px}
+.no .nm{font-size:12.5px;font-weight:600;color:#0f172a;line-height:1.25;margin-top:2px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.no .rd{display:flex;gap:4px;flex-wrap:wrap;margin-top:6px;align-items:center}
+.no .tit{font-size:11px;color:#334155;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.no .pill{font-size:10.5px;border-radius:5px;padding:1px 5px;background:#f1f5f9;color:#334155;font-weight:600}
+.no .pill.c{background:#e0e7ff;color:#3730a3}.no .pill.f{background:#dcfce7;color:#166534}
+.no.raiz{width:250px}.no.raiz .nm{font-size:14px}
+.no.achado{outline:3px solid var(--ouro);outline-offset:2px}
+.no.extinto{opacity:.55}.no.extinto .nm{text-decoration:line-through}
+.no .abre{position:absolute;bottom:-1px;right:-1px;border:1px solid #cfd8e3;background:#f8fafc;border-radius:8px 0 8px 0;font-size:11px;padding:1px 7px;cursor:pointer;color:var(--azul2);font-weight:700}
+.no .abre:hover{background:#e2e8f0}
+.org ul.painel{display:block;padding:20px 0 0}
+.org ul.painel>li{padding:0}
+.org ul.painel>li::before,.org ul.painel>li::after{display:none}
+.caixa-grupo{border:1.5px dashed #b6c3d3;border-radius:12px;padding:10px;background:#fafbfd;max-width:1500px}
+.caixa-grupo .gt:not(:first-child){margin-top:14px;padding-top:10px;border-top:1px solid #e2e8f0}
+.caixa-grupo .gt{font-size:11.5px;font-weight:700;color:var(--azul2);text-transform:uppercase;letter-spacing:.4px;margin:4px 4px 8px}
+.caixa-grupo .itens{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:flex-start}
+.caixa-grupo .itens.pilha{flex-direction:column;align-items:center;gap:7px}
+.caixa-grupo .itens>.sub-arvore{display:flex;flex-direction:column;align-items:center;align-items:safe center}
+.caixa-grupo .itens>.sub-arvore>ul{padding-top:16px}
+.caixa-grupo .itens>.sub-arvore>ul::before{height:16px}
+.legenda{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:#334155;margin-top:10px}
+.legenda i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-2px}
+/* ---------- gaveta e modal ---------- */
+.veu{position:fixed;inset:0;background:rgba(15,23,42,.38);z-index:50}
+.gaveta{position:fixed;top:0;right:0;bottom:0;width:min(760px,100%);background:#fff;z-index:51;display:flex;flex-direction:column;box-shadow:-10px 0 40px rgba(0,0,0,.2)}
+.gaveta .gcab{padding:16px 18px 0;border-bottom:1px solid var(--borda)}
+.gaveta .gcab h2{margin:4px 0 6px;font-size:17px;color:var(--azul);line-height:1.3}
+.gaveta .gcorpo{flex:1;overflow:auto;padding:16px 18px}
+.gaveta .grod{padding:12px 18px;border-top:1px solid var(--borda);display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+.abas{display:flex;gap:2px;overflow-x:auto;margin-top:8px}
+.abas button{border:0;background:none;padding:9px 12px;cursor:pointer;color:var(--suave);border-bottom:2px solid transparent;white-space:nowrap;font-weight:500}
+.abas button.ativo{color:var(--azul);border-bottom-color:var(--ouro);font-weight:600}
+.form2{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.form2 .larga{grid-column:1/-1}
+.form2>*{min-width:0}
+.campo input,.campo select,.campo textarea{width:100%}
+.modal{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);background:#fff;border-radius:14px;z-index:61;width:min(560px,calc(100% - 24px));max-height:calc(100% - 40px);overflow:auto;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.modal .mcab{padding:16px 18px 6px;font-weight:700;color:var(--azul);font-size:16px}
+.modal .mcorpo{padding:6px 18px 8px}
+.modal .mrod{padding:12px 18px 16px;display:flex;justify-content:flex-end;gap:8px}
+.veu.m{z-index:60}
+.senha-prov{font:600 20px/1.2 ui-monospace,Consolas,monospace;background:#f1f5f9;border-radius:8px;padding:12px;text-align:center;letter-spacing:1px;user-select:all}
+#avisos{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);z-index:80;display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none}
+.aviso{background:#0f172a;color:#fff;border-radius:9px;padding:10px 16px;font-size:13.5px;box-shadow:0 8px 24px rgba(0,0,0,.25);max-width:560px}
+.aviso.erro{background:var(--erro)}.aviso.ok{background:#166534}
+.carregando{display:flex;align-items:center;justify-content:center;gap:10px;padding:60px;color:var(--suave)}
+.giro{width:20px;height:20px;border:3px solid #cbd5e1;border-top-color:var(--azul);border-radius:50%;animation:g 1s linear infinite}
+@keyframes g{to{transform:rotate(360deg)}}
+.lista-hist{list-style:none;margin:0;padding:0}
+.lista-hist li{padding:9px 0;border-bottom:1px solid #eef2f6;font-size:13px}
+.lista-hist li small{color:var(--suave);display:block}
+.sel-secao{display:grid;grid-template-columns:1fr 150px;gap:6px 10px;align-items:center;font-size:13px}
+@media (max-width:760px){
+  header.topo{height:auto;flex-wrap:wrap;padding:8px 12px;gap:8px}
+  nav.menu{order:3;flex-basis:100%}
+  .sinc{display:none}
+  main{padding:14px 12px 30px}
+  .form2{grid-template-columns:1fr}
+  .org-palco{height:calc(100vh - 230px)}
+}
+@media print{
+  header.topo,.faixa-demo,.org-barra,.titulo .acoes,#avisos{display:none!important}
+  body{background:#fff}main{padding:0;max-width:none}
+  .org-palco{height:auto;overflow:visible;border:0;box-shadow:none}
+  .no{box-shadow:none;break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<div id="login">
+  <div class="cx-login">
+    <div class="marca">
+      <svg width="44" height="44" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#0f2a4a"/><path d="M32 12v40M20 52h24M14 22h36" stroke="#c08a1e" stroke-width="3.5" stroke-linecap="round"/><path d="M14 22l-7 14h14zM50 22l-7 14h14z" fill="none" stroke="#fff" stroke-width="2.6" stroke-linejoin="round"/><path d="M7 36a7 4 0 0 0 14 0M43 36a7 4 0 0 0 14 0" fill="#fff"/></svg>
+      <div><b>GABOrg SEJUS</b><small>Estrutura organizacional · Secretaria de Estado de Justiça de Mato Grosso</small></div>
+    </div>
+    <div id="l-entrar">
+      <h2>Entrar</h2>
+      <form id="f-login" autocomplete="on">
+        <div class="campo"><label for="l-usuario">Usuário ou e-mail</label><input id="l-usuario" autocomplete="username" required></div>
+        <div class="campo"><label for="l-senha">Senha</label><input id="l-senha" type="password" autocomplete="current-password" required></div>
+        <label class="chk"><input type="checkbox" id="l-lembrar"> Manter conectado neste aparelho (30 dias)</label>
+        <div id="l-msg"></div>
+        <button class="btn pri lg" type="submit" id="l-botao">Entrar</button>
+      </form>
+      <button class="btn lg" style="margin-top:10px" id="l-demo" type="button">Ver demonstração (sem planilha)</button>
+      <details class="cfg"><summary>Endereço do Apps Script</summary>
+        <div class="campo" style="margin-top:8px"><label for="l-url">Endereço /exec do App da Web</label><input id="l-url" placeholder="https://script.google.com/macros/s/.../exec"></div>
+        <button class="btn peq" type="button" id="l-testar">Testar conexão</button> <span id="l-teste" class="sub"></span>
+      </details>
+    </div>
+    <div id="l-troca" class="oculto">
+      <h2>Defina uma nova senha</h2>
+      <p class="sub" style="margin-top:-6px">É o seu primeiro acesso ou a senha foi redefinida. Use pelo menos 8 caracteres, com letras e números.</p>
+      <form id="f-troca">
+        <div class="campo"><label for="t-atual">Senha atual (provisória)</label><input id="t-atual" type="password" autocomplete="current-password" required></div>
+        <div class="campo"><label for="t-nova">Nova senha</label><input id="t-nova" type="password" autocomplete="new-password" required></div>
+        <div class="campo"><label for="t-conf">Repita a nova senha</label><input id="t-conf" type="password" autocomplete="new-password" required></div>
+        <div id="t-msg"></div>
+        <button class="btn pri lg" type="submit">Salvar e entrar</button>
+        <button class="btn link" type="button" id="t-sair">Voltar</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<div id="app" class="oculto">
+  <header class="topo">
+    <div class="marca">
+      <svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#173c66"/><path d="M32 12v40M20 52h24M14 22h36" stroke="#c08a1e" stroke-width="4" stroke-linecap="round"/><path d="M14 22l-7 14h14zM50 22l-7 14h14z" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></svg>
+      <div><b>GABOrg SEJUS</b><small>Decreto nº 2.302/2026</small></div>
+    </div>
+    <nav class="menu" id="menu"></nav>
+    <span class="sinc" id="sinc"></span>
+    <div class="usuario">
+      <button class="avatar" id="avatar" title="Conta"></button>
+      <div class="menu-u oculto" id="menu-u"></div>
+    </div>
+  </header>
+  <div class="faixa-demo oculto" id="faixa-demo">Modo demonstração: os dados são os do Decreto nº 2.302/2026 e as alterações ficam só nesta aba do navegador (nada é gravado na planilha).</div>
+  <main id="tela"></main>
+</div>
+<div id="camada"></div>
+<div id="avisos"></div>
+
+<script>
+'use strict';
+/* =====================================================================
+ * GABOrg SEJUS · front-end
+ * Secretaria de Estado de Justiça de Mato Grosso · Decreto nº 2.302, de 26/10/2026
+ * Os dados ficam na planilha (Google Planilhas + Apps Script, arquivo Codigo.gs).
+ * ===================================================================== */
+const VERSAO_APP = '1.0.0';
+const URL_PADRAO = 'https://script.google.com/macros/s/AKfycbwkD89gnx-HdmazJJG9J0tKMmVjG2HIn0hTWAVLbOdOSYa7S026M0sNaW7C0IlSUK9j1Q/exec'; // cole aqui o endereço /exec do Apps Script para não precisar informá-lo na tela de entrada
+const SEED = {"setores":[{"id":"s001","item":"I.1","nome":"Conselho Penitenciário do Estado","sigla":"CONPEN","tipo":"Conselho","nivel":"Decisão Colegiada","grupo":"","paiId":"s003","ordem":"1","status":"Ativo"},{"id":"s002","item":"I.2","nome":"Conselho Estadual de Políticas sobre Drogas","sigla":"CONESD-MT","tipo":"Conselho","nivel":"Decisão Colegiada","grupo":"","paiId":"s003","ordem":"2","status":"Ativo"},{"id":"s003","item":"II.1","nome":"Gabinete do Secretário de Estado de Justiça","sigla":"","tipo":"Gabinete","nivel":"Direção Superior","grupo":"","paiId":"","ordem":"3","status":"Ativo"},{"id":"s004","item":"II.1.1","nome":"Gabinete do Secretário Adjunto de Administração Penitenciária","sigla":"","tipo":"Gabinete","nivel":"Direção Superior","grupo":"","paiId":"s003","ordem":"4","status":"Ativo"},{"id":"s005","item":"II.1.2","nome":"Gabinete do Secretário Adjunto do Sistema Socioeducativo e Política sobre Drogas","sigla":"","tipo":"Gabinete","nivel":"Direção Superior","grupo":"","paiId":"s003","ordem":"5","status":"Ativo"},{"id":"s006","item":"II.1.3","nome":"Gabinete do Secretário Adjunto de Administração Sistêmica","sigla":"","tipo":"Gabinete","nivel":"Direção Superior","grupo":"","paiId":"s003","ordem":"6","status":"Ativo"},{"id":"s007","item":"II.1.4","nome":"Gabinete do Secretário Adjunto Corregedor-Geral da SEJUS","sigla":"","tipo":"Gabinete","nivel":"Direção Superior","grupo":"","paiId":"s003","ordem":"7","status":"Ativo"},{"id":"s008","item":"II.1.5","nome":"Gabinete do Secretário Adjunto de Inteligência","sigla":"","tipo":"Gabinete","nivel":"Direção Superior","grupo":"","paiId":"s003","ordem":"8","status":"Ativo"},{"id":"s009","item":"III.1","nome":"Núcleo de Gestão Estratégica para Resultados","sigla":"NGER","tipo":"Núcleo","nivel":"Apoio Estratégico e Especializado","grupo":"","paiId":"s003","ordem":"9","status":"Ativo"},{"id":"s010","item":"III.2","nome":"Unidade Setorial de Controle Interno","sigla":"UNISECI","tipo":"Unidade","nivel":"Apoio Estratégico e Especializado","grupo":"","paiId":"s003","ordem":"10","status":"Ativo"},{"id":"s011","item":"III.3","nome":"Comissão de Ética","sigla":"","tipo":"Comissão","nivel":"Apoio Estratégico e Especializado","grupo":"","paiId":"s003","ordem":"11","status":"Ativo"},{"id":"s012","item":"III.4","nome":"Ouvidoria Setorial","sigla":"","tipo":"Ouvidoria","nivel":"Apoio Estratégico e Especializado","grupo":"","paiId":"s003","ordem":"12","status":"Ativo"},{"id":"s013","item":"III.5","nome":"Unidade Setorial da PGE","sigla":"","tipo":"Unidade","nivel":"Apoio Estratégico e Especializado","grupo":"","paiId":"s003","ordem":"13","status":"Ativo"},{"id":"s014","item":"III.6","nome":"Núcleo de Movimentação Penal","sigla":"","tipo":"Núcleo","nivel":"Apoio Estratégico e Especializado","grupo":"","paiId":"s004","ordem":"14","status":"Ativo"},{"id":"s015","item":"IV.1","nome":"Gabinete de Direção","sigla":"","tipo":"Gabinete","nivel":"Assessoramento Superior","grupo":"","paiId":"s003","ordem":"15","status":"Ativo"},{"id":"s016","item":"IV.2","nome":"Unidade de Assessoria","sigla":"","tipo":"Unidade","nivel":"Assessoramento Superior","grupo":"","paiId":"s003","ordem":"16","status":"Ativo"},{"id":"s017","item":"V.1","nome":"Superintendência Administrativa","sigla":"","tipo":"Superintendência","nivel":"Administração Sistêmica","grupo":"","paiId":"s006","ordem":"17","status":"Ativo"},{"id":"s018","item":"V.1.1","nome":"Coordenadoria de Patrimônio e Serviços","sigla":"","tipo":"Coordenadoria","nivel":"Administração Sistêmica","grupo":"","paiId":"s017","ordem":"18","status":"Ativo"},{"id":"s019","item":"V.1.1.1","nome":"Gerência de Serviços","sigla":"","tipo":"Gerência","nivel":"Administração Sistêmica","grupo":"","paiId":"s018","ordem":"19","status":"Ativo"},{"id":"s020","item":"V.1.1.2","nome":"Núcleo de Protocolo","sigla":"","tipo":"Núcleo","nivel":"Administração Sistêmica","grupo":"","paiId":"s018","ordem":"20","status":"Ativo"},{"id":"s021","item":"V.1.2","nome":"Coordenadoria de Transportes","sigla":"","tipo":"Coordenadoria","nivel":"Administração Sistêmica","grupo":"","paiId":"s017","ordem":"21","status":"Ativo"},{"id":"s022","item":"V.1.3","nome":"Coordenadoria de Tecnologia da Informação","sigla":"","tipo":"Coordenadoria","nivel":"Administração Sistêmica","grupo":"","paiId":"s017","ordem":"22","status":"Ativo"},{"id":"s023","item":"V.2","nome":"Superintendência de Gestão de Pessoas","sigla":"","tipo":"Superintendência","nivel":"Administração Sistêmica","grupo":"","paiId":"s006","ordem":"23","status":"Ativo"},{"id":"s024","item":"V.2.1","nome":"Coordenadoria de Aplicação, Desenvolvimento, Saúde e Segurança","sigla":"","tipo":"Coordenadoria","nivel":"Administração Sistêmica","grupo":"","paiId":"s023","ordem":"24","status":"Ativo"},{"id":"s025","item":"V.2.1.1","nome":"Gerência de Aplicação e Desenvolvimento","sigla":"","tipo":"Gerência","nivel":"Administração Sistêmica","grupo":"","paiId":"s024","ordem":"25","status":"Ativo"},{"id":"s026","item":"V.2.1.2","nome":"Gerência de Saúde e Segurança","sigla":"","tipo":"Gerência","nivel":"Administração Sistêmica","grupo":"","paiId":"s024","ordem":"26","status":"Ativo"},{"id":"s027","item":"V.2.2","nome":"Coordenadoria de Provimento e Monitoramento","sigla":"","tipo":"Coordenadoria","nivel":"Administração Sistêmica","grupo":"","paiId":"s023","ordem":"27","status":"Ativo"},{"id":"s028","item":"V.2.3","nome":"Coordenadoria de Folha de Pagamento","sigla":"","tipo":"Coordenadoria","nivel":"Administração Sistêmica","grupo":"","paiId":"s023","ordem":"28","status":"Ativo"},{"id":"s029","item":"V.3","nome":"Superintendência de Aquisições e Contratos","sigla":"","tipo":"Superintendência","nivel":"Administração Sistêmica","grupo":"","paiId":"s006","ordem":"29","status":"Ativo"},{"id":"s030","item":"V.3.1","nome":"Coordenadoria de Aquisições","sigla":"","tipo":"Coordenadoria","nivel":"Administração Sistêmica","grupo":"","paiId":"s029","ordem":"30","status":"Ativo"},{"id":"s031","item":"V.3.1.1","nome":"Gerência de Análise de Preço e Termo de Referência","sigla":"","tipo":"Gerência","nivel":"Administração Sistêmica","grupo":"","paiId":"s030","ordem":"31","status":"Ativo"},{"id":"s032","item":"V.3.2","nome":"Coordenadoria de Contratos","sigla":"","tipo":"Coordenadoria","nivel":"Administração Sistêmica","grupo":"","paiId":"s029","ordem":"32","status":"Ativo"},{"id":"s033","item":"V.4","nome":"Superintendência Financeira","sigla":"","tipo":"Superintendência","nivel":"Administração Sistêmica","grupo":"","paiId":"s006","ordem":"33","status":"Ativo"},{"id":"s034","item":"V.4.1","nome":"Coordenadoria de Orçamento e Convênios","sigla":"","tipo":"Coordenadoria","nivel":"Administração Sistêmica","grupo":"","paiId":"s033","ordem":"34","status":"Ativo"},{"id":"s035","item":"V.4.1.1","nome":"Gerência de Orçamento","sigla":"","tipo":"Gerência","nivel":"Administração Sistêmica","grupo":"","paiId":"s034","ordem":"35","status":"Ativo"},{"id":"s036","item":"V.4.1.2","nome":"Gerência de Convênios","sigla":"","tipo":"Gerência","nivel":"Administração Sistêmica","grupo":"","paiId":"s034","ordem":"36","status":"Ativo"},{"id":"s037","item":"V.4.2","nome":"Coordenadoria Financeira","sigla":"","tipo":"Coordenadoria","nivel":"Administração Sistêmica","grupo":"","paiId":"s033","ordem":"37","status":"Ativo"},{"id":"s038","item":"V.4.2.1","nome":"Gerência de Execução Financeira","sigla":"","tipo":"Gerência","nivel":"Administração Sistêmica","grupo":"","paiId":"s037","ordem":"38","status":"Ativo"},{"id":"s039","item":"V.4.2.2","nome":"Gerência de Conformidade","sigla":"","tipo":"Gerência","nivel":"Administração Sistêmica","grupo":"","paiId":"s037","ordem":"39","status":"Ativo"},{"id":"s040","item":"V.4.3","nome":"Coordenadoria Contábil","sigla":"","tipo":"Coordenadoria","nivel":"Administração Sistêmica","grupo":"","paiId":"s033","ordem":"40","status":"Ativo"},{"id":"s041","item":"V.5","nome":"Superintendência de Obras e Engenharia","sigla":"","tipo":"Superintendência","nivel":"Administração Sistêmica","grupo":"","paiId":"s006","ordem":"41","status":"Ativo"},{"id":"s042","item":"V.5.1","nome":"Coordenadoria de Infraestrutura e Serviços de Engenharia","sigla":"","tipo":"Coordenadoria","nivel":"Administração Sistêmica","grupo":"","paiId":"s041","ordem":"42","status":"Ativo"},{"id":"s043","item":"VI.1","nome":"Superintendência Regional Leste do Sistema Penitenciário","sigla":"","tipo":"Superintendência","nivel":"Execução Programática","grupo":"","paiId":"s004","ordem":"43","status":"Ativo"},{"id":"s044","item":"VI.1.1","nome":"Coordenadoria de Custódia e Escolta Metropolitana","sigla":"","tipo":"Coordenadoria","nivel":"Execução Programática","grupo":"","paiId":"s043","ordem":"44","status":"Ativo"},{"id":"s045","item":"VI.2","nome":"Superintendência Regional Oeste do Sistema Penitenciário","sigla":"","tipo":"Superintendência","nivel":"Execução Programática","grupo":"","paiId":"s004","ordem":"45","status":"Ativo"},{"id":"s046","item":"VI.3","nome":"Superintendência de Política Penitenciária","sigla":"","tipo":"Superintendência","nivel":"Execução Programática","grupo":"","paiId":"s004","ordem":"46","status":"Ativo"},{"id":"s047","item":"VI.3.1","nome":"Coordenadoria de Saúde Penitenciária","sigla":"","tipo":"Coordenadoria","nivel":"Execução Programática","grupo":"","paiId":"s046","ordem":"47","status":"Ativo"},{"id":"s048","item":"VI.3.2","nome":"Coordenadoria de Educação, Trabalho e Alternativas Penais","sigla":"","tipo":"Coordenadoria","nivel":"Execução Programática","grupo":"","paiId":"s046","ordem":"48","status":"Ativo"},{"id":"s049","item":"VI.3.2.1","nome":"Gerência de Alternativas Penais","sigla":"","tipo":"Gerência","nivel":"Execução Programática","grupo":"","paiId":"s048","ordem":"49","status":"Ativo"},{"id":"s050","item":"VI.3.2.2","nome":"Núcleo de Trabalho do Sistema Penitenciário","sigla":"","tipo":"Núcleo","nivel":"Execução Programática","grupo":"","paiId":"s048","ordem":"50","status":"Ativo"},{"id":"s051","item":"VI.3.2.3","nome":"Núcleo de Educação do Sistema Penitenciário","sigla":"","tipo":"Núcleo","nivel":"Execução Programática","grupo":"","paiId":"s048","ordem":"51","status":"Ativo"},{"id":"s052","item":"VI.4","nome":"Coordenadoria de Ensino e Aperfeiçoamento do Servidor Penitenciário","sigla":"","tipo":"Coordenadoria","nivel":"Execução Programática","grupo":"","paiId":"s004","ordem":"52","status":"Ativo"},{"id":"s053","item":"VI.5","nome":"Coordenadoria de Armas e Logística Penitenciária","sigla":"","tipo":"Coordenadoria","nivel":"Execução Programática","grupo":"","paiId":"s004","ordem":"53","status":"Ativo"},{"id":"s054","item":"VI.6","nome":"Gerência do Grupo de Intervenção Rápida","sigla":"","tipo":"Gerência","nivel":"Execução Programática","grupo":"","paiId":"s004","ordem":"54","status":"Ativo"},{"id":"s055","item":"VI.7","nome":"Gerência de Serviços de Operações Especiais","sigla":"","tipo":"Gerência","nivel":"Execução Programática","grupo":"","paiId":"s004","ordem":"55","status":"Ativo"},{"id":"s056","item":"VI.8","nome":"Gerência de Operações com Cães","sigla":"","tipo":"Gerência","nivel":"Execução Programática","grupo":"","paiId":"s004","ordem":"56","status":"Ativo"},{"id":"s057","item":"VI.9","nome":"Coordenadoria de Monitoramento Eletrônico de Pessoas","sigla":"","tipo":"Coordenadoria","nivel":"Execução Programática","grupo":"","paiId":"s004","ordem":"57","status":"Ativo"},{"id":"s058","item":"VI.10","nome":"Coordenadoria de Serviços de Alimentação","sigla":"","tipo":"Coordenadoria","nivel":"Execução Programática","grupo":"","paiId":"s004","ordem":"58","status":"Ativo"},{"id":"s059","item":"VI.10.1","nome":"Gerência de Nutrição e Mapa de Alimentação","sigla":"","tipo":"Gerência","nivel":"Execução Programática","grupo":"","paiId":"s058","ordem":"59","status":"Ativo"},{"id":"s060","item":"VI.11","nome":"Superintendência de Administração Socioeducativa","sigla":"","tipo":"Superintendência","nivel":"Execução Programática","grupo":"","paiId":"s005","ordem":"60","status":"Ativo"},{"id":"s061","item":"VI.11.1","nome":"Coordenadoria de Atendimento Socioeducativo","sigla":"","tipo":"Coordenadoria","nivel":"Execução Programática","grupo":"","paiId":"s060","ordem":"61","status":"Ativo"},{"id":"s062","item":"VI.11.2","nome":"Coordenadoria de Segurança Socioeducativa","sigla":"","tipo":"Coordenadoria","nivel":"Execução Programática","grupo":"","paiId":"s060","ordem":"62","status":"Ativo"},{"id":"s063","item":"VI.11.2.1","nome":"Gerência de Operações Socioeducativas Especializadas","sigla":"","tipo":"Gerência","nivel":"Execução Programática","grupo":"","paiId":"s062","ordem":"63","status":"Ativo"},{"id":"s064","item":"VI.11.2.2","nome":"Núcleo de Central de Vagas","sigla":"","tipo":"Núcleo","nivel":"Execução Programática","grupo":"","paiId":"s062","ordem":"64","status":"Ativo"},{"id":"s065","item":"VI.11.3","nome":"Núcleo de Práticas Socioeducativas","sigla":"","tipo":"Núcleo","nivel":"Execução Programática","grupo":"","paiId":"s060","ordem":"65","status":"Ativo"},{"id":"s066","item":"VI.11.4","nome":"Núcleo de Controle de Ambientes Socioeducativos","sigla":"","tipo":"Núcleo","nivel":"Execução Programática","grupo":"","paiId":"s060","ordem":"66","status":"Ativo"},{"id":"s067","item":"VI.12","nome":"Coordenadoria de Ensino e Aperfeiçoamento do Servidor Socioeducativo","sigla":"","tipo":"Coordenadoria","nivel":"Execução Programática","grupo":"","paiId":"s005","ordem":"67","status":"Ativo"},{"id":"s068","item":"VI.13","nome":"Coordenadoria de Gestão de Ativos","sigla":"","tipo":"Coordenadoria","nivel":"Execução Programática","grupo":"","paiId":"s005","ordem":"68","status":"Ativo"},{"id":"s069","item":"VI.14","nome":"Gerência de Política sobre Drogas","sigla":"","tipo":"Gerência","nivel":"Execução Programática","grupo":"","paiId":"s005","ordem":"69","status":"Ativo"},{"id":"s070","item":"VI.15","nome":"Coordenadoria de Inteligência","sigla":"","tipo":"Coordenadoria","nivel":"Execução Programática","grupo":"","paiId":"s008","ordem":"70","status":"Ativo"},{"id":"s071","item":"VI.15.1","nome":"Gerência de Inteligência Penitenciária","sigla":"","tipo":"Gerência","nivel":"Execução Programática","grupo":"","paiId":"s070","ordem":"71","status":"Ativo"},{"id":"s072","item":"VI.15.2","nome":"Gerência de Contrainteligência Penitenciária","sigla":"","tipo":"Gerência","nivel":"Execução Programática","grupo":"","paiId":"s070","ordem":"72","status":"Ativo"},{"id":"s073","item":"VI.15.3","nome":"Gerência de Inteligência Socioeducativa","sigla":"","tipo":"Gerência","nivel":"Execução Programática","grupo":"","paiId":"s070","ordem":"73","status":"Ativo"},{"id":"s074","item":"VI.15.4","nome":"Gerência de Contrainteligência Socioeducativa","sigla":"","tipo":"Gerência","nivel":"Execução Programática","grupo":"","paiId":"s070","ordem":"74","status":"Ativo"},{"id":"s075","item":"VI.16","nome":"Coordenadoria de Correição do Sistema Penitenciário","sigla":"","tipo":"Coordenadoria","nivel":"Execução Programática","grupo":"","paiId":"s007","ordem":"75","status":"Ativo"},{"id":"s076","item":"VI.17","nome":"Coordenadoria de Correição do Sistema Socioeducativo","sigla":"","tipo":"Coordenadoria","nivel":"Execução Programática","grupo":"","paiId":"s007","ordem":"76","status":"Ativo"},{"id":"s077","item":"VI.18","nome":"Gerência de Procedimento Administrativo de Pessoas Privadas de Liberdade","sigla":"","tipo":"Gerência","nivel":"Execução Programática","grupo":"","paiId":"s007","ordem":"77","status":"Ativo"},{"id":"s078","item":"VII.SE.1","nome":"Diretoria do Centro de Atendimento Socioeducativo Masculino de Barra do Garças","sigla":"","tipo":"Diretoria","nivel":"Administração Regionalizada e Desconcentrada","grupo":"Centro de Atendimento Socioeducativo - Nível II","paiId":"s005","ordem":"78","status":"Ativo"},{"id":"s079","item":"VII.SE.1.1","nome":"Subdiretoria do Centro de Atendimento Socioeducativo Masculino de Barra do Garças","sigla":"","tipo":"Subdiretoria","nivel":"Administração Regionalizada e Desconcentrada","grupo":"Centro de Atendimento Socioeducativo - Nível II","paiId":"s078","ordem":"79","status":"Ativo"},{"id":"s080","item":"VII.SE.2","nome":"Diretoria do Centro de Atendimento Socioeducativo Masculino de Cuiabá","sigla":"","tipo":"Diretoria","nivel":"Administração Regionalizada e Desconcentrada","grupo":"Centro de Atendimento Socioeducativo - Nível II","paiId":"s005","ordem":"80","status":"Ativo"},{"id":"s081","item":"VII.SE.2.1","nome":"Subdiretoria do Centro de Atendimento Socioeducativo Masculino de Cuiabá","sigla":"","tipo":"Subdiretoria","nivel":"Administração Regionalizada e Desconcentrada","grupo":"Centro de Atendimento Socioeducativo - Nível II","paiId":"s080","ordem":"81","status":"Ativo"},{"id":"s082","item":"VII.SE.3","nome":"Diretoria do Centro de Atendimento Socioeducativo Masculino de Rondonópolis","sigla":"","tipo":"Diretoria","nivel":"Administração Regionalizada e Desconcentrada","grupo":"Centro de Atendimento Socioeducativo - Nível II","paiId":"s005","ordem":"82","status":"Ativo"},{"id":"s083","item":"VII.SE.3.1","nome":"Subdiretoria do Centro de Atendimento Socioeducativo Masculino de Rondonópolis","sigla":"","tipo":"Subdiretoria","nivel":"Administração Regionalizada e Desconcentrada","grupo":"Centro de Atendimento Socioeducativo - Nível II","paiId":"s082","ordem":"83","status":"Ativo"},{"id":"s084","item":"VII.SE.4","nome":"Diretoria do Centro de Atendimento Socioeducativo Masculino de Sinop","sigla":"","tipo":"Diretoria","nivel":"Administração Regionalizada e Desconcentrada","grupo":"Centro de Atendimento Socioeducativo - Nível II","paiId":"s005","ordem":"84","status":"Ativo"},{"id":"s085","item":"VII.SE.4.1","nome":"Subdiretoria do Centro de Atendimento Socioeducativo Masculino de Sinop","sigla":"","tipo":"Subdiretoria","nivel":"Administração Regionalizada e Desconcentrada","grupo":"Centro de Atendimento Socioeducativo - Nível II","paiId":"s084","ordem":"85","status":"Ativo"},{"id":"s086","item":"VII.SE.5","nome":"Diretoria do Centro de Atendimento Socioeducativo Masculino de Cáceres","sigla":"","tipo":"Diretoria","nivel":"Administração Regionalizada e Desconcentrada","grupo":"Centro de Atendimento Socioeducativo - Nível III","paiId":"s005","ordem":"86","status":"Ativo"},{"id":"s087","item":"VII.SE.6","nome":"Diretoria do Centro de Atendimento Socioeducativo Feminino de Cuiabá","sigla":"","tipo":"Diretoria","nivel":"Administração Regionalizada e Desconcentrada","grupo":"Centro de Atendimento Socioeducativo - Nível III","paiId":"s005","ordem":"87","status":"Ativo"},{"id":"s088","item":"VII.SE.7","nome":"Diretoria da Casa de Semiliberdade Masculina de Cuiabá","sigla":"","tipo":"Diretoria","nivel":"Administração Regionalizada e Desconcentrada","grupo":"Centro de Atendimento Socioeducativo - Nível III","paiId":"s005","ordem":"88","status":"Ativo"},{"id":"s089","item":"VII.SE.8","nome":"Diretoria da Casa de Semiliberdade Masculina de Lucas do Rio Verde","sigla":"","tipo":"Diretoria","nivel":"Administração Regionalizada e Desconcentrada","grupo":"Centro de Atendimento Socioeducativo - Nível III","paiId":"s005","ordem":"89","status":"Ativo"},{"id":"s090","item":"VII.1","nome":"Diretoria da Penitenciária Central do Estado","sigla":"","tipo":"Diretoria","nivel":"Administração Regionalizada e Desconcentrada","grupo":"Regional Leste","paiId":"s043","ordem":"90","status":"Ativo"},{"id":"s091","item":"VII.1.1","nome":"Subdiretoria da Penitenciária Central do Estado","sigla":"","tipo":"Subdiretoria","nivel":"Administração Regionalizada e Desconcentrada","grupo":"Regional Leste","paiId":"s090","ordem":"91","status":"Ativo"},{"id":"s092","item":"VII.1.2","nome":"Gerência de Apoio Administrativo e Penal da Penitenciária Central do Estado","sigla":"","tipo":"Gerência","nivel":"Administração Regionalizada e Desconcentrada","grupo":"Regional Leste","paiId":"s090","ordem":"92","status":"Ativo"},{"id":"s093","item":"VII.1.3","nome":"Gerência de Manutenção da Penitenciária Central do Estado","sigla":"","tipo":"Gerência","nivel":"Administração Regionalizada e Desconcentrada","grupo":"Regional Leste","paiId":"s090","ordem":"93","status":"Ativo"},{"id":"s094","item":"VII.2","nome":"Núcleo de Inteligência da Penitenciária Central do Estado","sigla":"","tipo":"Núcleo","nivel":"Administração Regionalizada e Desconcentrada","grupo":"Regional Leste","paiId":"s008","ordem":"94","status":"Ativo"},{"id":"s095","item":"VII.3","nome":"Diretoria da Unidade de Segurança Máxima de Cuiabá","sigla":"","tipo":"Diretoria","nivel":"Administração Regionalizada e Desconcentrada","grupo":"Regional Leste","paiId":"s043","ordem":"95","status":"Ativo"},{"id":"s096","item":"VII.3.1","nome":"Subdiretoria da Unidade de Segurança Máxima de Cuiabá","sigla":"","tipo":"Subdiretoria","nivel":"Administração Regionalizada e Desconcentrada","grupo":"Regional Leste","paiId":"s095","ordem":"96","status":"Ativo"},{"id":"s097","item":"VII.4","nome":"Diretoria da Penitenciária Feminina “Ana Maria do Couto May”","sigla":"","tipo":"Diretoria","nivel":"Administração Regionalizada e Desconcentrada","grupo":"Regional Leste","paiId":"s043","ordem":"97","status":"Ativo"},{"id":"s098","item":"VII.4.1","nome":"Subdiretoria da Penitenciária Feminina “Ana Maria do Couto May”","sigla":"","tipo":"Subdiretoria","nivel":"Administração Regionalizada e Desconcentrada","grupo":"Regional Leste","paiId":"s097","ordem":"98","status":"Ativo"},{"id":"s099","item":"VII.4.2","nome":"Gerência de Apoio Administrativo e Penal da Penitenciária Feminina “Ana Maria do Couto May”","sigla":"","tipo":"Gerência","nivel":"Administração Regionalizada e Desconcentrada","grupo":"Regional Leste","paiId":"s097","ordem":"99","status":"Ativo"},{"id":"s100","item":"VII.4.3","nome":"Gerência de Manutenção da Penitenciária Feminina “Ana Maria do Couto May”","sigla":"","tipo":"Gerência","nivel":"Administração Regionalizada e Desconcentrada","grupo":"Regional Leste","paiId":"s097","ordem":"100","status":"Ativo"},{"id":"s101","item":"VII.5","nome":"Diretoria da Penitenciária de Rondonópolis","sigla":"","tipo":"Diretoria","nivel":"Administração Regionalizada e Desconcentrada","grupo":"Regional Leste","paiId":"s043","ordem":"101","status":"Ativo"},{"id":"s102","item":"VII.5.1","nome":"Subdiretoria da Penitenciária de Rondonópolis","sigla":"","tipo":"Subdiretoria","nivel":"Administração Regionalizada e Desconcentrada","grupo":"Regional Leste","paiId":"s101","ordem":"102","status":"Ativo"},{"id":"s103","item":"VII.5.2","nome":"Gerência de Apoio Administrativo e Penal da Penitenciária de Rondonópolis","sigla":"","tipo":"Gerência","nivel":"Administração Regionalizada e Desconcentrada","grupo":"Regional Leste","paiId":"s101","ordem":"103","status":"Ativo"},{"id":"s104","item":"VII.5.3","nome":"Gerência de Manutenção da Penitenciária de Rondonópolis","sigla":"","tipo":"Gerência","nivel":"Administração Regionalizada e Desconcentrada","grupo":"Regional Leste","paiId":"s101","ordem":"104","status":"Ativo"},{"id":"s105","item":"VII.6","nome":"Núcleo de Saúde da Penitenciária de Rondonópolis","sigla":"","tipo":"Núcleo","nivel":"Administração Regionalizada e Desconcentrada","grupo":"Regional Leste","paiId":"s047","ordem":"105","status":"Ativo"},{"id":"s106","item":"VII.7","nome":"Núcleo de Inteligência da Penitenciária de Rondonópolis","sigla":"","tipo":"Núcleo","nivel":"Administração Regionalizada e Desconcentrada","grupo":"Regional Leste","paiId":"s008","ordem":"106","status":"Ativo"},{"id":"s107","item":"VII.8","nome":"Diretoria da Penitenciária de Água Boa","sigla":"","tipo":"Diretoria","nivel":"Administração Regionalizada e Desconcentrada","grupo":"Regional Leste","paiId":"s043","ordem":"107","status":"Ativo"},{"id":"s108","item":"VII.8.1","nome":"Subdiretoria da Penitenciária de Água Boa","sigla":"","tipo":"Subdiretoria","nivel":"Administração Regionalizada e Desconcentrada","grupo":"Regional Leste","paiId":"s107","ordem":"108","status":"Ativo"},{"id":"s109","item":"VII.8.2","nome":"Gerência de Apoio Administrativo e Penal da Penitenciária de Água Boa","sigla":"","tipo":"Gerência","nivel":"Administração Regionalizada e Desconcentrada","grupo":"Regional Leste","paiId":"s107","ordem":"109","status":"Ativo"},{"id":"s110","item":"VII.8.3","nome":"Gerência de Manutenção da Penitenciária de Água Boa","sigla":"","tipo":"Gerência","nivel":"Administração Regionalizada e Desconcentrada","grupo":"Regional Leste","paiId":"s107","ordem":"110","status":"Ativo"},{"id":"s111","item":"VII.9","nome":"Núcleo de Saúde da Penitenciária de Água Boa","sigla":"","tipo":"Núcleo","nivel":"Administração Regionalizada e Desconcentrada","grupo":"Regional Leste","paiId":"s047","ordem":"111","status":"Ativo"},{"id":"s112","item":"VII.10","nome":"Núcleo de Inteligência da Penitenciária de Água Boa","sigla":"","tipo":"Núcleo","nivel":"Administração Regionalizada e Desconcentrada","grupo":"Regional Leste","paiId":"s008","ordem":"112","status":"Ativo"},{"id":"s113","item":"VII.11","nome":"Diretoria da Cadeia Pública de Barra do Garças","sigla":"","tipo":"Diretoria","nivel":"Administração Regionalizada e Desconcentrada","grupo":"Regional Leste · Cadeias Públicas III","paiId":"s043","ordem":"113","status":"Ativo"},{"id":"s114","item":"VII.12","nome":"Diretoria da Colônia Penal Agrícola de Palmeiras","sigla":"","tipo":"Diretoria","nivel":"Administração Regionalizada e Desconcentrada","grupo":"Regional Leste · Cadeias Públicas III","paiId":"s043","ordem":"114","status":"Ativo"},{"id":"s115","item":"VII.13","nome":"Diretoria da Cadeia Pública de Alto Araguaia","sigla":"","tipo":"Diretoria","nivel":"Administração Regionalizada e Desconcentrada","grupo":"Regional Leste · Cadeias Públicas II","paiId":"s043","ordem":"115","status":"Ativo"},{"id":"s116","item":"VII.14","nome":"Diretoria da Cadeia Pública de Jaciara","sigla":"","tipo":"Diretoria","nivel":"Administração Regionalizada e Desconcentrada","grupo":"Regional Leste · Cadeias Públicas II","paiId":"s043","ordem":"116","status":"Ativo"},{"id":"s117","item":"VII.15","nome":"Diretoria da Cadeia Pública Feminina de Nova Xavantina","sigla":"","tipo":"Diretoria","nivel":"Administração Regionalizada e Desconcentrada","grupo":"Regional Leste · Cadeias Públicas II","paiId":"s043","ordem":"117","status":"Ativo"},{"id":"s118","item":"VII.16","nome":"Diretoria da Cadeia Pública de Paranatinga","sigla":"","tipo":"Diretoria","nivel":"Administração Regionalizada e Desconcentrada","grupo":"Regional Leste · Cadeias Públicas II","paiId":"s043","ordem":"118","status":"Ativo"},{"id":"s119","item":"VII.17","nome":"Diretoria da Cadeia Pública de Porto Alegre do Norte","sigla":"","tipo":"Diretoria","nivel":"Administração Regionalizada e Desconcentrada","grupo":"Regional Leste · Cadeias Públicas II","paiId":"s043","ordem":"119","status":"Ativo"},{"id":"s120","item":"VII.18","nome":"Diretoria da Cadeia Pública de Primavera do Leste","sigla":"","tipo":"Diretoria","nivel":"Administração Regionalizada e Desconcentrada","grupo":"Regional Leste · Cadeias Públicas II","paiId":"s043","ordem":"120","status":"Ativo"},{"id":"s121","item":"VII.19","nome":"Diretoria da Cadeia Pública Feminina de Rondonópolis","sigla":"","tipo":"Diretoria","nivel":"Administração Regionalizada e Desconcentrada","grupo":"Regional Leste · Cadeias Públicas II","paiId":"s043","ordem":"121","status":"Ativo"},{"id":"s122","item":"VII.20","nome":"Diretoria da Cadeia Pública de Vila Rica","sigla":"","tipo":"Diretoria","nivel":"Administração Regionalizada e Desconcentrada","grupo":"Regional Leste · Cadeias Públicas II","paiId":"s043","ordem":"122","status":"Ativo"},{"id":"s123","item":"VII.21","nome":"Diretoria da Cadeia Pública de Chapada dos Guimarães","sigla":"","tipo":"Diretoria","nivel":"Administração Regionalizada e Desconcentrada","grupo":"Regional Leste · Cadeias Públicas I","paiId":"s043","ordem":"123","status":"Ativo"},{"id":"s124","item":"VII.22","nome":"Diretoria da Cadeia Pública de São Félix do Araguaia","sigla":"","tipo":"Diretoria","nivel":"Administração Regionalizada e Desconcentrada","grupo":"Regional Leste · Cadeias Públicas I","paiId":"s043","ordem":"124","status":"Ativo"},{"id":"s125","item":"VII.23","nome":"Diretoria da Penitenciária de Sinop","sigla":"","tipo":"Diretoria","nivel":"Administração Regionalizada e Desconcentrada","grupo":"Regional Oeste","paiId":"s045","ordem":"125","status":"Ativo"},{"id":"s126","item":"VII.23.1","nome":"Subdiretoria da Penitenciária de Sinop","sigla":"","tipo":"Subdiretoria","nivel":"Administração Regionalizada e Desconcentrada","grupo":"Regional Oeste","paiId":"s125","ordem":"126","status":"Ativo"},{"id":"s127","item":"VII.23.2","nome":"Gerência de Apoio Administrativo e Penal da Penitenciária de Sinop","sigla":"","tipo":"Gerência","nivel":"Administração Regionalizada e Desconcentrada","grupo":"Regional Oeste","paiId":"s125","ordem":"127","status":"Ativo"},{"id":"s128","item":"VII.23.3","nome":"Gerência de Manutenção da Penitenciária de Sinop","sigla":"","tipo":"Gerência","nivel":"Administração Regionalizada e Desconcentrada","grupo":"Regional Oeste","paiId":"s125","ordem":"128","status":"Ativo"},{"id":"s129","item":"VII.24","nome":"Núcleo de Saúde da Penitenciária de Sinop","sigla":"","tipo":"Núcleo","nivel":"Administração Regionalizada e Desconcentrada","grupo":"Regional Oeste","paiId":"s047","ordem":"129","status":"Ativo"},{"id":"s130","item":"VII.25","nome":"Núcleo de Inteligência da Penitenciária de Sinop","sigla":"","tipo":"Núcleo","nivel":"Administração Regionalizada e Desconcentrada","grupo":"Regional Oeste","paiId":"s008","ordem":"130","status":"Ativo"},{"id":"s131","item":"VII.26","nome":"Diretoria do Centro de Ressocialização Industrial Ahmenon Lemos Dantas","sigla":"","tipo":"Diretoria","nivel":"Administração Regionalizada e Desconcentrada","grupo":"Regional Oeste","paiId":"s045","ordem":"131","status":"Ativo"},{"id":"s132","item":"VII.26.1","nome":"Subdiretoria do Centro de Ressocialização Industrial Ahmenon Lemos Dantas","sigla":"","tipo":"Subdiretoria","nivel":"Administração Regionalizada e Desconcentrada","grupo":"Regional Oeste","paiId":"s131","ordem":"132","status":"Ativo"},{"id":"s133","item":"VII.26.2","nome":"Gerência de Apoio Administrativo e Penal do Centro de Ressocialização Industrial Ahmenon Lemos Dantas","sigla":"","tipo":"Gerência","nivel":"Administração Regionalizada e Desconcentrada","grupo":"Regional Oeste","paiId":"s131","ordem":"133","status":"Ativo"},{"id":"s134","item":"VII.26.3","nome":"Gerência de Manutenção do Centro de Ressocialização Industrial Ahmenon Lemos Dantas","sigla":"","tipo":"Gerência","nivel":"Administração Regionalizada e Desconcentrada","grupo":"Regional Oeste","paiId":"s131","ordem":"134","status":"Ativo"},{"id":"s135","item":"VII.27","nome":"Núcleo de Inteligência do Centro de Ressocialização Industrial Ahmenon Lemos Dantas","sigla":"","tipo":"Núcleo","nivel":"Administração Regionalizada e Desconcentrada","grupo":"Regional Oeste","paiId":"s008","ordem":"135","status":"Ativo"},{"id":"s136","item":"VII.28","nome":"Diretoria do Centro de Ressocialização de Várzea Grande","sigla":"","tipo":"Diretoria","nivel":"Administração Regionalizada e Desconcentrada","grupo":"Regional Oeste","paiId":"s045","ordem":"136","status":"Ativo"},{"id":"s137","item":"VII.29","nome":"Diretoria do Centro de Detenção Provisória de Juína","sigla":"","tipo":"Diretoria","nivel":"Administração Regionalizada e Desconcentrada","grupo":"Regional Oeste · Centros de Detenção Provisória","paiId":"s045","ordem":"137","status":"Ativo"},{"id":"s138","item":"VII.30","nome":"Núcleo de Inteligência do Centro de Detenção Provisória de Juína","sigla":"","tipo":"Núcleo","nivel":"Administração Regionalizada e Desconcentrada","grupo":"Regional Oeste · Centros de Detenção Provisória","paiId":"s008","ordem":"138","status":"Ativo"},{"id":"s139","item":"VII.31","nome":"Diretoria do Centro de Detenção Provisória de Lucas do Rio Verde","sigla":"","tipo":"Diretoria","nivel":"Administração Regionalizada e Desconcentrada","grupo":"Regional Oeste · Centros de Detenção Provisória","paiId":"s045","ordem":"139","status":"Ativo"},{"id":"s140","item":"VII.32","nome":"Diretoria do Centro de Detenção Provisória de Peixoto de Azevedo","sigla":"","tipo":"Diretoria","nivel":"Administração Regionalizada e Desconcentrada","grupo":"Regional Oeste · Centros de Detenção Provisória","paiId":"s045","ordem":"140","status":"Ativo"},{"id":"s141","item":"VII.33","nome":"Diretoria do Centro de Detenção Provisória de Pontes e Lacerda","sigla":"","tipo":"Diretoria","nivel":"Administração Regionalizada e Desconcentrada","grupo":"Regional Oeste · Centros de Detenção Provisória","paiId":"s045","ordem":"141","status":"Ativo"},{"id":"s142","item":"VII.34","nome":"Diretoria do Centro de Detenção Provisória de Tangará da Serra","sigla":"","tipo":"Diretoria","nivel":"Administração Regionalizada e Desconcentrada","grupo":"Regional Oeste · Centros de Detenção Provisória","paiId":"s045","ordem":"142","status":"Ativo"},{"id":"s143","item":"VII.35","nome":"Núcleo de Inteligência do Centro de Detenção Provisória de Tangará da Serra","sigla":"","tipo":"Núcleo","nivel":"Administração Regionalizada e Desconcentrada","grupo":"Regional Oeste · Centros de Detenção Provisória","paiId":"s008","ordem":"143","status":"Ativo"},{"id":"s144","item":"VII.36","nome":"Diretoria do Centro de Detenção Provisória de Cáceres","sigla":"","tipo":"Diretoria","nivel":"Administração Regionalizada e Desconcentrada","grupo":"Regional Oeste · Centros de Detenção Provisória","paiId":"s045","ordem":"144","status":"Ativo"},{"id":"s145","item":"VII.37","nome":"Núcleo de Inteligência do Centro de Detenção Provisória de Cáceres","sigla":"","tipo":"Núcleo","nivel":"Administração Regionalizada e Desconcentrada","grupo":"Regional Oeste · Centros de Detenção Provisória","paiId":"s008","ordem":"145","status":"Ativo"},{"id":"s146","item":"VII.38","nome":"Diretoria da Cadeia Pública de Barra do Bugres","sigla":"","tipo":"Diretoria","nivel":"Administração Regionalizada e Desconcentrada","grupo":"Regional Oeste · Cadeias Públicas III","paiId":"s045","ordem":"146","status":"Ativo"},{"id":"s147","item":"VII.39","nome":"Diretoria da Cadeia Pública de Campo Novo do Parecis","sigla":"","tipo":"Diretoria","nivel":"Administração Regionalizada e Desconcentrada","grupo":"Regional Oeste · Cadeias Públicas III","paiId":"s045","ordem":"147","status":"Ativo"},{"id":"s148","item":"VII.40","nome":"Diretoria da Cadeia Pública de Sorriso","sigla":"","tipo":"Diretoria","nivel":"Administração Regionalizada e Desconcentrada","grupo":"Regional Oeste · Cadeias Públicas III","paiId":"s045","ordem":"148","status":"Ativo"},{"id":"s149","item":"VII.41","nome":"Diretoria da Cadeia Pública de Mirassol D'Oeste","sigla":"","tipo":"Diretoria","nivel":"Administração Regionalizada e Desconcentrada","grupo":"Regional Oeste · Cadeias Públicas III","paiId":"s045","ordem":"149","status":"Ativo"},{"id":"s150","item":"VII.42","nome":"Diretoria da Cadeia Pública de Alta Floresta","sigla":"","tipo":"Diretoria","nivel":"Administração Regionalizada e Desconcentrada","grupo":"Regional Oeste · Cadeias Públicas II","paiId":"s045","ordem":"150","status":"Ativo"},{"id":"s151","item":"VII.43","nome":"Diretoria da Cadeia Pública de Araputanga","sigla":"","tipo":"Diretoria","nivel":"Administração Regionalizada e Desconcentrada","grupo":"Regional Oeste · Cadeias Públicas II","paiId":"s045","ordem":"151","status":"Ativo"},{"id":"s152","item":"VII.44","nome":"Diretoria da Cadeia Pública Feminina de Arenápolis","sigla":"","tipo":"Diretoria","nivel":"Administração Regionalizada e Desconcentrada","grupo":"Regional Oeste · Cadeias Públicas II","paiId":"s045","ordem":"152","status":"Ativo"},{"id":"s153","item":"VII.45","nome":"Diretoria da Cadeia Pública Feminina de Cáceres","sigla":"","tipo":"Diretoria","nivel":"Administração Regionalizada e Desconcentrada","grupo":"Regional Oeste · Cadeias Públicas II","paiId":"s045","ordem":"153","status":"Ativo"},{"id":"s154","item":"VII.46","nome":"Diretoria da Cadeia Pública Feminina de Colíder","sigla":"","tipo":"Diretoria","nivel":"Administração Regionalizada e Desconcentrada","grupo":"Regional Oeste · Cadeias Públicas II","paiId":"s045","ordem":"154","status":"Ativo"},{"id":"s155","item":"VII.47","nome":"Diretoria da Cadeia Pública de Colniza","sigla":"","tipo":"Diretoria","nivel":"Administração Regionalizada e Desconcentrada","grupo":"Regional Oeste · Cadeias Públicas II","paiId":"s045","ordem":"155","status":"Ativo"},{"id":"s156","item":"VII.48","nome":"Diretoria da Cadeia Pública de Comodoro","sigla":"","tipo":"Diretoria","nivel":"Administração Regionalizada e Desconcentrada","grupo":"Regional Oeste · Cadeias Públicas II","paiId":"s045","ordem":"156","status":"Ativo"},{"id":"s157","item":"VII.49","nome":"Diretoria da Cadeia Pública de Diamantino","sigla":"","tipo":"Diretoria","nivel":"Administração Regionalizada e Desconcentrada","grupo":"Regional Oeste · Cadeias Públicas II","paiId":"s045","ordem":"157","status":"Ativo"},{"id":"s158","item":"VII.50","nome":"Diretoria da Cadeia Pública de Juara","sigla":"","tipo":"Diretoria","nivel":"Administração Regionalizada e Desconcentrada","grupo":"Regional Oeste · Cadeias Públicas II","paiId":"s045","ordem":"158","status":"Ativo"},{"id":"s159","item":"VII.51","nome":"Diretoria da Cadeia Pública de Nobres","sigla":"","tipo":"Diretoria","nivel":"Administração Regionalizada e Desconcentrada","grupo":"Regional Oeste · Cadeias Públicas II","paiId":"s045","ordem":"159","status":"Ativo"},{"id":"s160","item":"VII.52","nome":"Diretoria da Cadeia Pública Feminina de Nortelândia","sigla":"","tipo":"Diretoria","nivel":"Administração Regionalizada e Desconcentrada","grupo":"Regional Oeste · Cadeias Públicas II","paiId":"s045","ordem":"160","status":"Ativo"},{"id":"s161","item":"VII.53","nome":"Diretoria da Cadeia Pública de Porto dos Gaúchos","sigla":"","tipo":"Diretoria","nivel":"Administração Regionalizada e Desconcentrada","grupo":"Regional Oeste · Cadeias Públicas II","paiId":"s045","ordem":"161","status":"Ativo"},{"id":"s162","item":"VIII.1","nome":"Fundação Nova Chance","sigla":"FUNAC","tipo":"Fundação","nivel":"Administração Descentralizada","grupo":"","paiId":"s003","ordem":"162","status":"Ativo"}],"vinculos":[{"origemId":"s094","destinoId":"s090","tipo":"Localização","descricao":"Funciona na unidade; vínculo hierárquico com o Gabinete do Secretário Adjunto de Inteligência (art. 14, § 1º)","id":"v001"},{"origemId":"s105","destinoId":"s101","tipo":"Localização","descricao":"Funciona na unidade; vínculo hierárquico com a Coordenadoria de Saúde Penitenciária (art. 14, § 2º)","id":"v002"},{"origemId":"s106","destinoId":"s101","tipo":"Localização","descricao":"Funciona na unidade; vínculo hierárquico com o Gabinete do Secretário Adjunto de Inteligência (art. 14, § 1º)","id":"v003"},{"origemId":"s111","destinoId":"s107","tipo":"Localização","descricao":"Funciona na unidade; vínculo hierárquico com a Coordenadoria de Saúde Penitenciária (art. 14, § 2º)","id":"v004"},{"origemId":"s112","destinoId":"s107","tipo":"Localização","descricao":"Funciona na unidade; vínculo hierárquico com o Gabinete do Secretário Adjunto de Inteligência (art. 14, § 1º)","id":"v005"},{"origemId":"s129","destinoId":"s125","tipo":"Localização","descricao":"Funciona na unidade; vínculo hierárquico com a Coordenadoria de Saúde Penitenciária (art. 14, § 2º)","id":"v006"},{"origemId":"s130","destinoId":"s125","tipo":"Localização","descricao":"Funciona na unidade; vínculo hierárquico com o Gabinete do Secretário Adjunto de Inteligência (art. 14, § 1º)","id":"v007"},{"origemId":"s135","destinoId":"s131","tipo":"Localização","descricao":"Funciona na unidade; vínculo hierárquico com o Gabinete do Secretário Adjunto de Inteligência (art. 14, § 1º)","id":"v008"},{"origemId":"s138","destinoId":"s137","tipo":"Localização","descricao":"Funciona na unidade; vínculo hierárquico com o Gabinete do Secretário Adjunto de Inteligência (art. 14, § 1º)","id":"v009"},{"origemId":"s143","destinoId":"s142","tipo":"Localização","descricao":"Funciona na unidade; vínculo hierárquico com o Gabinete do Secretário Adjunto de Inteligência (art. 14, § 1º)","id":"v010"},{"origemId":"s145","destinoId":"s144","tipo":"Localização","descricao":"Funciona na unidade; vínculo hierárquico com o Gabinete do Secretário Adjunto de Inteligência (art. 14, § 1º)","id":"v011"},{"origemId":"s001","destinoId":"s003","tipo":"Colegiado vinculado","descricao":"Órgão colegiado (nível de decisão colegiada)","id":"v012"},{"origemId":"s002","destinoId":"s003","tipo":"Colegiado vinculado","descricao":"Órgão colegiado (nível de decisão colegiada)","id":"v013"},{"origemId":"s162","destinoId":"s003","tipo":"Administração indireta","descricao":"Entidade vinculada (nível de administração descentralizada)","id":"v014"}],"dgas":[{"id":"d001","setorId":"s003","denominacao":"Secretário","simbolo":"DGA-1","natureza":"Cargo","quantidade":"1"},{"id":"d002","setorId":"s003","denominacao":"Assessor Especial I","simbolo":"DGA-2","natureza":"Função","quantidade":"1"},{"id":"d003","setorId":"s003","denominacao":"Gestor de Projetos Especializados nível VI","simbolo":"DGA-7","natureza":"Função","quantidade":"1"},{"id":"d004","setorId":"s003","denominacao":"Assistente Técnico II","simbolo":"DGA-9","natureza":"Função","quantidade":"1"},{"id":"d005","setorId":"s003","denominacao":"Assistente de Direção","simbolo":"DGA-10","natureza":"Função","quantidade":"1"},{"id":"d006","setorId":"s004","denominacao":"Secretário Adjunto","simbolo":"DGA-2","natureza":"Cargo","quantidade":"1"},{"id":"d007","setorId":"s004","denominacao":"Assessor Executivo I","simbolo":"DGA-4","natureza":"Função","quantidade":"1"},{"id":"d008","setorId":"s004","denominacao":"Assessor Executivo II","simbolo":"DGA-6","natureza":"Função","quantidade":"1"},{"id":"d009","setorId":"s004","denominacao":"Assistente Técnico II","simbolo":"DGA-9","natureza":"Função","quantidade":"2"},{"id":"d010","setorId":"s005","denominacao":"Secretário Adjunto","simbolo":"DGA-2","natureza":"Cargo","quantidade":"1"},{"id":"d011","setorId":"s005","denominacao":"Assessor Executivo I","simbolo":"DGA-4","natureza":"Função","quantidade":"1"},{"id":"d012","setorId":"s005","denominacao":"Assessor Técnico III","simbolo":"DGA-6","natureza":"Função","quantidade":"1"},{"id":"d013","setorId":"s005","denominacao":"Assistente de Direção","simbolo":"DGA-10","natureza":"Função","quantidade":"1"},{"id":"d014","setorId":"s006","denominacao":"Secretário Adjunto","simbolo":"DGA-2","natureza":"Cargo","quantidade":"1"},{"id":"d015","setorId":"s006","denominacao":"Assessor Técnico II","simbolo":"DGA-5","natureza":"Função","quantidade":"1"},{"id":"d016","setorId":"s006","denominacao":"Assistente Executivo","simbolo":"DGA-8","natureza":"Função","quantidade":"1"},{"id":"d017","setorId":"s007","denominacao":"Secretário Adjunto","simbolo":"DGA-2","natureza":"Cargo","quantidade":"1"},{"id":"d018","setorId":"s007","denominacao":"Assistente Executivo","simbolo":"DGA-8","natureza":"Função","quantidade":"2"},{"id":"d019","setorId":"s008","denominacao":"Secretário Adjunto","simbolo":"DGA-2","natureza":"Cargo","quantidade":"1"},{"id":"d020","setorId":"s008","denominacao":"Assistente Técnico II","simbolo":"DGA-9","natureza":"Função","quantidade":"1"},{"id":"d021","setorId":"s009","denominacao":"Chefe de Unidade I","simbolo":"DGA-3","natureza":"Função","quantidade":"1"},{"id":"d022","setorId":"s009","denominacao":"Assessor Técnico II","simbolo":"DGA-5","natureza":"Função","quantidade":"2"},{"id":"d023","setorId":"s010","denominacao":"Gestor de UNISECI","simbolo":"DGA-6","natureza":"Função","quantidade":"1"},{"id":"d024","setorId":"s012","denominacao":"Ouvidor Setorial III","simbolo":"DGA-6","natureza":"Cargo","quantidade":"1"},{"id":"d025","setorId":"s013","denominacao":"Chefe de Unidade I","simbolo":"DGA-3","natureza":"Função","quantidade":"1"},{"id":"d026","setorId":"s014","denominacao":"Chefe de Núcleo III","simbolo":"DGA-9","natureza":"Função","quantidade":"1"},{"id":"d027","setorId":"s015","denominacao":"Chefe de Gabinete","simbolo":"DGA-4","natureza":"Cargo","quantidade":"1"},{"id":"d028","setorId":"s015","denominacao":"Assessor Técnico I","simbolo":"DGA-4","natureza":"Cargo","quantidade":"1"},{"id":"d029","setorId":"s016","denominacao":"Chefe de Unidade I","simbolo":"DGA-3","natureza":"Função","quantidade":"1"},{"id":"d030","setorId":"s016","denominacao":"Assessor Chefe II","simbolo":"DGA-3","natureza":"Função","quantidade":"1"},{"id":"d031","setorId":"s016","denominacao":"Assessor Executivo I","simbolo":"DGA-4","natureza":"Função","quantidade":"1"},{"id":"d032","setorId":"s016","denominacao":"Assessor Técnico II","simbolo":"DGA-5","natureza":"Cargo","quantidade":"1"},{"id":"d033","setorId":"s016","denominacao":"Assessor Técnico II","simbolo":"DGA-5","natureza":"Função","quantidade":"2"},{"id":"d034","setorId":"s016","denominacao":"Assessor Executivo II","simbolo":"DGA-6","natureza":"Função","quantidade":"2"},{"id":"d035","setorId":"s016","denominacao":"Assistente de Direção","simbolo":"DGA-10","natureza":"Função","quantidade":"1"},{"id":"d036","setorId":"s017","denominacao":"Superintendente","simbolo":"DGA-3","natureza":"Cargo","quantidade":"1"},{"id":"d037","setorId":"s018","denominacao":"Coordenador","simbolo":"DGA-5","natureza":"Cargo","quantidade":"1"},{"id":"d038","setorId":"s019","denominacao":"Gerente","simbolo":"DGA-6","natureza":"Cargo","quantidade":"1"},{"id":"d039","setorId":"s021","denominacao":"Coordenador","simbolo":"DGA-5","natureza":"Cargo","quantidade":"1"},{"id":"d040","setorId":"s022","denominacao":"Coordenador","simbolo":"DGA-5","natureza":"Cargo","quantidade":"1"},{"id":"d041","setorId":"s023","denominacao":"Superintendente","simbolo":"DGA-3","natureza":"Cargo","quantidade":"1"},{"id":"d042","setorId":"s024","denominacao":"Coordenador","simbolo":"DGA-5","natureza":"Cargo","quantidade":"1"},{"id":"d043","setorId":"s025","denominacao":"Gerente","simbolo":"DGA-6","natureza":"Cargo","quantidade":"1"},{"id":"d044","setorId":"s026","denominacao":"Gerente","simbolo":"DGA-6","natureza":"Cargo","quantidade":"1"},{"id":"d045","setorId":"s027","denominacao":"Coordenador","simbolo":"DGA-5","natureza":"Cargo","quantidade":"1"},{"id":"d046","setorId":"s028","denominacao":"Coordenador","simbolo":"DGA-5","natureza":"Cargo","quantidade":"1"},{"id":"d047","setorId":"s029","denominacao":"Superintendente","simbolo":"DGA-3","natureza":"Cargo","quantidade":"1"},{"id":"d048","setorId":"s029","denominacao":"Pregoeiro","simbolo":"DGA-5","natureza":"Função","quantidade":"3"},{"id":"d049","setorId":"s030","denominacao":"Coordenador","simbolo":"DGA-5","natureza":"Cargo","quantidade":"1"},{"id":"d050","setorId":"s031","denominacao":"Gerente","simbolo":"DGA-6","natureza":"Cargo","quantidade":"1"},{"id":"d051","setorId":"s032","denominacao":"Coordenador","simbolo":"DGA-5","natureza":"Cargo","quantidade":"1"},{"id":"d052","setorId":"s033","denominacao":"Superintendente","simbolo":"DGA-3","natureza":"Cargo","quantidade":"1"},{"id":"d053","setorId":"s034","denominacao":"Coordenador","simbolo":"DGA-5","natureza":"Cargo","quantidade":"1"},{"id":"d054","setorId":"s035","denominacao":"Gerente","simbolo":"DGA-6","natureza":"Cargo","quantidade":"1"},{"id":"d055","setorId":"s036","denominacao":"Gerente","simbolo":"DGA-6","natureza":"Cargo","quantidade":"1"},{"id":"d056","setorId":"s037","denominacao":"Coordenador","simbolo":"DGA-5","natureza":"Cargo","quantidade":"1"},{"id":"d057","setorId":"s038","denominacao":"Gerente","simbolo":"DGA-6","natureza":"Cargo","quantidade":"1"},{"id":"d058","setorId":"s039","denominacao":"Gerente","simbolo":"DGA-6","natureza":"Cargo","quantidade":"1"},{"id":"d059","setorId":"s040","denominacao":"Coordenador","simbolo":"DGA-5","natureza":"Cargo","quantidade":"1"},{"id":"d060","setorId":"s041","denominacao":"Superintendente","simbolo":"DGA-3","natureza":"Cargo","quantidade":"1"},{"id":"d061","setorId":"s042","denominacao":"Coordenador","simbolo":"DGA-5","natureza":"Cargo","quantidade":"1"},{"id":"d062","setorId":"s043","denominacao":"Superintendente","simbolo":"DGA-3","natureza":"Função","quantidade":"1"},{"id":"d063","setorId":"s043","denominacao":"Assistente de Direção","simbolo":"DGA-10","natureza":"Função","quantidade":"1"},{"id":"d064","setorId":"s044","denominacao":"Coordenador","simbolo":"DGA-5","natureza":"Função","quantidade":"1"},{"id":"d065","setorId":"s045","denominacao":"Superintendente","simbolo":"DGA-3","natureza":"Função","quantidade":"1"},{"id":"d066","setorId":"s045","denominacao":"Assistente de Direção","simbolo":"DGA-10","natureza":"Função","quantidade":"1"},{"id":"d067","setorId":"s046","denominacao":"Superintendente","simbolo":"DGA-3","natureza":"Função","quantidade":"1"},{"id":"d068","setorId":"s046","denominacao":"Assistente de Direção","simbolo":"DGA-10","natureza":"Função","quantidade":"1"},{"id":"d069","setorId":"s047","denominacao":"Coordenador","simbolo":"DGA-5","natureza":"Função","quantidade":"1"},{"id":"d070","setorId":"s048","denominacao":"Coordenador","simbolo":"DGA-5","natureza":"Função","quantidade":"1"},{"id":"d071","setorId":"s049","denominacao":"Gerente","simbolo":"DGA-6","natureza":"Função","quantidade":"1"},{"id":"d072","setorId":"s050","denominacao":"Chefe de Núcleo III","simbolo":"DGA-9","natureza":"Função","quantidade":"1"},{"id":"d073","setorId":"s051","denominacao":"Chefe de Núcleo III","simbolo":"DGA-9","natureza":"Função","quantidade":"1"},{"id":"d074","setorId":"s052","denominacao":"Coordenador","simbolo":"DGA-5","natureza":"Função","quantidade":"1"},{"id":"d075","setorId":"s053","denominacao":"Coordenador","simbolo":"DGA-5","natureza":"Função","quantidade":"1"},{"id":"d076","setorId":"s054","denominacao":"Gerente","simbolo":"DGA-6","natureza":"Função","quantidade":"1"},{"id":"d077","setorId":"s054","denominacao":"Líder de Equipe","simbolo":"DGA-10","natureza":"Função","quantidade":"1"},{"id":"d078","setorId":"s055","denominacao":"Gerente","simbolo":"DGA-6","natureza":"Função","quantidade":"1"},{"id":"d079","setorId":"s055","denominacao":"Líder de Equipe","simbolo":"DGA-10","natureza":"Função","quantidade":"1"},{"id":"d080","setorId":"s056","denominacao":"Gerente","simbolo":"DGA-6","natureza":"Função","quantidade":"1"},{"id":"d081","setorId":"s057","denominacao":"Coordenador","simbolo":"DGA-5","natureza":"Função","quantidade":"1"},{"id":"d082","setorId":"s058","denominacao":"Coordenador","simbolo":"DGA-5","natureza":"Função","quantidade":"1"},{"id":"d083","setorId":"s059","denominacao":"Gerente","simbolo":"DGA-6","natureza":"Função","quantidade":"1"},{"id":"d084","setorId":"s060","denominacao":"Superintendente","simbolo":"DGA-3","natureza":"Função","quantidade":"1"},{"id":"d085","setorId":"s060","denominacao":"Assistente de Direção","simbolo":"DGA-10","natureza":"Função","quantidade":"1"},{"id":"d086","setorId":"s061","denominacao":"Coordenador","simbolo":"DGA-5","natureza":"Função","quantidade":"1"},{"id":"d087","setorId":"s062","denominacao":"Coordenador","simbolo":"DGA-5","natureza":"Função","quantidade":"1"},{"id":"d088","setorId":"s063","denominacao":"Gerente","simbolo":"DGA-6","natureza":"Função","quantidade":"1"},{"id":"d089","setorId":"s064","denominacao":"Chefe de Núcleo III","simbolo":"DGA-9","natureza":"Função","quantidade":"1"},{"id":"d090","setorId":"s065","denominacao":"Chefe de Núcleo III","simbolo":"DGA-9","natureza":"Função","quantidade":"1"},{"id":"d091","setorId":"s066","denominacao":"Chefe de Núcleo III","simbolo":"DGA-9","natureza":"Função","quantidade":"1"},{"id":"d092","setorId":"s067","denominacao":"Coordenador","simbolo":"DGA-5","natureza":"Função","quantidade":"1"},{"id":"d093","setorId":"s068","denominacao":"Coordenador","simbolo":"DGA-5","natureza":"Função","quantidade":"1"},{"id":"d094","setorId":"s069","denominacao":"Gerente","simbolo":"DGA-6","natureza":"Função","quantidade":"1"},{"id":"d095","setorId":"s070","denominacao":"Coordenador","simbolo":"DGA-5","natureza":"Função","quantidade":"1"},{"id":"d096","setorId":"s071","denominacao":"Gerente","simbolo":"DGA-6","natureza":"Função","quantidade":"1"},{"id":"d097","setorId":"s071","denominacao":"Assistente Técnico II","simbolo":"DGA-9","natureza":"Função","quantidade":"9"},{"id":"d098","setorId":"s072","denominacao":"Gerente","simbolo":"DGA-6","natureza":"Função","quantidade":"1"},{"id":"d099","setorId":"s072","denominacao":"Agente de Inteligência","simbolo":"DGA-9","natureza":"Função","quantidade":"6"},{"id":"d100","setorId":"s072","denominacao":"Assistente Técnico II","simbolo":"DGA-9","natureza":"Função","quantidade":"2"},{"id":"d101","setorId":"s073","denominacao":"Gerente","simbolo":"DGA-6","natureza":"Função","quantidade":"1"},{"id":"d102","setorId":"s073","denominacao":"Assistente Técnico II","simbolo":"DGA-9","natureza":"Função","quantidade":"1"},{"id":"d103","setorId":"s074","denominacao":"Gerente","simbolo":"DGA-6","natureza":"Função","quantidade":"1"},{"id":"d104","setorId":"s074","denominacao":"Agente de Inteligência","simbolo":"DGA-9","natureza":"Função","quantidade":"1"},{"id":"d105","setorId":"s075","denominacao":"Coordenador","simbolo":"DGA-5","natureza":"Função","quantidade":"1"},{"id":"d106","setorId":"s076","denominacao":"Coordenador","simbolo":"DGA-5","natureza":"Função","quantidade":"1"},{"id":"d107","setorId":"s077","denominacao":"Gerente","simbolo":"DGA-6","natureza":"Função","quantidade":"1"},{"id":"d108","setorId":"s078","denominacao":"Diretor de Centro de Atendimento Socioeducativo II","simbolo":"DGA-5","natureza":"Função","quantidade":"1"},{"id":"d109","setorId":"s078","denominacao":"Líder de Equipe","simbolo":"DGA-10","natureza":"Função","quantidade":"4"},{"id":"d110","setorId":"s079","denominacao":"Subdiretor do Centro de Atendimento Socioeducativo II","simbolo":"DGA-7","natureza":"Função","quantidade":"1"},{"id":"d111","setorId":"s080","denominacao":"Diretor de Centro de Atendimento Socioeducativo II","simbolo":"DGA-5","natureza":"Função","quantidade":"1"},{"id":"d112","setorId":"s080","denominacao":"Líder de Equipe","simbolo":"DGA-10","natureza":"Função","quantidade":"4"},{"id":"d113","setorId":"s081","denominacao":"Subdiretor do Centro de Atendimento Socioeducativo II","simbolo":"DGA-7","natureza":"Função","quantidade":"1"},{"id":"d114","setorId":"s082","denominacao":"Diretor de Centro de Atendimento Socioeducativo II","simbolo":"DGA-5","natureza":"Função","quantidade":"1"},{"id":"d115","setorId":"s082","denominacao":"Líder de Equipe","simbolo":"DGA-10","natureza":"Função","quantidade":"4"},{"id":"d116","setorId":"s083","denominacao":"Subdiretor do Centro de Atendimento Socioeducativo II","simbolo":"DGA-7","natureza":"Função","quantidade":"1"},{"id":"d117","setorId":"s084","denominacao":"Diretor de Centro de Atendimento Socioeducativo II","simbolo":"DGA-5","natureza":"Função","quantidade":"1"},{"id":"d118","setorId":"s084","denominacao":"Líder de Equipe","simbolo":"DGA-10","natureza":"Função","quantidade":"4"},{"id":"d119","setorId":"s085","denominacao":"Subdiretor do Centro de Atendimento Socioeducativo II","simbolo":"DGA-7","natureza":"Função","quantidade":"1"},{"id":"d120","setorId":"s086","denominacao":"Diretor de Centro de Atendimento Socioeducativo III","simbolo":"DGA-6","natureza":"Função","quantidade":"1"},{"id":"d121","setorId":"s086","denominacao":"Líder de Equipe","simbolo":"DGA-10","natureza":"Função","quantidade":"4"},{"id":"d122","setorId":"s087","denominacao":"Diretor de Centro de Atendimento Socioeducativo III","simbolo":"DGA-6","natureza":"Função","quantidade":"1"},{"id":"d123","setorId":"s087","denominacao":"Líder de Equipe","simbolo":"DGA-10","natureza":"Função","quantidade":"4"},{"id":"d124","setorId":"s088","denominacao":"Diretor de Casa de Semiliberdade","simbolo":"DGA-6","natureza":"Função","quantidade":"1"},{"id":"d125","setorId":"s088","denominacao":"Líder de Equipe","simbolo":"DGA-10","natureza":"Função","quantidade":"4"},{"id":"d126","setorId":"s089","denominacao":"Diretor de Casa de Semiliberdade","simbolo":"DGA-6","natureza":"Função","quantidade":"1"},{"id":"d127","setorId":"s089","denominacao":"Líder de Equipe","simbolo":"DGA-10","natureza":"Função","quantidade":"4"},{"id":"d128","setorId":"s090","denominacao":"Diretor de Penitenciária I","simbolo":"DGA-3","natureza":"Função","quantidade":"1"},{"id":"d129","setorId":"s090","denominacao":"Líder de Equipe","simbolo":"DGA-10","natureza":"Função","quantidade":"1"},{"id":"d130","setorId":"s091","denominacao":"Subdiretor de Penitenciária I","simbolo":"DGA-5","natureza":"Função","quantidade":"1"},{"id":"d131","setorId":"s091","denominacao":"Líder de Equipe","simbolo":"DGA-10","natureza":"Função","quantidade":"4"},{"id":"d132","setorId":"s092","denominacao":"Gerente","simbolo":"DGA-6","natureza":"Função","quantidade":"1"},{"id":"d133","setorId":"s093","denominacao":"Gerente","simbolo":"DGA-6","natureza":"Função","quantidade":"1"},{"id":"d134","setorId":"s094","denominacao":"Agente de Inteligência","simbolo":"DGA-9","natureza":"Função","quantidade":"3"},{"id":"d135","setorId":"s095","denominacao":"Diretor de Penitenciária I","simbolo":"DGA-3","natureza":"Função","quantidade":"1"},{"id":"d136","setorId":"s096","denominacao":"Subdiretor de Penitenciária I","simbolo":"DGA-5","natureza":"Função","quantidade":"1"},{"id":"d137","setorId":"s096","denominacao":"Líder de Equipe","simbolo":"DGA-10","natureza":"Função","quantidade":"4"},{"id":"d138","setorId":"s097","denominacao":"Diretor de Penitenciária II","simbolo":"DGA-4","natureza":"Função","quantidade":"1"},{"id":"d139","setorId":"s097","denominacao":"Líder de Equipe","simbolo":"DGA-10","natureza":"Função","quantidade":"1"},{"id":"d140","setorId":"s098","denominacao":"Subdiretor de Penitenciária II","simbolo":"DGA-6","natureza":"Função","quantidade":"1"},{"id":"d141","setorId":"s098","denominacao":"Líder de Equipe","simbolo":"DGA-10","natureza":"Função","quantidade":"4"},{"id":"d142","setorId":"s099","denominacao":"Gerente","simbolo":"DGA-6","natureza":"Função","quantidade":"1"},{"id":"d143","setorId":"s100","denominacao":"Gerente","simbolo":"DGA-6","natureza":"Função","quantidade":"1"},{"id":"d144","setorId":"s101","denominacao":"Diretor de Penitenciária I","simbolo":"DGA-3","natureza":"Função","quantidade":"1"},{"id":"d145","setorId":"s101","denominacao":"Líder de Equipe","simbolo":"DGA-10","natureza":"Função","quantidade":"1"},{"id":"d146","setorId":"s102","denominacao":"Subdiretor de Penitenciária I","simbolo":"DGA-5","natureza":"Função","quantidade":"1"},{"id":"d147","setorId":"s102","denominacao":"Líder de Equipe","simbolo":"DGA-10","natureza":"Função","quantidade":"4"},{"id":"d148","setorId":"s103","denominacao":"Gerente","simbolo":"DGA-6","natureza":"Função","quantidade":"1"},{"id":"d149","setorId":"s104","denominacao":"Gerente","simbolo":"DGA-6","natureza":"Função","quantidade":"1"},{"id":"d150","setorId":"s105","denominacao":"Chefe de Núcleo III","simbolo":"DGA-9","natureza":"Função","quantidade":"1"},{"id":"d151","setorId":"s107","denominacao":"Diretor de Penitenciária II","simbolo":"DGA-4","natureza":"Função","quantidade":"1"},{"id":"d152","setorId":"s107","denominacao":"Líder de Equipe","simbolo":"DGA-10","natureza":"Função","quantidade":"1"},{"id":"d153","setorId":"s108","denominacao":"Subdiretor de Penitenciária II","simbolo":"DGA-6","natureza":"Função","quantidade":"1"},{"id":"d154","setorId":"s108","denominacao":"Líder de Equipe","simbolo":"DGA-10","natureza":"Função","quantidade":"4"},{"id":"d155","setorId":"s109","denominacao":"Gerente","simbolo":"DGA-6","natureza":"Função","quantidade":"1"},{"id":"d156","setorId":"s110","denominacao":"Gerente","simbolo":"DGA-6","natureza":"Função","quantidade":"1"},{"id":"d157","setorId":"s111","denominacao":"Chefe de Núcleo III","simbolo":"DGA-9","natureza":"Função","quantidade":"1"},{"id":"d158","setorId":"s113","denominacao":"Diretor de Cadeia III","simbolo":"DGA-5","natureza":"Função","quantidade":"1"},{"id":"d159","setorId":"s114","denominacao":"Diretor de Cadeia III","simbolo":"DGA-5","natureza":"Função","quantidade":"1"},{"id":"d160","setorId":"s115","denominacao":"Diretor de Cadeia II","simbolo":"DGA-6","natureza":"Função","quantidade":"1"},{"id":"d161","setorId":"s116","denominacao":"Diretor de Cadeia II","simbolo":"DGA-6","natureza":"Função","quantidade":"1"},{"id":"d162","setorId":"s117","denominacao":"Diretor de Cadeia II","simbolo":"DGA-6","natureza":"Função","quantidade":"1"},{"id":"d163","setorId":"s118","denominacao":"Diretor de Cadeia II","simbolo":"DGA-6","natureza":"Função","quantidade":"1"},{"id":"d164","setorId":"s119","denominacao":"Diretor de Cadeia II","simbolo":"DGA-6","natureza":"Função","quantidade":"1"},{"id":"d165","setorId":"s120","denominacao":"Diretor de Cadeia II","simbolo":"DGA-6","natureza":"Função","quantidade":"1"},{"id":"d166","setorId":"s121","denominacao":"Diretor de Cadeia II","simbolo":"DGA-6","natureza":"Função","quantidade":"1"},{"id":"d167","setorId":"s121","denominacao":"Líder de Equipe","simbolo":"DGA-10","natureza":"Função","quantidade":"2"},{"id":"d168","setorId":"s122","denominacao":"Diretor de Cadeia II","simbolo":"DGA-6","natureza":"Função","quantidade":"1"},{"id":"d169","setorId":"s123","denominacao":"Diretor de Cadeia I","simbolo":"DGA-6","natureza":"Função","quantidade":"1"},{"id":"d170","setorId":"s124","denominacao":"Diretor de Cadeia I","simbolo":"DGA-6","natureza":"Função","quantidade":"1"},{"id":"d171","setorId":"s125","denominacao":"Diretor de Penitenciária I","simbolo":"DGA-3","natureza":"Função","quantidade":"1"},{"id":"d172","setorId":"s125","denominacao":"Líder de Equipe","simbolo":"DGA-10","natureza":"Função","quantidade":"1"},{"id":"d173","setorId":"s126","denominacao":"Subdiretor de Penitenciária I","simbolo":"DGA-5","natureza":"Função","quantidade":"1"},{"id":"d174","setorId":"s126","denominacao":"Líder de Equipe","simbolo":"DGA-10","natureza":"Função","quantidade":"4"},{"id":"d175","setorId":"s127","denominacao":"Gerente","simbolo":"DGA-6","natureza":"Função","quantidade":"1"},{"id":"d176","setorId":"s128","denominacao":"Gerente","simbolo":"DGA-6","natureza":"Função","quantidade":"1"},{"id":"d177","setorId":"s129","denominacao":"Chefe de Núcleo III","simbolo":"DGA-9","natureza":"Função","quantidade":"1"},{"id":"d178","setorId":"s131","denominacao":"Diretor de Centro de Ressocialização I","simbolo":"DGA-4","natureza":"Função","quantidade":"1"},{"id":"d179","setorId":"s131","denominacao":"Líder de Equipe","simbolo":"DGA-10","natureza":"Função","quantidade":"1"},{"id":"d180","setorId":"s132","denominacao":"Subdiretor de Centro de Ressocialização I","simbolo":"DGA-6","natureza":"Função","quantidade":"1"},{"id":"d181","setorId":"s132","denominacao":"Líder de Equipe","simbolo":"DGA-10","natureza":"Função","quantidade":"4"},{"id":"d182","setorId":"s133","denominacao":"Gerente","simbolo":"DGA-6","natureza":"Função","quantidade":"1"},{"id":"d183","setorId":"s134","denominacao":"Gerente","simbolo":"DGA-6","natureza":"Função","quantidade":"1"},{"id":"d184","setorId":"s136","denominacao":"Diretor de Centro de Ressocialização II","simbolo":"DGA-5","natureza":"Função","quantidade":"1"},{"id":"d185","setorId":"s136","denominacao":"Líder de Equipe","simbolo":"DGA-10","natureza":"Função","quantidade":"4"},{"id":"d186","setorId":"s137","denominacao":"Diretor de Centro de Detenção Provisória II","simbolo":"DGA-5","natureza":"Função","quantidade":"1"},{"id":"d187","setorId":"s137","denominacao":"Líder de Equipe","simbolo":"DGA-10","natureza":"Função","quantidade":"1"},{"id":"d188","setorId":"s139","denominacao":"Diretor de Centro de Detenção Provisória II","simbolo":"DGA-5","natureza":"Função","quantidade":"1"},{"id":"d189","setorId":"s139","denominacao":"Líder de Equipe","simbolo":"DGA-10","natureza":"Função","quantidade":"1"},{"id":"d190","setorId":"s140","denominacao":"Diretor de Centro de Detenção Provisória II","simbolo":"DGA-5","natureza":"Função","quantidade":"1"},{"id":"d191","setorId":"s140","denominacao":"Líder de Equipe","simbolo":"DGA-10","natureza":"Função","quantidade":"1"},{"id":"d192","setorId":"s141","denominacao":"Diretor de Centro de Detenção Provisória II","simbolo":"DGA-5","natureza":"Função","quantidade":"1"},{"id":"d193","setorId":"s141","denominacao":"Líder de Equipe","simbolo":"DGA-10","natureza":"Função","quantidade":"1"},{"id":"d194","setorId":"s142","denominacao":"Diretor de Centro de Detenção Provisória II","simbolo":"DGA-5","natureza":"Função","quantidade":"1"},{"id":"d195","setorId":"s142","denominacao":"Líder de Equipe","simbolo":"DGA-10","natureza":"Função","quantidade":"1"},{"id":"d196","setorId":"s144","denominacao":"Diretor de Centro de Detenção Provisória II","simbolo":"DGA-5","natureza":"Função","quantidade":"1"},{"id":"d197","setorId":"s144","denominacao":"Líder de Equipe","simbolo":"DGA-10","natureza":"Função","quantidade":"1"},{"id":"d198","setorId":"s146","denominacao":"Diretor de Cadeia III","simbolo":"DGA-5","natureza":"Função","quantidade":"1"},{"id":"d199","setorId":"s147","denominacao":"Diretor de Cadeia III","simbolo":"DGA-5","natureza":"Função","quantidade":"1"},{"id":"d200","setorId":"s148","denominacao":"Diretor de Cadeia III","simbolo":"DGA-5","natureza":"Função","quantidade":"1"},{"id":"d201","setorId":"s149","denominacao":"Diretor de Cadeia III","simbolo":"DGA-5","natureza":"Função","quantidade":"1"},{"id":"d202","setorId":"s150","denominacao":"Diretor de Cadeia II","simbolo":"DGA-6","natureza":"Função","quantidade":"1"},{"id":"d203","setorId":"s151","denominacao":"Diretor de Cadeia II","simbolo":"DGA-6","natureza":"Função","quantidade":"1"},{"id":"d204","setorId":"s152","denominacao":"Diretor de Cadeia II","simbolo":"DGA-6","natureza":"Função","quantidade":"1"},{"id":"d205","setorId":"s153","denominacao":"Diretor de Cadeia II","simbolo":"DGA-6","natureza":"Função","quantidade":"1"},{"id":"d206","setorId":"s154","denominacao":"Diretor de Cadeia II","simbolo":"DGA-6","natureza":"Função","quantidade":"1"},{"id":"d207","setorId":"s155","denominacao":"Diretor de Cadeia II","simbolo":"DGA-6","natureza":"Função","quantidade":"1"},{"id":"d208","setorId":"s156","denominacao":"Diretor de Cadeia II","simbolo":"DGA-6","natureza":"Função","quantidade":"1"},{"id":"d209","setorId":"s157","denominacao":"Diretor de Cadeia II","simbolo":"DGA-6","natureza":"Função","quantidade":"1"},{"id":"d210","setorId":"s158","denominacao":"Diretor de Cadeia II","simbolo":"DGA-6","natureza":"Função","quantidade":"1"},{"id":"d211","setorId":"s159","denominacao":"Diretor de Cadeia II","simbolo":"DGA-6","natureza":"Função","quantidade":"1"},{"id":"d212","setorId":"s160","denominacao":"Diretor de Cadeia II","simbolo":"DGA-6","natureza":"Função","quantidade":"1"},{"id":"d213","setorId":"s161","denominacao":"Diretor de Cadeia II","simbolo":"DGA-6","natureza":"Função","quantidade":"1"}],"valores":[{"id":"vc01","simbolo":"DGA-1","natureza":"Cargo","valor":"30690.50","fonte":"Planilha DGAs SEJUS – Decreto 2.302/2026"},{"id":"vc02","simbolo":"DGA-2","natureza":"Cargo","valor":"15764.89","fonte":"Planilha DGAs SEJUS – Decreto 2.302/2026"},{"id":"vc03","simbolo":"DGA-3","natureza":"Cargo","valor":"11539.90","fonte":"Planilha DGAs SEJUS – Decreto 2.302/2026"},{"id":"vc04","simbolo":"DGA-4","natureza":"Cargo","valor":"9416.89","fonte":"Planilha DGAs SEJUS – Decreto 2.302/2026"},{"id":"vc05","simbolo":"DGA-5","natureza":"Cargo","valor":"6768.39","fonte":"Planilha DGAs SEJUS – Decreto 2.302/2026"},{"id":"vc06","simbolo":"DGA-6","natureza":"Cargo","valor":"5225.52","fonte":"Planilha DGAs SEJUS – Decreto 2.302/2026"},{"id":"vc07","simbolo":"DGA-7","natureza":"Cargo","valor":"3934.91","fonte":"Planilha DGAs SEJUS – Decreto 2.302/2026"},{"id":"vc08","simbolo":"DGA-8","natureza":"Cargo","valor":"3707.91","fonte":"Planilha DGAs SEJUS – Decreto 2.302/2026"},{"id":"vc09","simbolo":"DGA-9","natureza":"Cargo","valor":"2194.47","fonte":"Planilha DGAs SEJUS – Decreto 2.302/2026"},{"id":"vc10","simbolo":"DGA-10","natureza":"Cargo","valor":"1643.74","fonte":"Planilha DGAs SEJUS – Decreto 2.302/2026"},{"id":"vf01","simbolo":"DGA-1","natureza":"Função","valor":"21483.34","fonte":"Planilha DGAs SEJUS – Decreto 2.302/2026"},{"id":"vf02","simbolo":"DGA-2","natureza":"Função","valor":"11035.41","fonte":"Planilha DGAs SEJUS – Decreto 2.302/2026"},{"id":"vf03","simbolo":"DGA-3","natureza":"Função","valor":"8077.93","fonte":"Planilha DGAs SEJUS – Decreto 2.302/2026"},{"id":"vf04","simbolo":"DGA-4","natureza":"Função","valor":"6591.83","fonte":"Planilha DGAs SEJUS – Decreto 2.302/2026"},{"id":"vf05","simbolo":"DGA-5","natureza":"Função","valor":"4737.87","fonte":"Planilha DGAs SEJUS – Decreto 2.302/2026"},{"id":"vf06","simbolo":"DGA-6","natureza":"Função","valor":"3657.86","fonte":"Planilha DGAs SEJUS – Decreto 2.302/2026"},{"id":"vf07","simbolo":"DGA-7","natureza":"Função","valor":"3344.67","fonte":"Planilha DGAs SEJUS – Decreto 2.302/2026"},{"id":"vf08","simbolo":"DGA-8","natureza":"Função","valor":"3151.71","fonte":"Planilha DGAs SEJUS – Decreto 2.302/2026"},{"id":"vf09","simbolo":"DGA-9","natureza":"Função","valor":"1865.31","fonte":"Planilha DGAs SEJUS – Decreto 2.302/2026"},{"id":"vf10","simbolo":"DGA-10","natureza":"Função","valor":"1397.19","fonte":"Planilha DGAs SEJUS – Decreto 2.302/2026"}],"parametros":[{"id":"anexoII","valor":"{\"DGA-1\": {\"cargo\": 1, \"funcao\": 0}, \"DGA-2\": {\"cargo\": 5, \"funcao\": 1}, \"DGA-3\": {\"cargo\": 5, \"funcao\": 12}, \"DGA-4\": {\"cargo\": 2, \"funcao\": 6}, \"DGA-5\": {\"cargo\": 13, \"funcao\": 43}, \"DGA-6\": {\"cargo\": 9, \"funcao\": 58}, \"DGA-7\": {\"cargo\": 0, \"funcao\": 5}, \"DGA-8\": {\"cargo\": 0, \"funcao\": 3}, \"DGA-9\": {\"cargo\": 0, \"funcao\": 35}, \"DGA-10\": {\"cargo\": 0, \"funcao\": 87}}"},{"id":"decreto","valor":"Decreto nº 2.302, de 26 de outubro de 2026 (DOE nº 29.345, de 27/10/2026) – em vigor em 02/11/2026"}]};
+
+const NIVEIS = ['Decisão Colegiada','Direção Superior','Apoio Estratégico e Especializado','Assessoramento Superior','Administração Sistêmica','Execução Programática','Administração Regionalizada e Desconcentrada','Administração Descentralizada'];
+const COR_NIVEL = {'Decisão Colegiada':'#7c3aed','Direção Superior':'#0f2a4a','Apoio Estratégico e Especializado':'#0e7490','Assessoramento Superior':'#64748b','Administração Sistêmica':'#15803d','Execução Programática':'#c2410c','Administração Regionalizada e Desconcentrada':'#be123c','Administração Descentralizada':'#a16207'};
+const TIPOS = ['Gabinete','Conselho','Comissão','Ouvidoria','Unidade','Núcleo','Superintendência','Coordenadoria','Gerência','Diretoria','Subdiretoria','Fundação','Outro'];
+const SITUACOES = ['Ativo','Em revisão','Proposto','Extinto'];
+const SIMBOLOS = ['DGA-1','DGA-2','DGA-3','DGA-4','DGA-5','DGA-6','DGA-7','DGA-8','DGA-9','DGA-10'];
+const SIT_CHEFIA = ['Titular','Interino','Vago','Em nomeação'];
+const TIPOS_VINC = ['Localização','Colegiado vinculado','Administração indireta','Apoio técnico','Coordenação funcional','Outro'];
+const SECOES = { estrutura: 'Estrutura (unidades e vínculos)', dga: 'Quadro de DGAs', valores: 'Valores DGA', chefias: 'Chefias', historico: 'Histórico' };
+const NIVEIS_SEC = { oculto: 'Oculto', ver: 'Só ver', editar: 'Editar', completo: 'Completo (também excluir)' };
+
+/* ===================== utilidades ===================== */
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => Array.from(el.querySelectorAll(s));
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const norm = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+const novoId = p => p + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+function num(v) {
+  if (v == null || v === '') return 0;
+  if (typeof v === 'number') return v;
+  const s = String(v).replace(/R\$\s?/, '').trim();
+  const n = /,\d{1,2}$/.test(s) ? Number(s.replace(/\./g, '').replace(',', '.')) : Number(s.replace(/[^\d.-]/g, ''));
+  return isFinite(n) ? n : 0;
+}
+const fmtR = v => (Number(v) || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+const fmtN = v => (Number(v) || 0).toLocaleString('pt-BR');
+const fmtData = iso => { if (!iso) return ''; const d = new Date(iso); return isNaN(d) ? esc(iso) : d.toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' }); };
+const natKey = n => norm(n).startsWith('c') ? 'Cargo' : 'Função';
+const simbKey = s => { const m = String(s || '').match(/\d+/); return m ? 'DGA-' + Number(m[0]) : String(s || ''); };
+function aviso(t, tipo) {
+  const d = document.createElement('div'); d.className = 'aviso ' + (tipo || ''); d.textContent = t;
+  $('#avisos').appendChild(d); setTimeout(() => d.remove(), tipo === 'erro' ? 7000 : 3500);
+}
+function baixar(nome, conteudo, tipo) {
+  const b = new Blob([conteudo], { type: tipo || 'text/plain' }), a = document.createElement('a');
+  a.href = URL.createObjectURL(b); a.download = nome; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+const LS = { get: k => { try { return localStorage.getItem('gaborg-sejus:' + k); } catch (e) { return null; } }, set: (k, v) => { try { v == null ? localStorage.removeItem('gaborg-sejus:' + k) : localStorage.setItem('gaborg-sejus:' + k, v); } catch (e) {} } };
+
+/* ===================== estado ===================== */
+const S = { modo: null, url: LS.get('url') || URL_PADRAO, token: LS.get('token') || '', usuario: null, dados: null, versao: '', idx: null, tela: 'painel', pendentes: 0, ultimaSinc: null };
+const VAZIO = () => ({ setores: [], vinculos: [], dgas: [], valores: [], chefias: [], historico: [], parametros: [] });
+
+/* ===================== comunicação com o Apps Script ===================== */
+async function api(action, corpo) {
+  if (S.modo === 'demo') return demoApi(action, corpo || {});
+  if (!S.url) throw new Error('Informe o endereço do Apps Script (Endereço /exec) na tela de entrada.');
+  let r;
+  try {
+    r = await fetch(S.url, { method: 'POST', redirect: 'follow', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(Object.assign({}, corpo, { action, token: S.token })) });
+  } catch (e) { throw new Error('Sem conexão com a planilha. Verifique a internet e o endereço do Apps Script.'); }
+  let j; try { j = await r.json(); } catch (e) { throw new Error('Resposta inesperada do Apps Script. Confira se a implantação está como "Qualquer pessoa".'); }
+  if (j.status !== 'success') { const e = new Error(j.message || 'Erro no servidor.'); e.code = j.code; throw e; }
+  return j;
+}
+function tratarErroSessao(e) {
+  if (e && e.code === 'AUTH') { sair(e.message); return true; }
+  if (e && e.code === 'TROCAR_SENHA') { mostrarTroca(); return true; }
+  return false;
+}
+
+/* ===================== modo demonstração ===================== */
+const PERFIL_ADMIN_DEMO = { id: 'Administrador', nome: 'Administrador', sistema: true, administrar: true, estruturaOficial: true, secoes: { estrutura: 'completo', dga: 'completo', valores: 'completo', chefias: 'completo', historico: 'completo' }, extras: { exportar: true } };
+let DEMO = null;
+function demoApi(action, c) {
+  const copia = o => JSON.parse(JSON.stringify(o));
+  if (action === 'read') return { status: 'success', dados: copia(DEMO), versao: 'demo', usuario: S.usuario };
+  if (action === 'version') return { status: 'success', versao: 'demo' };
+  if (action === 'batch') {
+    (c.ops || []).forEach(o => {
+      const l = DEMO[o.table]; if (!l) return; const i = l.findIndex(r => r.id === o.record.id);
+      if (o.op === 'delete') { if (i >= 0) l.splice(i, 1); }
+      else if (i >= 0) Object.assign(l[i], o.record); else l.push(Object.assign({}, o.record));
+    });
+    return { status: 'success', versao: 'demo' };
+  }
+  if (action === 'replace_all') { Object.keys(c.dados).forEach(k => { if (Array.isArray(c.dados[k])) DEMO[k] = copia(c.dados[k]); }); return { status: 'success', versao: 'demo' }; }
+  throw new Error('Não disponível na demonstração: precisa da planilha (usuários, perfis e registro de acessos).');
+}
+function entrarDemo() {
+  S.modo = 'demo'; S.token = '';
+  DEMO = Object.assign(VAZIO(), JSON.parse(JSON.stringify(SEED)));
+  DEMO.historico = [{ id: 'h0', setorId: '', data: new Date().toISOString(), usuario: 'Demonstração', acao: 'Estrutura do Decreto nº 2.302/2026 carregada' }];
+  S.usuario = { id: 'demo', login: 'demo', nome: 'Demonstração', perfil: 'Administrador', acesso: PERFIL_ADMIN_DEMO };
+  iniciarApp();
+}
+
+/* ===================== login ===================== */
+function telaLogin(msg, tipo) {
+  $('#app').classList.add('oculto'); $('#login').classList.remove('oculto');
+  $('#l-entrar').classList.remove('oculto'); $('#l-troca').classList.add('oculto');
+  $('#l-url').value = S.url || '';
+  $('#l-msg').innerHTML = msg ? '<div class="msg ' + (tipo || 'erro') + '">' + esc(msg) + '</div>' : '';
+  if (!S.url) $('details.cfg').open = true;
+  setTimeout(() => $('#l-usuario').focus(), 50);
+}
+function mostrarTroca() {
+  $('#app').classList.add('oculto'); $('#login').classList.remove('oculto');
+  $('#l-entrar').classList.add('oculto'); $('#l-troca').classList.remove('oculto'); $('#t-msg').innerHTML = '';
+  setTimeout(() => $('#t-atual').focus(), 50);
+}
+$('#f-login').addEventListener('submit', async ev => {
+  ev.preventDefault();
+  const url = $('#l-url').value.trim(); if (url) { S.url = url; LS.set('url', url); }
+  const bt = $('#l-botao'); bt.disabled = true; bt.textContent = 'Entrando...'; $('#l-msg').innerHTML = '';
+  S.modo = 'planilha';
+  try {
+    const r = await api('login', { login: $('#l-usuario').value.trim(), senha: $('#l-senha').value, lembrar: $('#l-lembrar').checked });
+    S.token = r.token; S.usuario = r.usuario; LS.set('token', r.token); $('#l-senha').value = '';
+    if (r.usuario.trocarSenha === 'Sim') { $('#t-atual').value = ''; mostrarTroca(); }
+    else iniciarApp();
+  } catch (e) { $('#l-msg').innerHTML = '<div class="msg erro">' + esc(e.message) + '</div>'; }
+  finally { bt.disabled = false; bt.textContent = 'Entrar'; }
+});
+$('#f-troca').addEventListener('submit', async ev => {
+  ev.preventDefault();
+  const nova = $('#t-nova').value;
+  if (nova !== $('#t-conf').value) { $('#t-msg').innerHTML = '<div class="msg erro">As duas senhas novas não são iguais.</div>'; return; }
+  try {
+    const r = await api('change_password', { senhaAtual: $('#t-atual').value, novaSenha: nova });
+    S.token = r.token; S.usuario = r.usuario; LS.set('token', r.token);
+    ['#t-atual', '#t-nova', '#t-conf'].forEach(s => $(s).value = '');
+    aviso('Senha alterada.', 'ok'); iniciarApp();
+  } catch (e) { if (e.code === 'AUTH') return sair(e.message); $('#t-msg').innerHTML = '<div class="msg erro">' + esc(e.message) + '</div>'; }
+});
+$('#t-sair').onclick = () => sair();
+$('#l-demo').onclick = entrarDemo;
+$('#l-testar').onclick = async () => {
+  const url = $('#l-url').value.trim(); if (!url) return;
+  $('#l-teste').textContent = 'Testando...';
+  try {
+    const r = await (await fetch(url + (url.includes('?') ? '&' : '?') + 'action=ping')).json();
+    $('#l-teste').textContent = r.status === 'success' ? '✓ ' + (r.app || 'GABOrg') + ' v' + r.versao + (r.configurado ? '' : ' · falta executar configurarGABOrg') : '✗ ' + (r.message || 'erro');
+    if (r.status === 'success') { S.url = url; LS.set('url', url); }
+  } catch (e) { $('#l-teste').textContent = '✗ Não respondeu. Confira o endereço e se o acesso está como "Qualquer pessoa".'; }
+};
+function sair(msg) {
+  S.token = ''; LS.set('token', null); S.usuario = null; S.dados = null; S.modo = null; clearInterval(S.timer);
+  fecharCamada(); telaLogin(msg, msg ? 'alerta' : '');
+}
+
+/* ===================== início e sincronização ===================== */
+async function iniciarApp() {
+  $('#login').classList.add('oculto'); $('#app').classList.remove('oculto');
+  $('#faixa-demo').classList.toggle('oculto', S.modo !== 'demo');
+  $('#tela').innerHTML = '<div class="carregando"><div class="giro"></div> Lendo a planilha...</div>';
+  try { await recarregar(); } catch (e) { if (tratarErroSessao(e)) return; $('#tela').innerHTML = '<div class="msg erro">' + esc(e.message) + '</div>'; return; }
+  montarTopo(); irPara(location.hash.slice(1) || 'painel');
+  clearInterval(S.timer);
+  if (S.modo === 'planilha') S.timer = setInterval(verificarVersao, 20000);
+}
+async function recarregar() {
+  const r = await api('read');
+  S.dados = Object.assign(VAZIO(), r.dados); S.versao = r.versao; if (r.usuario) S.usuario = r.usuario;
+  S.ultimaSinc = new Date(); indexar(); atualizarSinc();
+}
+async function verificarVersao() {
+  if (S.pendentes || document.hidden || !S.token) return;
+  try {
+    const r = await api('version');
+    if (r.versao !== S.versao) { await recarregar(); renderTela(true); aviso('Dados atualizados com alterações de outras pessoas.'); }
+    else { S.ultimaSinc = new Date(); atualizarSinc(); }
+  } catch (e) { tratarErroSessao(e); }
+}
+function atualizarSinc() { $('#sinc').textContent = S.modo === 'demo' ? 'demonstração' : S.pendentes ? 'gravando...' : S.ultimaSinc ? 'sincronizado ' + S.ultimaSinc.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }) : ''; }
+
+/* Grava um lote: aplica na hora na tela e manda para a planilha; se der erro, relê a planilha. */
+async function salvar(ops, historico) {
+  ops = ops.filter(Boolean);
+  if (historico) [].concat(historico).forEach(h => ops.push({ op: 'upsert', table: 'historico', record: Object.assign({ id: novoId('h'), data: new Date().toISOString(), usuario: S.usuario.nome || S.usuario.login }, h) }));
+  if (!ops.length) return true;
+  ops.forEach(o => {
+    const l = S.dados[o.table]; if (!l) return; const i = l.findIndex(r => r.id === o.record.id);
+    if (o.op === 'delete') { if (i >= 0) l.splice(i, 1); }
+    else if (i >= 0) Object.assign(l[i], o.record); else (o.table === 'historico' ? l.unshift(Object.assign({}, o.record)) : l.push(Object.assign({}, o.record)));
+  });
+  indexar(); S.pendentes++; atualizarSinc();
+  try { const r = await api('batch', { ops }); if (r.versao) S.versao = r.versao; S.ultimaSinc = new Date(); return true; }
+  catch (e) {
+    if (!tratarErroSessao(e)) aviso(e.message, 'erro');
+    try { await recarregar(); } catch (x) {}
+    renderTela(true); return false;
+  } finally { S.pendentes--; atualizarSinc(); }
+}
+
+/* ===================== índices e cálculos ===================== */
+function indexar() {
+  const d = S.dados, porId = new Map(), filhos = new Map(), dgasPor = new Map(), chefiaPor = new Map(), val = new Map();
+  d.setores.forEach(s => porId.set(s.id, s));
+  d.setores.forEach(s => { const p = s.paiId && porId.has(s.paiId) ? s.paiId : ''; if (!filhos.has(p)) filhos.set(p, []); filhos.get(p).push(s); });
+  filhos.forEach(l => l.sort((a, b) => (num(a.ordem) - num(b.ordem)) || a.nome.localeCompare(b.nome, 'pt-BR')));
+  d.dgas.forEach(x => { if (!dgasPor.has(x.setorId)) dgasPor.set(x.setorId, []); dgasPor.get(x.setorId).push(x); });
+  d.chefias.forEach(c => chefiaPor.set(c.setorId, c));
+  d.valores.forEach(v => val.set(simbKey(v.simbolo) + '|' + natKey(v.natureza), num(v.valor)));
+  const raizes = filhos.get('') || [];
+  const raiz = raizes.find(s => norm(s.nome).includes('gabinete do secretario de estado')) || raizes[0] || null;
+  S.idx = { porId, filhos, dgasPor, chefiaPor, val, raiz, raizes };
+}
+const valorDe = (simb, nat) => S.idx.val.get(simbKey(simb) + '|' + natKey(nat)) || 0;
+function resumoUnidade(id) {
+  const r = { c: 0, f: 0, custo: 0 };
+  (S.idx.dgasPor.get(id) || []).forEach(x => { const q = num(x.quantidade); if (natKey(x.natureza) === 'Cargo') r.c += q; else r.f += q; r.custo += q * valorDe(x.simbolo, x.natureza); });
+  return r;
+}
+function resumoArvore(id) {
+  const r = resumoUnidade(id); let n = 1;
+  (S.idx.filhos.get(id) || []).forEach(f => { const x = resumoArvore(f.id); r.c += x.c; r.f += x.f; r.custo += x.custo; n += x.n; });
+  r.n = n; return r;
+}
+function descendentes(id, out = new Set()) { (S.idx.filhos.get(id) || []).forEach(f => { out.add(f.id); descendentes(f.id, out); }); return out; }
+function caminho(id) { const o = []; let s = S.idx.porId.get(id), g = 0; while (s && g++ < 50) { o.unshift(s); s = S.idx.porId.get(s.paiId); } return o; }
+function areaDe(id) { const c = caminho(id); return c.length > 1 ? c[1] : c[0]; }
+function areaGabinete(id) {
+  const c = caminho(id); const g = c.slice(1).find(s => s.tipo === 'Gabinete' && s.paiId === (S.idx.raiz || {}).id);
+  return g || S.idx.raiz || c[0];
+}
+const nomeCurto = s => s ? (s.sigla ? s.sigla + ' · ' : '') + s.nome : '';
+function anexoII() { try { return JSON.parse((S.dados.parametros.find(p => p.id === 'anexoII') || {}).valor || '{}'); } catch (e) { return {}; } }
+function totaisPorSimbolo() {
+  const t = {}; SIMBOLOS.forEach(k => t[k] = { c: 0, f: 0 });
+  S.dados.dgas.forEach(x => { const k = simbKey(x.simbolo); t[k] = t[k] || { c: 0, f: 0 }; if (natKey(x.natureza) === 'Cargo') t[k].c += num(x.quantidade); else t[k].f += num(x.quantidade); });
+  return t;
+}
+
+/* ===================== permissões ===================== */
+const acesso = () => (S.usuario && S.usuario.acesso) || { secoes: {}, extras: {} };
+const nivelSec = k => acesso().administrar ? 'completo' : (acesso().secoes[k] || 'oculto');
+const ve = k => nivelSec(k) !== 'oculto';
+const edita = k => ['editar', 'completo'].includes(nivelSec(k));
+const exclui = k => nivelSec(k) === 'completo';
+const oficial = () => !!(acesso().administrar || acesso().estruturaOficial);
+const P = {
+  estrutura: () => oficial() && edita('estrutura'), estruturaExcluir: () => oficial() && exclui('estrutura'),
+  dga: () => oficial() && edita('dga'), dgaExcluir: () => oficial() && exclui('dga'),
+  chefias: () => edita('chefias'), valores: () => edita('valores') || edita('dga'),
+  admin: () => !!acesso().administrar, exportar: () => !!(acesso().administrar || (acesso().extras || {}).exportar)
+};
+
+/* ===================== topo e navegação ===================== */
+const TELAS = [
+  { id: 'painel', nome: 'Painel', ve: () => true },
+  { id: 'organograma', nome: 'Organograma', ve: () => true },
+  { id: 'unidades', nome: 'Unidades', ve: () => ve('estrutura') },
+  { id: 'dga', nome: 'Quadro de DGAs', ve: () => ve('dga') },
+  { id: 'chefias', nome: 'Chefias', ve: () => ve('chefias') },
+  { id: 'valores', nome: 'Valores DGA', ve: () => ve('valores') || ve('dga') },
+  { id: 'historico', nome: 'Histórico', ve: () => ve('historico') },
+  { id: 'admin', nome: 'Administração', ve: () => P.admin() }
+];
+function montarTopo() {
+  $('#menu').innerHTML = TELAS.filter(t => t.ve()).map(t => '<a href="#' + t.id + '" data-t="' + t.id + '">' + t.nome + '</a>').join('');
+  const u = S.usuario, ini = String(u.nome || u.login || '?').trim().split(/\s+/).map(x => x[0]).slice(0, 2).join('').toUpperCase();
+  $('#avatar').textContent = ini;
+  $('#menu-u').innerHTML = '<div class="cab"><b>' + esc(u.nome) + '</b><br><small>' + esc(u.login) + ' · perfil ' + esc(u.perfil) + '</small></div>' +
+    (S.modo === 'planilha' ? '<button data-a="senha">Trocar minha senha</button><button data-a="recarregar">Recarregar dados da planilha</button>' : '') +
+    (P.exportar() ? '<button data-a="exportar">Exportar para Excel (.xlsx)</button>' : '') +
+    '<button data-a="sair">Sair</button><div class="sub" style="padding:6px 10px 2px">GABOrg SEJUS v' + VERSAO_APP + '</div>';
+}
+$('#avatar').onclick = e => { e.stopPropagation(); $('#menu-u').classList.toggle('oculto'); };
+document.addEventListener('click', e => { if (!e.target.closest('.usuario')) $('#menu-u').classList.add('oculto'); });
+$('#menu-u').addEventListener('click', async e => {
+  const a = e.target.closest('button') && e.target.closest('button').dataset.a; if (!a) return;
+  $('#menu-u').classList.add('oculto');
+  if (a === 'sair') sair();
+  if (a === 'senha') modalTrocarSenha();
+  if (a === 'exportar') exportarExcel();
+  if (a === 'recarregar') { try { await recarregar(); renderTela(true); aviso('Dados recarregados.', 'ok'); } catch (x) { if (!tratarErroSessao(x)) aviso(x.message, 'erro'); } }
+});
+window.addEventListener('hashchange', () => { if (S.dados) irPara(location.hash.slice(1)); });
+function irPara(t) {
+  const tela = TELAS.find(x => x.id === t && x.ve()) ? t : 'painel';
+  S.tela = tela; if (location.hash.slice(1) !== tela) history.replaceState(null, '', '#' + tela);
+  $$('#menu a').forEach(a => a.classList.toggle('ativo', a.dataset.t === tela));
+  renderTela();
+}
+function renderTela(manter) {
+  if (!S.dados) return;
+  const y = window.scrollY;
+  ({ painel: telaPainel, organograma: telaOrganograma, unidades: telaUnidades, dga: telaDga, chefias: telaChefias, valores: telaValores, historico: telaHistorico, admin: telaAdmin })[S.tela]();
+  if (manter) window.scrollTo(0, y); else window.scrollTo(0, 0);
+}
+const cabecalho = (t, sub, acoes) => '<div class="titulo"><div><h1>' + t + '</h1>' + (sub ? '<p>' + sub + '</p>' : '') + '</div><div class="acoes">' + (acoes || '') + '</div></div>';
+
+/* ===================== PAINEL ===================== */
+function telaPainel() {
+  const d = S.dados, ativos = d.setores.filter(s => s.status !== 'Extinto');
+  const tot = totaisPorSimbolo(), ax = anexoII();
+  let c = 0, f = 0, custo = 0, dif = 0;
+  SIMBOLOS.forEach(k => { c += tot[k].c; f += tot[k].f; custo += tot[k].c * valorDe(k, 'Cargo') + tot[k].f * valorDe(k, 'Função'); const a = ax[k] || { cargo: 0, funcao: 0 }; dif += Math.abs(tot[k].c - a.cargo) + Math.abs(tot[k].f - a.funcao); });
+  const comTit = ativos.filter(s => (S.idx.chefiaPor.get(s.id) || {}).titular).length;
+  const conf = Object.keys(ax).length ? (dif === 0 ? '<span class="tag ok">confere com o Anexo II</span>' : '<span class="tag alerta">' + dif + ' diferença(s) com o Anexo II</span>') : '';
+  // por área (gabinetes)
+  const areas = new Map();
+  ativos.forEach(s => { const a = areaGabinete(s.id); if (!a) return; const o = areas.get(a.id) || { s: a, n: 0, c: 0, f: 0, custo: 0 }; const r = resumoUnidade(s.id); o.n++; o.c += r.c; o.f += r.f; o.custo += r.custo; areas.set(a.id, o); });
+  const la = [...areas.values()].sort((a, b) => b.custo - a.custo), maxA = Math.max(1, ...la.map(x => x.custo));
+  const porNivel = NIVEIS.map(n => ({ n, q: ativos.filter(s => s.nivel === n).length })).filter(x => x.q), maxN = Math.max(1, ...porNivel.map(x => x.q));
+  const porTipo = {}; ativos.forEach(s => porTipo[s.tipo || 'Outro'] = (porTipo[s.tipo || 'Outro'] || 0) + 1);
+  const lt = Object.entries(porTipo).sort((a, b) => b[1] - a[1]), maxT = Math.max(1, ...lt.map(x => x[1]));
+  const decreto = (d.parametros.find(p => p.id === 'decreto') || {}).valor || 'Decreto nº 2.302/2026';
+  $('#tela').innerHTML = cabecalho('Painel da estrutura', esc(decreto)) +
+    '<div class="kpis">' +
+    kpi('Unidades ativas', fmtN(ativos.length), (d.setores.length - ativos.length) ? (d.setores.length - ativos.length) + ' extinta(s)' : 'em ' + porNivel.length + ' níveis') +
+    kpi('Cargos em comissão', fmtN(c), 'DGA · natureza cargo') +
+    kpi('Funções de confiança', fmtN(f), 'DGA · natureza função') +
+    kpi('Custo mensal dos DGAs', fmtR(custo), fmtR(custo * 12) + ' por ano') +
+    kpi('Chefias informadas', comTit + ' / ' + ativos.length, ativos.length ? Math.round(comTit * 100 / ativos.length) + '% das unidades' : '') +
+    '</div>' + (conf ? '<p style="margin:-4px 0 14px">' + conf + ' <a href="#dga" class="sub">ver conferência</a></p>' : '') +
+    '<div class="grade g2">' +
+    '<div class="card"><h3>Custo mensal dos DGAs por área</h3><div class="barras">' + la.map(o => '<div class="lin"><span class="rot" title="' + esc(o.s.nome) + '">' + esc(o.s.nome.replace('Gabinete do Secretário Adjunto', 'GSA').replace('Gabinete do Secretário de Estado de Justiça', 'Gabinete do Secretário (direto)')) + '</span><div class="trilho"><div class="enche" style="width:' + (o.custo * 100 / maxA).toFixed(1) + '%"></div></div><span class="val">' + fmtR(o.custo) + '<br><span class="sub">' + o.n + ' un. · ' + o.c + ' C · ' + o.f + ' F</span></span></div>').join('') + '</div></div>' +
+    '<div class="card"><h3>Unidades por nível do decreto</h3><div class="barras">' + porNivel.map(x => '<div class="lin"><span class="rot">' + esc(x.n) + '</span><div class="trilho"><div class="enche" style="background:' + (COR_NIVEL[x.n] || '#334155') + ';width:' + (x.q * 100 / maxN).toFixed(1) + '%"></div></div><span class="val">' + x.q + '</span></div>').join('') + '</div>' +
+    '<h3 style="margin-top:16px">Unidades por tipo</h3><div class="barras">' + lt.map(([t, q]) => '<div class="lin"><span class="rot">' + esc(t) + '</span><div class="trilho"><div class="enche" style="background:#64748b;width:' + (q * 100 / maxT).toFixed(1) + '%"></div></div><span class="val">' + q + '</span></div>').join('') + '</div></div>' +
+    '<div class="card"><h3>Últimas alterações</h3>' + listaHistorico(d.historico.slice(0, 8)) + (ve('historico') ? '<a href="#historico" class="sub">ver todo o histórico</a>' : '') + '</div>' +
+    '</div>';
+  $$('#tela [data-un]').forEach(a => a.onclick = e => { e.preventDefault(); abrirUnidade(a.dataset.un); });
+}
+const kpi = (t, v, s) => '<div class="kpi"><small>' + t + '</small><b>' + v + '</b><span>' + (s || '') + '</span></div>';
+function listaHistorico(l) {
+  if (!l.length) return '<div class="vazio">Nenhuma alteração registrada.</div>';
+  return '<ul class="lista-hist">' + l.map(h => { const s = S.idx.porId.get(h.setorId); return '<li>' + esc(h.acao) + (s ? ' · <a href="#" data-un="' + esc(s.id) + '">' + esc(s.nome) + '</a>' : '') + '<small>' + fmtData(h.data) + ' · ' + esc(h.usuario) + '</small></li>'; }).join('') + '</ul>';
+}
+
+/* ===================== ORGANOGRAMA ===================== */
+const ORG = { raiz: null, abertos: null, zoom: 1, busca: '', dgas: true, titulares: false, nivelCor: true };
+function telaOrganograma() {
+  if (!S.idx.raiz) { $('#tela').innerHTML = cabecalho('Organograma') + semEstrutura(); ligarSemEstrutura(); return; }
+  if (!ORG.raiz || !S.idx.porId.has(ORG.raiz)) ORG.raiz = S.idx.raiz.id;
+  if (!ORG.abertos) { ORG.abertos = new Set([S.idx.raiz.id]); }
+  const opcoes = S.dados.setores.filter(s => (S.idx.filhos.get(s.id) || []).length).sort((a, b) => caminho(a.id).length - caminho(b.id).length || num(a.ordem) - num(b.ordem));
+  $('#tela').innerHTML = cabecalho('Organograma', 'Clique numa caixa para ver os detalhes; use ▾ para abrir ou fechar as subordinadas. Arraste o fundo para navegar.',
+    '<button class="btn" id="o-imp">Imprimir / PDF</button>') +
+    '<div class="org-barra">' +
+    '<label class="sub">A partir de</label><select id="o-raiz">' + opcoes.map(s => '<option value="' + s.id + '"' + (s.id === ORG.raiz ? ' selected' : '') + '>' + '&nbsp;'.repeat(Math.max(0, caminho(s.id).length - 1) * 2) + esc(s.nome) + '</option>').join('') + '</select>' +
+    '<input type="search" id="o-busca" placeholder="Localizar unidade..." value="' + esc(ORG.busca) + '" list="o-lista"><datalist id="o-lista">' + S.dados.setores.map(s => '<option value="' + esc(s.nome) + '">').join('') + '</datalist>' +
+    '<button class="btn peq" id="o-um">Abrir 1 nível</button><button class="btn peq" id="o-tudo">Abrir tudo</button><button class="btn peq" id="o-fecha">Recolher</button>' +
+    '<label class="chk" style="margin:0"><input type="checkbox" id="o-dga"' + (ORG.dgas ? ' checked' : '') + '> DGAs</label>' +
+    '<label class="chk" style="margin:0"><input type="checkbox" id="o-tit"' + (ORG.titulares ? ' checked' : '') + '> Titulares</label>' +
+    '<span style="flex:1"></span><button class="btn peq" id="o-menos" title="Diminuir">−</button><span class="sub" id="o-z">' + Math.round(ORG.zoom * 100) + '%</span><button class="btn peq" id="o-mais" title="Aumentar">+</button><button class="btn peq" id="o-ajusta">Ajustar</button>' +
+    '</div><div class="org-palco" id="palco"><div class="org" id="org"></div></div>' +
+    '<div class="legenda">' + NIVEIS.map(n => '<span><i style="background:' + COR_NIVEL[n] + '"></i>' + esc(n) + '</span>').join('') + '</div>';
+  ORG.centrado = false; desenharOrg();
+  $('#o-raiz').onchange = e => { ORG.raiz = e.target.value; ORG.abertos.add(ORG.raiz); ORG.centrado = false; desenharOrg(); };
+  $('#o-busca').onchange = e => localizarOrg(e.target.value);
+  $('#o-busca').onkeydown = e => { if (e.key === 'Enter') localizarOrg(e.target.value); };
+  $('#o-um').onclick = () => { const vis = []; const v = id => { if (ORG.abertos.has(id)) (S.idx.filhos.get(id) || []).forEach(f => v(f.id)); else vis.push(id); }; v(ORG.raiz); vis.forEach(id => ORG.abertos.add(id)); desenharOrg(); };
+  $('#o-tudo').onclick = () => { ORG.abertos = new Set([ORG.raiz, ...descendentes(ORG.raiz)]); desenharOrg(); };
+  $('#o-fecha').onclick = () => { ORG.abertos = new Set([ORG.raiz]); desenharOrg(); };
+  $('#o-dga').onchange = e => { ORG.dgas = e.target.checked; desenharOrg(); };
+  $('#o-tit').onchange = e => { ORG.titulares = e.target.checked; desenharOrg(); };
+  $('#o-mais').onclick = () => zoomOrg(ORG.zoom * 1.15); $('#o-menos').onclick = () => zoomOrg(ORG.zoom / 1.15);
+  $('#o-ajusta').onclick = () => { const o = $('#org'); o.style.zoom = 1; const w = o.scrollWidth, pw = $('#palco').clientWidth - 10; zoomOrg(Math.min(1, pw / w)); };
+  $('#o-imp').onclick = () => window.print();
+  arrastarPalco($('#palco'));
+}
+function zoomOrg(z) { ORG.zoom = Math.max(0.25, Math.min(2, z)); const o = $('#org'); if (!o) return; o.style.zoom = ORG.zoom; $('#o-z').textContent = Math.round(ORG.zoom * 100) + '%'; }
+function arrastarPalco(p) {
+  let ini = null;
+  p.onmousedown = e => { if (e.target.closest('.no') || e.button !== 0) return; ini = { x: e.clientX, y: e.clientY, l: p.scrollLeft, t: p.scrollTop }; p.classList.add('arrastando'); };
+  window.onmousemove = e => { if (!ini) return; p.scrollLeft = ini.l - (e.clientX - ini.x); p.scrollTop = ini.t - (e.clientY - ini.y); };
+  window.onmouseup = () => { ini = null; p.classList.remove('arrastando'); };
+  p.onwheel = e => { if (!e.ctrlKey) return; e.preventDefault(); zoomOrg(ORG.zoom * (e.deltaY < 0 ? 1.1 : 1 / 1.1)); };
+}
+function localizarOrg(txt) {
+  ORG.busca = txt; const t = norm(txt).trim(); if (!t) { desenharOrg(); return; }
+  const s = S.dados.setores.find(x => norm(x.nome) === t) || S.dados.setores.find(x => norm(x.nome).includes(t) || norm(x.sigla) === t);
+  if (!s) { aviso('Nenhuma unidade encontrada.'); return; }
+  const cam = caminho(s.id);
+  if (!cam.some(x => x.id === ORG.raiz)) { ORG.raiz = cam[0].id; const sel = $('#o-raiz'); if (sel) sel.value = ORG.raiz; }
+  cam.forEach(x => { if (x.id !== s.id) ORG.abertos.add(x.id); });
+  desenharOrg(s.id);
+}
+function desenharOrg(destaque) {
+  const r = S.idx.porId.get(ORG.raiz); if (!r) return;
+  $('#org').innerHTML = '<ul>' + noOrg(r, true, destaque) + '</ul>';
+  zoomOrg(ORG.zoom);
+  $$('#org .no').forEach(el => el.addEventListener('click', e => {
+    if (e.target.closest('.abre')) { const id = el.dataset.id; ORG.abertos.has(id) ? ORG.abertos.delete(id) : ORG.abertos.add(id); desenharOrg(); return; }
+    abrirUnidade(el.dataset.id);
+  }));
+  if (destaque) { const el = $('#org .no.achado'); if (el) el.scrollIntoView({ block: 'center', inline: 'center', behavior: 'smooth' }); }
+  else if (!ORG.centrado) { const p = $('#palco'); p.scrollLeft = (p.scrollWidth - p.clientWidth) / 2; ORG.centrado = true; }
+}
+function caixaNo(s, raiz, destaque) {
+  const fs = S.idx.filhos.get(s.id) || [], ab = ORG.abertos.has(s.id), r = resumoUnidade(s.id), ch = S.idx.chefiaPor.get(s.id);
+  const cor = COR_NIVEL[s.nivel] || '#334155';
+  return '<div class="no' + (raiz ? ' raiz' : '') + (s.id === destaque ? ' achado' : '') + (s.status === 'Extinto' ? ' extinto' : '') + '" data-id="' + esc(s.id) + '" title="' + esc((s.item ? s.item + ' · ' : '') + s.nome) + '">' +
+    '<div class="faixa" style="background:' + cor + '"></div><div class="corpo">' +
+    '<div class="tp"><span>' + esc(s.tipo || '') + '</span><span>' + esc(s.sigla || '') + '</span></div>' +
+    '<div class="nm">' + esc(s.nome) + '</div>' +
+    (ORG.titulares ? '<div class="tit">' + (ch && ch.titular ? '👤 ' + esc(ch.titular) : '<span class="sub">titular não informado</span>') + '</div>' : '') +
+    ((ORG.dgas && (r.c || r.f)) || s.status !== 'Ativo' ? '<div class="rd">' + (ORG.dgas && r.c ? '<span class="pill c" title="Cargos em comissão">C ' + r.c + '</span>' : '') + (ORG.dgas && r.f ? '<span class="pill f" title="Funções de confiança">F ' + r.f + '</span>' : '') + (s.status && s.status !== 'Ativo' ? '<span class="pill">' + esc(s.status) + '</span>' : '') + '</div>' : '') +
+    '</div>' + (fs.length ? '<span class="abre" title="' + (ab ? 'Recolher' : 'Abrir') + ' subordinadas">' + (ab ? '▴' : '▾') + ' ' + fs.length + '</span>' : '') + '</div>';
+}
+function noOrg(s, raiz, destaque) { return '<li>' + caixaNo(s, raiz, destaque) + filhosOrg(s, destaque) + '</li>'; }
+function filhosOrg(s, destaque) {
+  const fs = S.idx.filhos.get(s.id) || [];
+  if (!fs.length || !ORG.abertos.has(s.id)) return '';
+  const folhas = fs.every(f => !(S.idx.filhos.get(f.id) || []).length);
+  if (fs.length <= 7 && !(folhas && fs.length >= 4)) return '<ul>' + fs.map(f => noOrg(f, false, destaque)).join('') + '</ul>';
+  // muitas subordinadas: caixa agrupada por grupo/regional ou, se não houver, por nível do decreto
+  const chave = [...new Set(fs.map(f => f.grupo || ''))].length > 1 ? 'grupo' : [...new Set(fs.map(f => f.nivel || ''))].length > 1 ? 'nivel' : '';
+  const nomes = chave ? [...new Set(fs.map(f => f[chave] || ''))] : [''];
+  return '<ul class="painel"><li><div class="caixa-grupo">' + nomes.map(g => {
+    const l = chave ? fs.filter(f => (f[chave] || '') === g) : fs;
+    return (g ? '<div class="gt">' + esc(g.replace(/^Regional (Leste|Oeste) · /, '')) + ' <span class="sub">(' + l.length + ')</span></div>' : '') +
+      '<div class="itens">' + l.map(f => '<div class="sub-arvore">' + caixaNo(f, false, destaque) + filhosOrg(f, destaque) + '</div>').join('') + '</div>';
+  }).join('') + '</div></li></ul>';
+}
+
+/* ===================== UNIDADES ===================== */
+const FU = { busca: '', nivel: '', tipo: '', grupo: '', status: '', area: '' };
+function telaUnidades() {
+  const grupos = [...new Set(S.dados.setores.map(s => s.grupo).filter(Boolean))].sort();
+  const areas = S.idx.raiz ? [S.idx.raiz, ...(S.idx.filhos.get(S.idx.raiz.id) || []).filter(s => s.tipo === 'Gabinete')] : [];
+  $('#tela').innerHTML = cabecalho('Unidades administrativas', S.dados.setores.length + ' unidades cadastradas na aba Setores',
+    (P.estrutura() ? '<button class="btn pri" id="u-nova">+ Nova unidade</button>' : '') + (P.exportar() ? '<button class="btn" id="u-csv">Exportar lista (CSV)</button>' : '')) +
+    (S.dados.setores.length ? '' : semEstrutura()) +
+    '<div class="filtros"><input type="search" id="u-busca" placeholder="Buscar por nome, sigla, item ou titular..." value="' + esc(FU.busca) + '">' +
+    sel('u-area', 'Todas as áreas', areas.map(a => [a.id, a.id === (S.idx.raiz || {}).id ? 'Gabinete do Secretário (direto)' : a.nome.replace('Gabinete do Secretário Adjunto', 'GSA')]), FU.area) +
+    sel('u-nivel', 'Todos os níveis', NIVEIS.map(n => [n, n]), FU.nivel) + sel('u-tipo', 'Todos os tipos', TIPOS.map(n => [n, n]), FU.tipo) +
+    sel('u-grupo', 'Todos os grupos', grupos.map(n => [n, n]), FU.grupo) + sel('u-status', 'Todas as situações', SITUACOES.map(n => [n, n]), FU.status) +
+    '</div><div id="u-lista"></div>';
+  const ligar = (id, k) => $('#' + id).addEventListener(id === 'u-busca' ? 'input' : 'change', e => { FU[k] = e.target.value; listaUnidades(); });
+  ligar('u-busca', 'busca'); ligar('u-area', 'area'); ligar('u-nivel', 'nivel'); ligar('u-tipo', 'tipo'); ligar('u-grupo', 'grupo'); ligar('u-status', 'status');
+  if ($('#u-nova')) $('#u-nova').onclick = () => modalNovaUnidade();
+  if ($('#u-csv')) $('#u-csv').onclick = exportarCsvUnidades;
+  ligarSemEstrutura(); listaUnidades();
+}
+const sel = (id, vazio, ops, v) => '<select id="' + id + '"><option value="">' + vazio + '</option>' + ops.map(([k, t]) => '<option value="' + esc(k) + '"' + (k === v ? ' selected' : '') + '>' + esc(t) + '</option>').join('') + '</select>';
+function unidadesFiltradas() {
+  const t = norm(FU.busca).trim();
+  const ordem = []; const visita = (id, d) => (S.idx.filhos.get(id) || []).forEach(f => { ordem.push([f, d]); visita(f.id, d + 1); }); visita('', 0);
+  return ordem.filter(([s]) => {
+    if (FU.nivel && s.nivel !== FU.nivel) return false; if (FU.tipo && s.tipo !== FU.tipo) return false;
+    if (FU.grupo && s.grupo !== FU.grupo) return false; if (FU.status && (s.status || 'Ativo') !== FU.status) return false;
+    if (FU.area) { const a = areaGabinete(s.id); if (!a || a.id !== FU.area) return false; }
+    if (t) { const ch = S.idx.chefiaPor.get(s.id) || {}; if (!norm([s.nome, s.sigla, s.item, s.grupo, ch.titular, s.responsavel].join(' ')).includes(t)) return false; }
+    return true;
+  });
+}
+function listaUnidades() {
+  const l = unidadesFiltradas(), filtro = FU.busca || FU.nivel || FU.tipo || FU.grupo || FU.status || FU.area;
+  let tc = 0, tf = 0, tv = 0;
+  const linhas = l.map(([s, d]) => {
+    const r = resumoUnidade(s.id), sup = S.idx.porId.get(s.paiId), ch = S.idx.chefiaPor.get(s.id) || {};
+    tc += r.c; tf += r.f; tv += r.custo;
+    return '<tr class="clic" data-id="' + esc(s.id) + '"><td class="sub">' + esc(s.item) + '</td><td style="padding-left:' + (10 + (filtro ? 0 : d * 14)) + 'px"><b style="font-weight:' + (d < 2 ? 600 : 400) + '">' + esc(s.nome) + '</b>' + (s.sigla ? ' <span class="tag azul">' + esc(s.sigla) + '</span>' : '') + (s.status && s.status !== 'Ativo' ? ' <span class="tag alerta">' + esc(s.status) + '</span>' : '') + (filtro && sup ? '<div class="sub">↳ ' + esc(sup.nome) + '</div>' : '') + '</td>' +
+      '<td>' + esc(s.tipo) + '</td><td><span class="tag" style="background:' + (COR_NIVEL[s.nivel] || '#64748b') + '1a;color:' + (COR_NIVEL[s.nivel] || '#334155') + '">' + esc(s.nivel || '—') + '</span></td>' +
+      '<td>' + esc(ch.titular || '') + '</td><td class="n">' + (r.c || '') + '</td><td class="n">' + (r.f || '') + '</td><td class="n">' + (r.custo ? fmtR(r.custo) : '') + '</td></tr>';
+  });
+  $('#u-lista').innerHTML = l.length ? '<div class="tab-wrap"><table class="t"><thead><tr><th>Item</th><th>Unidade</th><th>Tipo</th><th>Nível</th><th>Titular</th><th class="n">Cargos</th><th class="n">Funções</th><th class="n">Custo mensal</th></tr></thead><tbody>' + linhas.join('') +
+    '<tr class="total"><td></td><td>' + l.length + ' unidade(s)</td><td></td><td></td><td></td><td class="n">' + tc + '</td><td class="n">' + tf + '</td><td class="n">' + fmtR(tv) + '</td></tr></tbody></table></div>' : '<div class="vazio card">Nenhuma unidade com esses filtros.</div>';
+  $$('#u-lista tr.clic').forEach(tr => tr.onclick = () => abrirUnidade(tr.dataset.id));
+}
+function exportarCsvUnidades() {
+  const l = unidadesFiltradas(), c = v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
+  const linhas = [['ID', 'Item', 'Unidade', 'Sigla', 'Tipo', 'Nível', 'Grupo', 'Superior', 'Situação', 'Titular', 'Cargos', 'Funções', 'Custo mensal'].map(c).join(';')];
+  l.forEach(([s]) => { const r = resumoUnidade(s.id), ch = S.idx.chefiaPor.get(s.id) || {}; linhas.push([s.id, s.item, s.nome, s.sigla, s.tipo, s.nivel, s.grupo, (S.idx.porId.get(s.paiId) || {}).nome, s.status, ch.titular, r.c, r.f, r.custo.toFixed(2).replace('.', ',')].map(c).join(';')); });
+  baixar('unidades-sejus.csv', '﻿' + linhas.join('\r\n'), 'text/csv;charset=utf-8');
+}
+function semEstrutura() {
+  return '<div class="card" style="margin-bottom:14px"><h3>A planilha ainda não tem unidades</h3><p class="sub">A estrutura do Decreto nº 2.302/2026 (162 unidades, 285 DGAs e a tabela de valores) pode ser carregada de uma vez.</p>' +
+    (P.admin() ? '<button class="btn pri" id="carga-decreto">Carregar estrutura do Decreto 2.302</button>' : '<p class="sub">Peça a um administrador para carregar a estrutura.</p>') + '</div>';
+}
+function ligarSemEstrutura() { const b = $('#carga-decreto'); if (b) b.onclick = () => carregarDecreto(false); }
+
+/* ---------- gaveta da unidade ---------- */
+let GAV = null;
+function abrirUnidade(id, aba) {
+  const s = S.idx.porId.get(id); if (!s) return;
+  GAV = { id, aba: aba || (GAV && GAV.id === id ? GAV.aba : 'dados') };
+  fecharCamada();
+  $('#camada').innerHTML = '<div class="veu" id="g-veu"></div><aside class="gaveta" role="dialog" aria-label="Unidade"><div class="gcab" id="g-cab"></div><div class="gcorpo" id="g-corpo"></div><div class="grod" id="g-rod"></div></aside>';
+  $('#g-veu').onclick = fecharCamada;
+  desenharGaveta();
+}
+function fecharCamada() { $('#camada').innerHTML = ''; }
+document.addEventListener('keydown', e => { if (e.key !== 'Escape' || !$('#camada').innerHTML) return; const m = $$('#camada .veu.m'); if (m.length) m[m.length - 1].parentNode.remove(); else fecharCamada(); });
+function desenharGaveta() {
+  const s = S.idx.porId.get(GAV.id); if (!s) { fecharCamada(); return; }
+  const cam = caminho(s.id), r = resumoUnidade(s.id), ra = resumoArvore(s.id), fs = S.idx.filhos.get(s.id) || [];
+  const vincs = S.dados.vinculos.filter(v => v.origemId === s.id || v.destinoId === s.id);
+  const abas = [['dados', 'Dados'], ['dgas', 'DGAs (' + (r.c + r.f) + ')'], ['chefia', 'Chefia'], ['subs', 'Subordinadas (' + fs.length + ')'], ['vinculos', 'Vínculos (' + vincs.length + ')'], ['hist', 'Histórico']]
+    .filter(([k]) => (k !== 'dgas' || ve('dga')) && (k !== 'chefia' || ve('chefias')) && (k !== 'hist' || ve('historico')));
+  if (!abas.some(a => a[0] === GAV.aba)) GAV.aba = 'dados';
+  $('#g-cab').innerHTML = '<div class="sub">' + cam.slice(0, -1).map(x => '<a href="#" data-un="' + esc(x.id) + '">' + esc(x.sigla || x.nome.replace('Gabinete do Secretário Adjunto', 'GSA').replace('Gabinete do Secretário de Estado de Justiça', 'Gabinete do Secretário')) + '</a>').join(' › ') + '</div>' +
+    '<h2>' + esc(s.nome) + (s.sigla ? ' <span class="tag azul">' + esc(s.sigla) + '</span>' : '') + '</h2>' +
+    '<div class="sub">' + [s.item ? 'Item ' + esc(s.item) : '', esc(s.tipo), '<span style="color:' + (COR_NIVEL[s.nivel] || '#334155') + ';font-weight:600">' + esc(s.nivel || '') + '</span>', esc(s.grupo)].filter(Boolean).join(' · ') + '</div>' +
+    '<div class="sub" style="margin-top:4px">Na unidade: <b>' + r.c + '</b> cargo(s), <b>' + r.f + '</b> função(ões), ' + fmtR(r.custo) + '/mês' + (fs.length ? ' · Com subordinadas (' + (ra.n - 1) + '): <b>' + ra.c + '</b> C, <b>' + ra.f + '</b> F, ' + fmtR(ra.custo) + '/mês' : '') + '</div>' +
+    '<div class="abas">' + abas.map(([k, t]) => '<button data-aba="' + k + '"' + (k === GAV.aba ? ' class="ativo"' : '') + '>' + t + '</button>').join('') + '</div>';
+  $$('#g-cab [data-aba]').forEach(b => b.onclick = () => { GAV.aba = b.dataset.aba; desenharGaveta(); });
+  $$('#g-cab [data-un]').forEach(a => a.onclick = e => { e.preventDefault(); abrirUnidade(a.dataset.un, GAV.aba); });
+  ({ dados: gavDados, dgas: gavDgas, chefia: gavChefia, subs: gavSubs, vinculos: gavVinculos, hist: gavHist })[GAV.aba](s);
+}
+function campo(id, rot, v, o = {}) {
+  const dis = o.ro ? ' disabled' : '';
+  let inp;
+  if (o.ops) inp = '<select id="' + id + '"' + dis + '>' + (o.vazio != null ? '<option value="">' + esc(o.vazio) + '</option>' : '') + o.ops.map(x => { const [k, t] = Array.isArray(x) ? x : [x, x]; return '<option value="' + esc(k) + '"' + (String(k) === String(v || '') ? ' selected' : '') + '>' + esc(t) + '</option>'; }).join('') + '</select>';
+  else if (o.area) inp = '<textarea id="' + id + '"' + dis + '>' + esc(v) + '</textarea>';
+  else inp = '<input id="' + id + '" value="' + esc(v) + '"' + (o.tipo ? ' type="' + o.tipo + '"' : '') + (o.lista ? ' list="' + o.lista + '"' : '') + dis + '>';
+  return '<div class="campo' + (o.larga ? ' larga' : '') + '"><label for="' + id + '">' + rot + '</label>' + inp + '</div>';
+}
+function gavDados(s) {
+  const pode = P.estrutura(), proib = descendentes(s.id); proib.add(s.id);
+  const sup = S.dados.setores.filter(x => !proib.has(x.id)).map(x => [x.id, (x.item ? x.item + ' · ' : '') + x.nome]);
+  const grupos = [...new Set(S.dados.setores.map(x => x.grupo).filter(Boolean))];
+  $('#g-corpo').innerHTML = (pode ? '' : '<div class="msg info">A estrutura oficial só é alterada pelos perfis Administrador e Chefe de Gabinete.</div>') +
+    '<div class="form2">' + campo('d-nome', 'Nome da unidade', s.nome, { larga: true, ro: !pode }) +
+    campo('d-sigla', 'Sigla', s.sigla, { ro: !pode }) + campo('d-item', 'Item no decreto', s.item, { ro: !pode }) +
+    campo('d-tipo', 'Tipo', s.tipo, { ops: TIPOS, ro: !pode }) + campo('d-nivel', 'Nível (decreto)', s.nivel, { ops: NIVEIS, vazio: '—', ro: !pode }) +
+    campo('d-pai', 'Unidade superior (vínculo hierárquico)', s.paiId, { ops: sup, vazio: '— nenhuma (raiz) —', larga: true, ro: !pode }) +
+    campo('d-grupo', 'Grupo / regional', s.grupo, { lista: 'd-grupos', ro: !pode }) + '<datalist id="d-grupos">' + grupos.map(g => '<option value="' + esc(g) + '">').join('') + '</datalist>' +
+    campo('d-ordem', 'Ordem entre as irmãs', s.ordem, { tipo: 'number', ro: !pode }) +
+    campo('d-status', 'Situação', s.status || 'Ativo', { ops: SITUACOES, ro: !pode }) + campo('d-municipio', 'Município', s.municipio, { ro: !pode }) +
+    campo('d-resp', 'Responsável (contato administrativo)', s.responsavel, { ro: !pode }) + campo('d-contato', 'Contato', s.contato, { ro: !pode }) +
+    campo('d-comp', 'Competências', s.competencias, { area: true, larga: true, ro: !pode }) + campo('d-obs', 'Observação', s.observacao, { area: true, larga: true, ro: !pode }) +
+    '</div><p class="sub">ID ' + esc(s.id) + (s.atualizadoEm ? ' · atualizado em ' + fmtData(s.atualizadoEm) + ' por ' + esc(s.atualizadoPor) : '') + '</p>';
+  $('#g-rod').innerHTML = (P.estruturaExcluir() ? '<button class="btn perigo" id="d-exc">Excluir unidade</button><span style="flex:1"></span>' : '') +
+    '<button class="btn" id="d-org">Ver no organograma</button>' + (pode ? '<button class="btn pri" id="d-salvar">Salvar dados</button>' : '');
+  $('#d-org').onclick = () => { fecharCamada(); ORG.busca = s.nome; location.hash = 'organograma'; if (S.tela === 'organograma') localizarOrg(s.nome); else setTimeout(() => localizarOrg(s.nome), 30); };
+  if ($('#d-salvar')) $('#d-salvar').onclick = async () => {
+    const novo = { nome: $('#d-nome').value.trim(), sigla: $('#d-sigla').value.trim(), item: $('#d-item').value.trim(), tipo: $('#d-tipo').value, nivel: $('#d-nivel').value, paiId: $('#d-pai').value, grupo: $('#d-grupo').value.trim(), ordem: $('#d-ordem').value, status: $('#d-status').value, municipio: $('#d-municipio').value.trim(), responsavel: $('#d-resp').value.trim(), contato: $('#d-contato').value.trim(), competencias: $('#d-comp').value.trim(), observacao: $('#d-obs').value.trim() };
+    if (!novo.nome) return aviso('Informe o nome da unidade.', 'erro');
+    const rot = { nome: 'nome', sigla: 'sigla', item: 'item', tipo: 'tipo', nivel: 'nível', paiId: 'unidade superior', grupo: 'grupo', ordem: 'ordem', status: 'situação', municipio: 'município', responsavel: 'responsável', contato: 'contato', competencias: 'competências', observacao: 'observação' };
+    const mud = Object.keys(novo).filter(k => String(novo[k] || '') !== String(s[k] || ''));
+    if (!mud.length) return aviso('Nada mudou.');
+    const rec = { id: s.id }; mud.forEach(k => rec[k] = novo[k]);
+    let acao = 'Alterou ' + mud.map(k => rot[k]).join(', ');
+    if (mud.includes('paiId')) acao += ' (agora subordinada a ' + ((S.idx.porId.get(novo.paiId) || {}).nome || 'nenhuma') + ')';
+    if (mud.includes('status')) acao += ' · situação: ' + novo.status;
+    if (await salvar([{ op: 'upsert', table: 'setores', record: rec }], { setorId: s.id, acao })) aviso('Dados salvos.', 'ok');
+    desenharGaveta(); renderTela(true);
+  };
+  if ($('#d-exc')) $('#d-exc').onclick = () => excluirUnidade(s);
+}
+function excluirUnidade(s) {
+  const fs = S.idx.filhos.get(s.id) || [];
+  if (fs.length) return aviso('Esta unidade tem ' + fs.length + ' subordinada(s). Mova ou exclua as subordinadas antes. Se a unidade deixou de existir, prefira a situação "Extinto".', 'erro');
+  const dg = S.idx.dgasPor.get(s.id) || [], vs = S.dados.vinculos.filter(v => v.origemId === s.id || v.destinoId === s.id), ch = S.idx.chefiaPor.get(s.id);
+  confirmar('Excluir unidade', 'Excluir "' + s.nome + '"' + (dg.length ? ', com ' + dg.length + ' linha(s) de DGA' : '') + (vs.length ? ', ' + vs.length + ' vínculo(s)' : '') + (ch ? ' e a chefia' : '') + '? Para manter o registro, use a situação "Extinto".', 'Excluir', async () => {
+    const ops = [{ op: 'delete', table: 'setores', record: { id: s.id } }].concat(dg.map(x => ({ op: 'delete', table: 'dgas', record: { id: x.id } })), vs.map(v => ({ op: 'delete', table: 'vinculos', record: { id: v.id } })), ch ? [{ op: 'delete', table: 'chefias', record: { id: ch.id } }] : []);
+    if (await salvar(ops, { setorId: '', acao: 'Excluiu a unidade "' + s.nome + '"' })) aviso('Unidade excluída.', 'ok');
+    fecharCamada(); renderTela(true);
+  }, true);
+}
+function gavDgas(s) {
+  const pode = P.dga(), podeExc = P.dgaExcluir();
+  const linhas = (S.idx.dgasPor.get(s.id) || []).map(x => Object.assign({}, x)).sort((a, b) => num(a.simbolo.replace(/\D/g, '')) - num(b.simbolo.replace(/\D/g, '')));
+  const deno = [...new Set(S.dados.dgas.map(x => x.denominacao).filter(Boolean))].sort();
+  const desenha = () => {
+    let tot = 0, c = 0, f = 0;
+    $('#g-corpo').innerHTML = (pode ? '' : '<div class="msg info">A distribuição de DGAs faz parte da estrutura oficial: só Administrador e Chefe de Gabinete alteram.</div>') +
+      '<div class="tab-wrap"><table class="t"><thead><tr><th>Denominação</th><th>Simbologia</th><th>Natureza</th><th class="n">Qtd.</th><th class="n">Valor unit.</th><th class="n">Total mensal</th>' + (pode ? '<th></th>' : '') + '</tr></thead><tbody>' +
+      linhas.map((x, i) => {
+        const v = valorDe(x.simbolo, x.natureza), q = num(x.quantidade); tot += v * q; if (natKey(x.natureza) === 'Cargo') c += q; else f += q;
+        return pode ? '<tr data-i="' + i + '"><td><input data-k="denominacao" value="' + esc(x.denominacao) + '" list="g-deno"></td><td><select data-k="simbolo">' + SIMBOLOS.map(k => '<option' + (simbKey(x.simbolo) === k ? ' selected' : '') + '>' + k + '</option>').join('') + '</select></td><td><select data-k="natureza"><option' + (natKey(x.natureza) === 'Cargo' ? ' selected' : '') + '>Cargo</option><option' + (natKey(x.natureza) === 'Função' ? ' selected' : '') + '>Função</option></select></td><td class="n"><input class="num" data-k="quantidade" type="number" min="0" value="' + esc(x.quantidade) + '" style="width:70px"></td><td class="n">' + fmtR(v) + '</td><td class="n">' + fmtR(v * q) + '</td><td>' + (podeExc || x._novo ? '<button class="btn peq perigo" data-rm="' + i + '" title="Remover">✕</button>' : '') + '</td></tr>'
+          : '<tr><td>' + esc(x.denominacao) + '</td><td>' + esc(x.simbolo) + '</td><td>' + esc(x.natureza) + '</td><td class="n">' + esc(x.quantidade) + '</td><td class="n">' + fmtR(v) + '</td><td class="n">' + fmtR(v * q) + '</td></tr>';
+      }).join('') +
+      (linhas.length ? '' : '<tr><td colspan="7" class="vazio">Nenhum cargo ou função nesta unidade.</td></tr>') +
+      '<tr class="total"><td colspan="3">' + c + ' cargo(s) · ' + f + ' função(ões)</td><td class="n">' + (c + f) + '</td><td></td><td class="n">' + fmtR(tot) + '</td>' + (pode ? '<td></td>' : '') + '</tr></tbody></table></div><datalist id="g-deno">' + deno.map(d => '<option value="' + esc(d) + '">').join('') + '</datalist>' +
+      '<p class="sub">Os valores vêm da tela Valores DGA (aba "Valores DGA" da planilha).</p>';
+    $$('#g-corpo [data-k]').forEach(el => el.onchange = () => { const i = +el.closest('tr').dataset.i; linhas[i][el.dataset.k] = el.value; desenha(); });
+    $$('#g-corpo [data-rm]').forEach(b => b.onclick = () => { linhas.splice(+b.dataset.rm, 1); desenha(); });
+  };
+  desenha();
+  $('#g-rod').innerHTML = pode ? '<button class="btn" id="dg-add">+ Linha</button><span style="flex:1"></span><button class="btn pri" id="dg-salvar">Salvar DGAs</button>' : '';
+  if (!pode) return;
+  $('#dg-add').onclick = () => { linhas.push({ id: novoId('d'), setorId: s.id, denominacao: '', simbolo: 'DGA-6', natureza: 'Função', quantidade: '1', _novo: true }); desenha(); };
+  $('#dg-salvar').onclick = async () => {
+    const antes = new Map((S.idx.dgasPor.get(s.id) || []).map(x => [x.id, x])), ops = [], desc = [];
+    if (linhas.some(x => !String(x.denominacao).trim())) return aviso('Informe a denominação de todas as linhas.', 'erro');
+    linhas.forEach(x => {
+      const rec = { id: x.id, setorId: s.id, denominacao: String(x.denominacao).trim(), simbolo: simbKey(x.simbolo), natureza: natKey(x.natureza), quantidade: String(Math.max(0, Math.round(num(x.quantidade)))) };
+      const a = antes.get(x.id); antes.delete(x.id);
+      if (!a) { ops.push({ op: 'upsert', table: 'dgas', record: rec }); desc.push('+' + rec.quantidade + ' ' + rec.denominacao + ' (' + rec.simbolo + ' ' + rec.natureza.toLowerCase() + ')'); }
+      else if (['denominacao', 'simbolo', 'natureza', 'quantidade'].some(k => String(a[k]) !== String(rec[k]))) { ops.push({ op: 'upsert', table: 'dgas', record: rec }); desc.push(rec.denominacao + ': ' + a.quantidade + ' ' + a.simbolo + ' ' + natKey(a.natureza).toLowerCase() + ' → ' + rec.quantidade + ' ' + rec.simbolo + ' ' + rec.natureza.toLowerCase()); }
+    });
+    antes.forEach(a => { ops.push({ op: 'delete', table: 'dgas', record: { id: a.id } }); desc.push('−' + a.quantidade + ' ' + a.denominacao + ' (' + a.simbolo + ')'); });
+    if (!ops.length) return aviso('Nada mudou.');
+    if (await salvar(ops, { setorId: s.id, acao: 'DGAs: ' + desc.join('; ') })) aviso('DGAs salvos.', 'ok');
+    desenharGaveta(); renderTela(true);
+  };
+}
+function gavChefia(s) {
+  const c = S.idx.chefiaPor.get(s.id) || { id: novoId('c'), setorId: s.id }, pode = P.chefias();
+  const princ = (S.idx.dgasPor.get(s.id) || []).slice().sort((a, b) => num(simbKey(a.simbolo).slice(4)) - num(simbKey(b.simbolo).slice(4)))[0];
+  $('#g-corpo').innerHTML = (princ ? '<p class="sub" style="margin-top:0">Chefia prevista no decreto: <b>' + esc(princ.denominacao) + '</b> · ' + esc(princ.simbolo) + ' (' + esc(natKey(princ.natureza).toLowerCase()) + ')</p>' : '') +
+    '<div class="form2">' + campo('c-tit', 'Titular', c.titular, { larga: true, ro: !pode }) + campo('c-sit', 'Situação', c.situacao, { ops: SIT_CHEFIA, vazio: '—', ro: !pode }) + campo('c-desde', 'Desde', c.desde, { tipo: 'date', ro: !pode }) +
+    campo('c-ato', 'Ato de nomeação (nº / DOE)', c.atoNomeacao, { larga: true, ro: !pode }) + campo('c-sub', 'Substituto', c.substituto, { ro: !pode }) + campo('c-atosub', 'Ato do substituto', c.atoSubstituto, { ro: !pode }) +
+    campo('c-cont', 'Contato', c.contato, { larga: true, ro: !pode }) + campo('c-obs', 'Observação', c.observacao, { area: true, larga: true, ro: !pode }) + '</div>' +
+    (c.atualizadoEm ? '<p class="sub">Atualizado em ' + fmtData(c.atualizadoEm) + ' por ' + esc(c.atualizadoPor) + '</p>' : '');
+  $('#g-rod').innerHTML = pode ? (S.idx.chefiaPor.get(s.id) && exclui('chefias') ? '<button class="btn perigo" id="c-limpa">Apagar registro</button><span style="flex:1"></span>' : '') + '<button class="btn pri" id="c-salvar">Salvar chefia</button>' : '';
+  if (!pode) return;
+  $('#c-salvar').onclick = async () => {
+    const rec = { id: c.id, setorId: s.id, titular: $('#c-tit').value.trim(), situacao: $('#c-sit').value, desde: $('#c-desde').value, atoNomeacao: $('#c-ato').value.trim(), substituto: $('#c-sub').value.trim(), atoSubstituto: $('#c-atosub').value.trim(), contato: $('#c-cont').value.trim(), observacao: $('#c-obs').value.trim() };
+    if (['titular', 'situacao', 'desde', 'atoNomeacao', 'substituto', 'atoSubstituto', 'contato', 'observacao'].every(k => String(rec[k] || '') === String(c[k] || ''))) return aviso('Nada mudou.');
+    const acao = rec.titular !== (c.titular || '') ? 'Chefia: titular ' + (c.titular ? '"' + c.titular + '" → ' : '') + '"' + (rec.titular || 'vago') + '"' : 'Chefia atualizada';
+    if (await salvar([{ op: 'upsert', table: 'chefias', record: rec }], { setorId: s.id, acao })) aviso('Chefia salva.', 'ok');
+    desenharGaveta(); renderTela(true);
+  };
+  if ($('#c-limpa')) $('#c-limpa').onclick = () => confirmar('Apagar chefia', 'Apagar o registro de chefia desta unidade?', 'Apagar', async () => { await salvar([{ op: 'delete', table: 'chefias', record: { id: c.id } }], { setorId: s.id, acao: 'Registro de chefia apagado' }); desenharGaveta(); renderTela(true); }, true);
+}
+function gavSubs(s) {
+  const fs = S.idx.filhos.get(s.id) || [];
+  $('#g-corpo').innerHTML = fs.length ? '<div class="tab-wrap"><table class="t"><thead><tr><th>Item</th><th>Unidade</th><th>Tipo</th><th class="n">C</th><th class="n">F</th><th class="n">Abaixo</th></tr></thead><tbody>' + fs.map(f => { const r = resumoUnidade(f.id), n = descendentes(f.id).size; return '<tr class="clic" data-un="' + esc(f.id) + '"><td class="sub">' + esc(f.item) + '</td><td>' + esc(f.nome) + '<div class="sub">' + esc(f.grupo || '') + '</div></td><td>' + esc(f.tipo) + '</td><td class="n">' + (r.c || '') + '</td><td class="n">' + (r.f || '') + '</td><td class="n">' + (n || '') + '</td></tr>'; }).join('') + '</tbody></table></div>' : '<div class="vazio">Sem unidades subordinadas.</div>';
+  $$('#g-corpo [data-un]').forEach(tr => tr.onclick = () => abrirUnidade(tr.dataset.un, 'dados'));
+  $('#g-rod').innerHTML = P.estrutura() ? '<button class="btn pri" id="s-nova">+ Nova unidade subordinada</button>' : '';
+  if ($('#s-nova')) $('#s-nova').onclick = () => modalNovaUnidade(s);
+}
+function gavVinculos(s) {
+  const vs = S.dados.vinculos.filter(v => v.origemId === s.id || v.destinoId === s.id), pode = P.estrutura();
+  $('#g-corpo').innerHTML = '<p class="sub" style="margin-top:0">Vínculos que não são de subordinação: localização física (ex.: núcleo de inteligência que funciona dentro de uma penitenciária), colegiados, entidade vinculada.</p>' +
+    (vs.length ? '<div class="tab-wrap"><table class="t"><thead><tr><th>Tipo</th><th>Com</th><th>Descrição</th>' + (pode ? '<th></th>' : '') + '</tr></thead><tbody>' + vs.map(v => { const o = S.idx.porId.get(v.origemId === s.id ? v.destinoId : v.origemId); return '<tr><td><span class="tag">' + esc(v.tipo) + '</span></td><td>' + (o ? '<a href="#" data-un="' + esc(o.id) + '">' + esc(o.nome) + '</a>' : '<span class="sub">unidade removida</span>') + '<div class="sub">' + (v.origemId === s.id ? 'esta unidade → outra' : 'outra → esta unidade') + '</div></td><td>' + esc(v.descricao) + '</td>' + (pode ? '<td><button class="btn peq perigo" data-rm="' + esc(v.id) + '">✕</button></td>' : '') + '</tr>'; }).join('') + '</tbody></table></div>' : '<div class="vazio">Nenhum vínculo.</div>') +
+    (pode ? '<div class="card" style="margin-top:14px"><h3>Novo vínculo</h3><div class="form2">' + campo('v-tipo', 'Tipo', 'Localização', { ops: TIPOS_VINC }) + campo('v-com', 'Com a unidade', '', { ops: S.dados.setores.filter(x => x.id !== s.id).map(x => [x.id, x.nome]), vazio: 'escolha...' }) + campo('v-desc', 'Descrição', '', { larga: true }) + '</div><button class="btn pri" id="v-add">Adicionar vínculo</button></div>' : '');
+  $$('#g-corpo [data-un]').forEach(a => a.onclick = e => { e.preventDefault(); abrirUnidade(a.dataset.un, 'vinculos'); });
+  $$('#g-corpo [data-rm]').forEach(b => b.onclick = async () => { await salvar([{ op: 'delete', table: 'vinculos', record: { id: b.dataset.rm } }], { setorId: s.id, acao: 'Vínculo removido' }); desenharGaveta(); });
+  $('#g-rod').innerHTML = '';
+  if ($('#v-add')) $('#v-add').onclick = async () => {
+    const com = $('#v-com').value; if (!com) return aviso('Escolha a unidade.', 'erro');
+    await salvar([{ op: 'upsert', table: 'vinculos', record: { id: novoId('v'), origemId: s.id, destinoId: com, tipo: $('#v-tipo').value, descricao: $('#v-desc').value.trim() } }], { setorId: s.id, acao: 'Vínculo "' + $('#v-tipo').value + '" com ' + S.idx.porId.get(com).nome });
+    desenharGaveta();
+  };
+}
+function gavHist(s) {
+  $('#g-corpo').innerHTML = listaHistorico(S.dados.historico.filter(h => h.setorId === s.id));
+  $('#g-rod').innerHTML = '';
+}
+function modalNovaUnidade(pai) {
+  pai = pai || S.idx.raiz;
+  modal('Nova unidade', '<div class="form2">' + campo('n-nome', 'Nome da unidade', '', { larga: true }) + campo('n-tipo', 'Tipo', 'Coordenadoria', { ops: TIPOS }) + campo('n-sigla', 'Sigla', '') +
+    campo('n-pai', 'Unidade superior', pai ? pai.id : '', { ops: S.dados.setores.map(x => [x.id, x.nome]), vazio: '— nenhuma (raiz) —', larga: true }) +
+    campo('n-nivel', 'Nível (decreto)', pai ? pai.nivel : '', { ops: NIVEIS, vazio: '—' }) + campo('n-status', 'Situação', 'Proposto', { ops: SITUACOES }) + '</div>',
+    'Criar', async () => {
+      const nome = $('#n-nome').value.trim(); if (!nome) { aviso('Informe o nome.', 'erro'); return false; }
+      const paiId = $('#n-pai').value, irmas = S.idx.filhos.get(paiId || '') || [];
+      const p = S.idx.porId.get(paiId);
+      const rec = { id: novoId('s'), nome, tipo: $('#n-tipo').value, sigla: $('#n-sigla').value.trim(), paiId, nivel: $('#n-nivel').value, status: $('#n-status').value, grupo: p ? p.grupo || '' : '', ordem: String(Math.max(0, ...irmas.map(x => num(x.ordem)), num(p && p.ordem)) + 1), item: '' };
+      await salvar([{ op: 'upsert', table: 'setores', record: rec }], { setorId: rec.id, acao: 'Criou a unidade "' + nome + '"' + (p ? ' subordinada a ' + p.nome : '') });
+      renderTela(true); abrirUnidade(rec.id, 'dados');
+    });
+}
+
+/* ---------- modais ---------- */
+function modal(titulo, corpo, botao, acao, perigo, extraRod) {
+  const cont = document.createElement('div');
+  cont.innerHTML = '<div class="veu m"></div><div class="modal" role="dialog"><div class="mcab">' + titulo + '</div><div class="mcorpo">' + corpo + '</div><div class="mrod">' + (extraRod || '') + '<button class="btn" data-x>' + (botao ? 'Cancelar' : 'Fechar') + '</button>' + (botao ? '<button class="btn ' + (perigo ? 'perigo' : 'pri') + '" data-ok>' + botao + '</button>' : '') + '</div></div>';
+  $('#camada').appendChild(cont);
+  const fechar = () => cont.remove();
+  cont.querySelector('.veu').onclick = fechar; cont.querySelector('[data-x]').onclick = fechar;
+  const ok = cont.querySelector('[data-ok]');
+  if (ok) ok.onclick = async () => { ok.disabled = true; try { const r = await acao(); if (r !== false) fechar(); } finally { ok.disabled = false; } };
+  const f = cont.querySelector('input,select,textarea'); if (f) setTimeout(() => f.focus(), 30);
+  return cont;
+}
+const confirmar = (t, txt, b, fn, perigo) => modal(t, '<p>' + esc(txt) + '</p>', b, fn, perigo);
+
+/* ===================== QUADRO DE DGAs ===================== */
+const FD = { area: '', simbolo: '', natureza: '', busca: '' };
+function telaDga() {
+  const tot = totaisPorSimbolo(), ax = anexoII(), temAx = Object.keys(ax).length;
+  let sc = 0, sf = 0, sca = 0, sfa = 0, custo = 0;
+  const lin = SIMBOLOS.map(k => {
+    const t = tot[k], a = ax[k] || { cargo: 0, funcao: 0 }, vc = valorDe(k, 'Cargo'), vf = valorDe(k, 'Função'), cu = t.c * vc + t.f * vf;
+    sc += t.c; sf += t.f; sca += a.cargo; sfa += a.funcao; custo += cu;
+    const dif = (t.c - a.cargo) + (t.f - a.funcao), difTxt = !temAx ? '' : (t.c === a.cargo && t.f === a.funcao) ? '<span class="tag ok">confere</span>' : '<span class="tag erro">' + (t.c - a.cargo ? 'C ' + (t.c - a.cargo > 0 ? '+' : '') + (t.c - a.cargo) + ' ' : '') + (t.f - a.funcao ? 'F ' + (t.f - a.funcao > 0 ? '+' : '') + (t.f - a.funcao) : '') + '</span>';
+    return '<tr><td><b>' + k + '</b></td><td class="n">' + (t.c || '–') + '</td>' + (temAx ? '<td class="n sub">' + (a.cargo || '–') + '</td>' : '') + '<td class="n">' + fmtR(vc) + '</td><td class="n">' + (t.f || '–') + '</td>' + (temAx ? '<td class="n sub">' + (a.funcao || '–') + '</td>' : '') + '<td class="n">' + fmtR(vf) + '</td><td class="n">' + fmtR(cu) + '</td>' + (temAx ? '<td>' + difTxt + '</td>' : '') + '</tr>';
+  });
+  const areas = S.idx.raiz ? [S.idx.raiz, ...(S.idx.filhos.get(S.idx.raiz.id) || []).filter(s => s.tipo === 'Gabinete')] : [];
+  $('#tela').innerHTML = cabecalho('Quadro de cargos em comissão e funções de confiança', 'Distribuição do Anexo I por unidade, conferida com o Anexo II (quantitativo por simbologia)',
+    (P.exportar() ? '<button class="btn" id="q-xls">Exportar quadro (.xlsx)</button>' : '')) +
+    '<div class="card" style="margin-bottom:14px"><h3>Conferência por simbologia</h3><div class="tab-wrap" style="box-shadow:none"><table class="t"><thead><tr><th>Simbologia</th><th class="n">Cargos</th>' + (temAx ? '<th class="n">Anexo II</th>' : '') + '<th class="n">Valor cargo</th><th class="n">Funções</th>' + (temAx ? '<th class="n">Anexo II</th>' : '') + '<th class="n">Valor função</th><th class="n">Custo mensal</th>' + (temAx ? '<th>Conferência</th>' : '') + '</tr></thead><tbody>' + lin.join('') +
+    '<tr class="total"><td>Total</td><td class="n">' + sc + '</td>' + (temAx ? '<td class="n">' + sca + '</td>' : '') + '<td></td><td class="n">' + sf + '</td>' + (temAx ? '<td class="n">' + sfa + '</td>' : '') + '<td></td><td class="n">' + fmtR(custo) + '</td>' + (temAx ? '<td>' + (sc === sca && sf === sfa ? '<span class="tag ok">' + (sc + sf) + ' = ' + (sca + sfa) + '</span>' : '<span class="tag erro">' + (sc + sf) + ' de ' + (sca + sfa) + '</span>') + '</td>' : '') + '</tr>' +
+    '<tr><td colspan="' + (temAx ? 7 : 5) + '" class="sub">Custo anual (12 meses, sem encargos)</td><td class="n"><b>' + fmtR(custo * 12) + '</b></td>' + (temAx ? '<td></td>' : '') + '</tr></tbody></table></div></div>' +
+    '<div class="filtros"><input type="search" id="q-busca" placeholder="Buscar unidade ou denominação..." value="' + esc(FD.busca) + '">' +
+    sel('q-area', 'Todas as áreas', areas.map(a => [a.id, a.id === (S.idx.raiz || {}).id ? 'Gabinete do Secretário (direto)' : a.nome.replace('Gabinete do Secretário Adjunto', 'GSA')]), FD.area) +
+    sel('q-simb', 'Todas as simbologias', SIMBOLOS.map(k => [k, k]), FD.simbolo) + sel('q-nat', 'Cargos e funções', [['Cargo', 'Só cargos'], ['Função', 'Só funções']], FD.natureza) +
+    '</div><div id="q-lista"></div>';
+  ['busca', 'area', 'simb', 'nat'].forEach(k => $('#q-' + k).addEventListener(k === 'busca' ? 'input' : 'change', e => { FD[{ busca: 'busca', area: 'area', simb: 'simbolo', nat: 'natureza' }[k]] = e.target.value; listaDga(); }));
+  if ($('#q-xls')) $('#q-xls').onclick = exportarExcel;
+  listaDga();
+}
+function listaDga() {
+  const t = norm(FD.busca).trim(), grupos = new Map();
+  const ordemUn = []; const visita = id => (S.idx.filhos.get(id) || []).forEach(f => { ordemUn.push(f); visita(f.id); }); visita('');
+  const pos = new Map(ordemUn.map((s, i) => [s.id, i]));
+  S.dados.dgas.forEach(x => {
+    const s = S.idx.porId.get(x.setorId); if (!s) return;
+    if (FD.simbolo && simbKey(x.simbolo) !== FD.simbolo) return; if (FD.natureza && natKey(x.natureza) !== FD.natureza) return;
+    const a = areaGabinete(s.id); if (FD.area && (!a || a.id !== FD.area)) return;
+    if (t && !norm(s.nome + ' ' + x.denominacao + ' ' + s.sigla).includes(t)) return;
+    const k = a ? a.id : ''; if (!grupos.has(k)) grupos.set(k, { a, l: [] }); grupos.get(k).l.push([s, x]);
+  });
+  let tc = 0, tf = 0, tv = 0, html = '';
+  [...grupos.values()].sort((g1, g2) => (pos.get(g1.a && g1.a.id) || 0) - (pos.get(g2.a && g2.a.id) || 0)).forEach(g => {
+    g.l.sort((p, q) => (pos.get(p[0].id) - pos.get(q[0].id)) || num(simbKey(p[1].simbolo).slice(4)) - num(simbKey(q[1].simbolo).slice(4)));
+    let gc = 0, gf = 0, gv = 0; const corpo = g.l.map(([s, x]) => { const q = num(x.quantidade), v = valorDe(x.simbolo, x.natureza); if (natKey(x.natureza) === 'Cargo') gc += q; else gf += q; gv += q * v; return '<tr class="clic" data-un="' + esc(s.id) + '"><td class="sub">' + esc(s.item) + '</td><td>' + esc(s.nome) + '</td><td>' + esc(x.denominacao) + '</td><td>' + esc(simbKey(x.simbolo)) + '</td><td>' + esc(natKey(x.natureza)) + '</td><td class="n">' + q + '</td><td class="n">' + fmtR(v) + '</td><td class="n">' + fmtR(q * v) + '</td></tr>'; }).join('');
+    tc += gc; tf += gf; tv += gv;
+    html += '<tr class="grupo"><td colspan="5">' + esc(g.a ? (g.a.id === (S.idx.raiz || {}).id ? 'Gabinete do Secretário de Estado de Justiça (unidades diretas)' : g.a.nome) : 'Sem área') + '</td><td class="n">' + (gc + gf) + '</td><td class="n sub">' + gc + ' C · ' + gf + ' F</td><td class="n">' + fmtR(gv) + '</td></tr>' + corpo;
+  });
+  $('#q-lista').innerHTML = html ? '<div class="tab-wrap"><table class="t"><thead><tr><th>Item</th><th>Unidade</th><th>Denominação</th><th>Simbologia</th><th>Natureza</th><th class="n">Qtd.</th><th class="n">Valor unit.</th><th class="n">Total mensal</th></tr></thead><tbody>' + html +
+    '<tr class="total"><td colspan="5">Total filtrado: ' + tc + ' cargo(s) · ' + tf + ' função(ões)</td><td class="n">' + (tc + tf) + '</td><td></td><td class="n">' + fmtR(tv) + '</td></tr></tbody></table></div>' : '<div class="vazio card">Nenhum DGA com esses filtros.</div>';
+  $$('#q-lista [data-un]').forEach(tr => tr.onclick = () => abrirUnidade(tr.dataset.un, 'dgas'));
+}
+
+/* ===================== CHEFIAS ===================== */
+const FC = { busca: '', sit: '', tipo: '' };
+function telaChefias() {
+  const ativos = S.dados.setores.filter(s => s.status !== 'Extinto');
+  const cont = { Titular: 0, Interino: 0, Vago: 0, 'Em nomeação': 0, sem: 0 };
+  ativos.forEach(s => { const c = S.idx.chefiaPor.get(s.id); if (c && c.situacao && cont[c.situacao] != null) cont[c.situacao]++; else if (c && c.titular) cont.Titular++; else cont.sem++; });
+  $('#tela').innerHTML = cabecalho('Chefias das unidades', 'Titular, substituto e atos de nomeação de cada unidade (aba Chefias da planilha)') +
+    '<div class="kpis">' + kpi('Com titular', cont.Titular) + kpi('Interinos', cont.Interino) + kpi('Vagas', cont.Vago) + kpi('Em nomeação', cont['Em nomeação']) + kpi('Sem informação', cont.sem) + '</div>' +
+    '<div class="filtros"><input type="search" id="c-busca" placeholder="Buscar unidade ou pessoa..." value="' + esc(FC.busca) + '">' + sel('c-sit', 'Todas as situações', SIT_CHEFIA.map(x => [x, x]).concat([['__sem', 'Sem informação']]), FC.sit) + sel('c-tipo', 'Todos os tipos', TIPOS.map(x => [x, x]), FC.tipo) + '</div><div id="c-lista"></div>';
+  $('#c-busca').oninput = e => { FC.busca = e.target.value; listaChefias(); };
+  $('#c-sit').onchange = e => { FC.sit = e.target.value; listaChefias(); };
+  $('#c-tipo').onchange = e => { FC.tipo = e.target.value; listaChefias(); };
+  listaChefias();
+}
+function listaChefias() {
+  const t = norm(FC.busca).trim(), ordem = []; const visita = id => (S.idx.filhos.get(id) || []).forEach(f => { ordem.push(f); visita(f.id); }); visita('');
+  const l = ordem.filter(s => s.status !== 'Extinto').filter(s => {
+    const c = S.idx.chefiaPor.get(s.id) || {};
+    if (FC.tipo && s.tipo !== FC.tipo) return false;
+    if (FC.sit === '__sem' ? (c.titular || c.situacao) : FC.sit && c.situacao !== FC.sit) return false;
+    return !t || norm([s.nome, s.sigla, c.titular, c.substituto].join(' ')).includes(t);
+  });
+  $('#c-lista').innerHTML = l.length ? '<div class="tab-wrap"><table class="t"><thead><tr><th>Unidade</th><th>Cargo de chefia</th><th>Titular</th><th>Situação</th><th>Desde</th><th>Ato</th><th>Substituto</th></tr></thead><tbody>' + l.map(s => {
+    const c = S.idx.chefiaPor.get(s.id) || {}, pr = (S.idx.dgasPor.get(s.id) || []).slice().sort((a, b) => num(simbKey(a.simbolo).slice(4)) - num(simbKey(b.simbolo).slice(4)))[0];
+    const tg = { Titular: 'ok', Interino: 'azul', Vago: 'erro', 'Em nomeação': 'alerta' }[c.situacao] || '';
+    return '<tr class="clic" data-un="' + esc(s.id) + '"><td>' + esc(s.nome) + '<div class="sub">' + esc(s.item) + ' · ' + esc(s.tipo) + '</div></td><td>' + (pr ? esc(pr.denominacao) + '<div class="sub">' + esc(simbKey(pr.simbolo)) + ' · ' + esc(natKey(pr.natureza).toLowerCase()) + '</div>' : '<span class="sub">—</span>') + '</td><td>' + esc(c.titular || '') + '</td><td>' + (c.situacao ? '<span class="tag ' + tg + '">' + esc(c.situacao) + '</span>' : '') + '</td><td>' + esc(c.desde ? c.desde.split('-').reverse().join('/') : '') + '</td><td>' + esc(c.atoNomeacao || '') + '</td><td>' + esc(c.substituto || '') + '</td></tr>';
+  }).join('') + '</tbody></table></div>' : '<div class="vazio card">Nenhuma unidade com esses filtros.</div>';
+  $$('#c-lista [data-un]').forEach(tr => tr.onclick = () => abrirUnidade(tr.dataset.un, 'chefia'));
+}
+
+/* ===================== VALORES DGA ===================== */
+function telaValores() {
+  const pode = P.valores(), tot = totaisPorSimbolo();
+  const reg = (k, n) => S.dados.valores.find(v => simbKey(v.simbolo) === k && natKey(v.natureza) === n);
+  $('#tela').innerHTML = cabecalho('Valores DGA', 'Valor mensal de cada simbologia, separado para cargo em comissão e função de confiança (aba "Valores DGA")') +
+    '<div class="tab-wrap"><table class="t"><thead><tr><th>Simbologia</th><th class="n">Valor cargo (R$)</th><th class="n">Qtd. cargos</th><th class="n">Valor função (R$)</th><th class="n">Qtd. funções</th><th class="n">Custo mensal</th></tr></thead><tbody>' +
+    SIMBOLOS.map(k => { const vc = reg(k, 'Cargo'), vf = reg(k, 'Função'); const inp = (r, n) => pode ? '<input class="num" data-s="' + k + '" data-n="' + n + '" value="' + esc(r ? num(r.valor).toFixed(2).replace('.', ',') : '') + '" inputmode="decimal">' : fmtR(r ? num(r.valor) : 0); return '<tr><td><b>' + k + '</b></td><td class="n">' + inp(vc, 'Cargo') + '</td><td class="n">' + (tot[k].c || '–') + '</td><td class="n">' + inp(vf, 'Função') + '</td><td class="n">' + (tot[k].f || '–') + '</td><td class="n">' + fmtR(tot[k].c * valorDe(k, 'Cargo') + tot[k].f * valorDe(k, 'Função')) + '</td></tr>'; }).join('') +
+    '</tbody></table></div>' + (pode ? '<div class="acoes" style="margin-top:12px"><button class="btn pri" id="v-salvar">Salvar valores</button><span class="sub">Fonte usada nos registros: </span><input id="v-fonte" style="border:1px solid var(--borda);border-radius:8px;padding:7px 9px;min-width:320px" value="' + esc((S.dados.valores[0] || {}).fonte || 'Planilha DGAs SEJUS – Decreto 2.302/2026') + '"></div>' : '');
+  if (!pode) return;
+  $('#v-salvar').onclick = async () => {
+    const ops = [], desc = [], fonte = $('#v-fonte').value.trim();
+    $$('#tela input[data-s]').forEach(el => {
+      const k = el.dataset.s, n = el.dataset.n, r = reg(k, n), v = num(el.value);
+      if (r && Math.abs(num(r.valor) - v) < 0.005 && (r.fonte || '') === fonte) return;
+      if (!r && !el.value.trim()) return;
+      ops.push({ op: 'upsert', table: 'valores', record: { id: r ? r.id : 'v' + n[0].toLowerCase() + k.slice(4).padStart(2, '0'), simbolo: k, natureza: n, valor: v.toFixed(2), fonte } });
+      if (!r || Math.abs(num(r.valor) - v) >= 0.005) desc.push(k + ' ' + n.toLowerCase() + ': ' + fmtR(r ? num(r.valor) : 0) + ' → ' + fmtR(v));
+    });
+    if (!ops.length) return aviso('Nada mudou.');
+    if (await salvar(ops, { setorId: '', acao: 'Valores DGA: ' + (desc.join('; ') || 'fonte atualizada') })) aviso('Valores salvos.', 'ok');
+    renderTela(true);
+  };
+}
+
+/* ===================== HISTÓRICO ===================== */
+let FH = '';
+function telaHistorico() {
+  $('#tela').innerHTML = cabecalho('Histórico de alterações', 'As ' + S.dados.historico.length + ' alterações mais recentes feitas pelo sistema') +
+    '<div class="filtros"><input type="search" id="h-busca" placeholder="Filtrar por texto, unidade ou pessoa..." value="' + esc(FH) + '"></div><div class="card" id="h-lista"></div>';
+  const lista = () => { const t = norm(FH).trim(); const l = S.dados.historico.filter(h => !t || norm(h.acao + ' ' + h.usuario + ' ' + ((S.idx.porId.get(h.setorId) || {}).nome || '')).includes(t)).slice(0, 500); $('#h-lista').innerHTML = listaHistorico(l); $$('#h-lista [data-un]').forEach(a => a.onclick = e => { e.preventDefault(); abrirUnidade(a.dataset.un); }); };
+  $('#h-busca').oninput = e => { FH = e.target.value; lista(); };
+  lista();
+}
+
+/* ===================== ADMINISTRAÇÃO ===================== */
+let ADM = { usuarios: null, perfis: null, acessos: null };
+async function telaAdmin() {
+  $('#tela').innerHTML = cabecalho('Administração', 'Usuários, perfis de acesso, registro de acessos e carga da estrutura') +
+    '<div class="grade g2"><div class="card" style="grid-column:1/-1"><h3 style="display:flex;justify-content:space-between;align-items:center">Usuários <button class="btn pri peq" id="a-novo">+ Novo usuário</button></h3><div id="a-usuarios"><div class="carregando"><div class="giro"></div></div></div></div>' +
+    '<div class="card"><h3 style="display:flex;justify-content:space-between;align-items:center">Perfis de acesso <button class="btn peq" id="a-perfil">+ Perfil personalizado</button></h3><div id="a-perfis"></div></div>' +
+    '<div class="card"><h3>Estrutura do decreto</h3><p class="sub" style="margin-top:0">Carrega de uma vez as 162 unidades, a hierarquia (arts. 6º a 14), os 285 DGAs do Anexo I, a tabela de valores e o Anexo II. Chefias e histórico são mantidos.</p><button class="btn ouro" id="a-carga">Carregar / restaurar estrutura do Decreto 2.302</button>' +
+    (P.exportar() ? '<p class="sub" style="margin-top:14px">Cópia de segurança de todas as abas de dados:</p><button class="btn" id="a-xls">Exportar tudo para Excel (.xlsx)</button>' : '') + '</div>' +
+    '<div class="card" style="grid-column:1/-1"><h3 style="display:flex;justify-content:space-between;align-items:center">Registro de acessos <button class="btn peq" id="a-ac">Atualizar</button></h3><div id="a-acessos"></div></div></div>';
+  $('#a-novo').onclick = () => modalUsuario();
+  $('#a-perfil').onclick = () => modalPerfil();
+  $('#a-carga').onclick = () => carregarDecreto(true);
+  if ($('#a-xls')) $('#a-xls').onclick = exportarExcel;
+  $('#a-ac').onclick = carregarAcessos;
+  if (S.modo === 'demo') { ['#a-usuarios', '#a-perfis', '#a-acessos'].forEach(s => $(s).innerHTML = '<div class="msg info">Na demonstração não há usuários: ligue o sistema à planilha para cadastrar pessoas e perfis.</div>'); $('#a-novo').disabled = true; $('#a-perfil').disabled = true; $('#a-ac').disabled = true; return; }
+  try {
+    const [u, p] = await Promise.all([api('users_list'), api('profiles_list')]);
+    ADM.usuarios = u.usuarios; ADM.perfis = p.perfis; desenharUsuarios(); desenharPerfis(); carregarAcessos();
+  } catch (e) { if (!tratarErroSessao(e)) $('#a-usuarios').innerHTML = '<div class="msg erro">' + esc(e.message) + '</div>'; }
+}
+function desenharUsuarios() {
+  const l = ADM.usuarios.slice().sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'));
+  $('#a-usuarios').innerHTML = '<div class="tab-wrap" style="box-shadow:none"><table class="t"><thead><tr><th>Nome</th><th>Login</th><th>Perfil</th><th>Situação</th><th>Último acesso</th><th></th></tr></thead><tbody>' + l.map(u =>
+    '<tr><td>' + esc(u.nome) + '<div class="sub">' + esc(u.email || '') + '</div></td><td>' + esc(u.login) + '</td><td><span class="tag" style="background:' + ((u.acesso || {}).cor || '#64748b') + '22;color:' + ((u.acesso || {}).cor || '#334155') + '">' + esc(u.perfil) + '</span></td><td>' +
+    (u.ativo !== 'Sim' ? '<span class="tag">desativado</span>' : u.bloqueado ? '<span class="tag erro">bloqueado</span>' : u.trocarSenha === 'Sim' ? '<span class="tag alerta">aguardando 1º acesso</span>' : '<span class="tag ok">ativo</span>') + '</td><td class="sub">' + fmtData(u.ultimoAcesso) + '</td>' +
+    '<td style="white-space:nowrap"><button class="btn peq" data-ed="' + u.id + '">Editar</button> <button class="btn peq" data-rs="' + u.id + '">Senha provisória</button> ' + (u.bloqueado ? '<button class="btn peq" data-ub="' + u.id + '">Desbloquear</button> ' : '') + '<button class="btn peq" data-lo="' + u.id + '" title="Desconecta todos os aparelhos">Desconectar</button> ' + (u.id !== S.usuario.id ? '<button class="btn peq perigo" data-rm="' + u.id + '">Excluir</button>' : '') + '</td></tr>').join('') + '</tbody></table></div>';
+  const acha = id => ADM.usuarios.find(u => u.id === id);
+  $$('#a-usuarios [data-ed]').forEach(b => b.onclick = () => modalUsuario(acha(b.dataset.ed)));
+  $$('#a-usuarios [data-rs]').forEach(b => b.onclick = () => confirmar('Senha provisória', 'Gerar uma nova senha provisória para ' + acha(b.dataset.rs).nome + '? As sessões abertas serão encerradas.', 'Gerar', async () => { const r = await acaoAdmin('user_reset', { id: b.dataset.rs }); if (r) mostrarSenha(r.usuario, r.senhaProvisoria); }));
+  $$('#a-usuarios [data-ub]').forEach(b => b.onclick = async () => { if (await acaoAdmin('user_unlock', { id: b.dataset.ub })) aviso('Usuário desbloqueado.', 'ok'); });
+  $$('#a-usuarios [data-lo]').forEach(b => b.onclick = async () => { if (await acaoAdmin('user_logout', { id: b.dataset.lo })) aviso('Sessões encerradas.', 'ok'); });
+  $$('#a-usuarios [data-rm]').forEach(b => b.onclick = () => confirmar('Excluir usuário', 'Excluir ' + acha(b.dataset.rm).nome + '? Prefira desativar se quiser manter o registro.', 'Excluir', () => acaoAdmin('user_delete', { id: b.dataset.rm }), true));
+}
+async function acaoAdmin(acao, corpo) {
+  try { const r = await api(acao, corpo); const u = await api('users_list'); ADM.usuarios = u.usuarios; desenharUsuarios(); return r; }
+  catch (e) { if (!tratarErroSessao(e)) aviso(e.message, 'erro'); return null; }
+}
+function mostrarSenha(u, senha) {
+  modal('Senha provisória', '<p>Entregue a senha abaixo a <b>' + esc(u.nome) + '</b> (login <b>' + esc(u.login) + '</b>). No primeiro acesso o sistema pede uma senha nova.</p><div class="senha-prov">' + esc(senha) + '</div><p class="sub">Ela não será mostrada de novo.</p>', '', null, false, '<button class="btn" data-cp>Copiar</button>');
+  const b = $('#camada [data-cp]'); if (b) b.onclick = () => { navigator.clipboard && navigator.clipboard.writeText(senha); aviso('Copiada.', 'ok'); };
+}
+function modalUsuario(u) {
+  const perfis = (ADM.perfis || []).map(p => [p.nome, p.nome + (p.sistema ? '' : ' (personalizado)')]);
+  modal(u ? 'Editar usuário' : 'Novo usuário', '<div class="form2">' + campo('u-nome', 'Nome', u ? u.nome : '', { larga: true }) + campo('u-login', 'Login', u ? u.login : '') + campo('u-email', 'E-mail (opcional)', u ? u.email : '') +
+    campo('u-perfil', 'Perfil', u ? u.perfil : 'Leitor', { ops: perfis }) + campo('u-ativo', 'Situação', u ? u.ativo : 'Sim', { ops: [['Sim', 'Ativo'], ['Não', 'Desativado']] }) + '</div>' +
+    '<div class="sub" id="u-desc"></div>' + (u ? '' : '<p class="sub">Uma senha provisória será gerada e mostrada uma única vez.</p>'),
+    'Salvar', async () => {
+      try {
+        const r = await api('user_save', { usuario: { id: u ? u.id : '', nome: $('#u-nome').value, login: $('#u-login').value, email: $('#u-email').value, perfil: $('#u-perfil').value, ativo: $('#u-ativo').value } });
+        const l = await api('users_list'); ADM.usuarios = l.usuarios; desenharUsuarios();
+        if (r.senhaProvisoria) setTimeout(() => mostrarSenha(r.usuario, r.senhaProvisoria), 50); else aviso('Usuário salvo.', 'ok');
+      } catch (e) { if (!tratarErroSessao(e)) aviso(e.message, 'erro'); return false; }
+    });
+  const d = () => { const p = (ADM.perfis || []).find(x => x.nome === $('#u-perfil').value); $('#u-desc').textContent = p ? p.descricao || '' : ''; };
+  $('#u-perfil').onchange = d; d();
+  if (!u) $('#u-nome').oninput = () => { if (!$('#u-login').dataset.mexeu) $('#u-login').value = norm($('#u-nome').value).trim().split(/\s+/).filter(Boolean).slice(0, 1).concat(norm($('#u-nome').value).trim().split(/\s+/).slice(-1)).filter((x, i, a) => a.indexOf(x) === i).join('.').replace(/[^a-z0-9.]/g, ''); };
+  $('#u-login').oninput = e => e.target.dataset.mexeu = 1;
+}
+function desenharPerfis() {
+  $('#a-perfis').innerHTML = '<ul class="lista-hist">' + ADM.perfis.map(p => '<li><span class="tag" style="background:' + p.cor + '22;color:' + p.cor + '">' + esc(p.nome) + '</span> ' + (p.sistema ? '<span class="sub">do sistema</span>' : '<button class="btn peq" data-pe="' + esc(p.id) + '">Editar</button> <button class="btn peq perigo" data-px="' + esc(p.id) + '">Excluir</button>') + '<small>' + esc(p.descricao || Object.keys(SECOES).map(k => SECOES[k] + ': ' + NIVEIS_SEC[p.secoes[k]]).join(' · ')) + '</small></li>').join('') + '</ul>';
+  $$('#a-perfis [data-pe]').forEach(b => b.onclick = () => modalPerfil(ADM.perfis.find(p => p.id === b.dataset.pe)));
+  $$('#a-perfis [data-px]').forEach(b => b.onclick = () => confirmar('Excluir perfil', 'Excluir este perfil? (só é possível se nenhum usuário o usar)', 'Excluir', async () => { try { const r = await api('profile_delete', { id: b.dataset.px }); ADM.perfis = r.perfis; desenharPerfis(); } catch (e) { aviso(e.message, 'erro'); return false; } }, true));
+}
+function modalPerfil(p) {
+  p = p || { nome: '', descricao: '', cor: '#7c3aed', administrar: false, secoes: { estrutura: 'ver', dga: 'ver', valores: 'ver', chefias: 'ver', historico: 'ver' }, extras: { exportar: true, estruturaOficial: false } };
+  modal(p.id ? 'Editar perfil' : 'Novo perfil', '<div class="form2">' + campo('p-nome', 'Nome do perfil', p.nome) + campo('p-cor', 'Cor', p.cor, { tipo: 'color' }) + campo('p-desc', 'Descrição', p.descricao, { larga: true }) + '</div>' +
+    '<div class="sel-secao">' + Object.keys(SECOES).map(k => '<span>' + SECOES[k] + '</span><select data-sec="' + k + '">' + Object.keys(NIVEIS_SEC).map(n => '<option value="' + n + '"' + (p.secoes[k] === n ? ' selected' : '') + '>' + NIVEIS_SEC[n] + '</option>').join('') + '</select>').join('') + '</div>' +
+    '<label class="chk" style="margin-top:12px"><input type="checkbox" id="p-of"' + ((p.extras || {}).estruturaOficial || p.estruturaOficial ? ' checked' : '') + '> Pode alterar a estrutura oficial (unidades, vínculos e DGAs) nas seções em que edita</label>' +
+    '<label class="chk"><input type="checkbox" id="p-ex"' + ((p.extras || {}).exportar ? ' checked' : '') + '> Pode exportar para Excel</label>' +
+    '<label class="chk"><input type="checkbox" id="p-adm"' + (p.administrar ? ' checked' : '') + '> Administra usuários e perfis (acesso total)</label>',
+    'Salvar', async () => {
+      const secoes = {}; $$('[data-sec]').forEach(s => secoes[s.dataset.sec] = s.value);
+      try { const r = await api('profile_save', { perfil: { id: p.id, nome: $('#p-nome').value, descricao: $('#p-desc').value, cor: $('#p-cor').value, administrar: $('#p-adm').checked, secoes, extras: { exportar: $('#p-ex').checked, estruturaOficial: $('#p-of').checked } } }); ADM.perfis = r.perfis; desenharPerfis(); aviso('Perfil salvo.', 'ok'); }
+      catch (e) { aviso(e.message, 'erro'); return false; }
+    });
+}
+async function carregarAcessos() {
+  if (S.modo === 'demo') return;
+  try {
+    const r = await api('access_log', { limite: 200 });
+    $('#a-acessos').innerHTML = r.acessos.length ? '<div class="tab-wrap" style="box-shadow:none;max-height:420px"><table class="t"><thead><tr><th>Data</th><th>Evento</th><th>Usuário</th><th>Detalhe</th><th>Feito por</th></tr></thead><tbody>' + r.acessos.map(a => '<tr><td class="sub" style="white-space:nowrap">' + fmtData(a.data) + '</td><td>' + esc(a.evento) + '</td><td>' + esc(a.nome || a.login) + '</td><td class="sub">' + esc(a.detalhe) + '</td><td class="sub">' + esc(a.autor) + '</td></tr>').join('') + '</tbody></table></div>' : '<div class="vazio">Sem registros.</div>';
+  } catch (e) { if (!tratarErroSessao(e)) $('#a-acessos').innerHTML = '<div class="msg erro">' + esc(e.message) + '</div>'; }
+}
+function carregarDecreto(perguntar) {
+  const faz = async () => {
+    try {
+      await api('replace_all', { dados: { setores: SEED.setores, vinculos: SEED.vinculos, dgas: SEED.dgas, valores: SEED.valores, parametros: SEED.parametros }, motivo: 'Carga do Decreto nº 2.302/2026' });
+      await recarregar(); ORG.raiz = null; ORG.abertos = null; montarTopo(); renderTela(); aviso('Estrutura do Decreto 2.302 carregada.', 'ok');
+    } catch (e) { if (!tratarErroSessao(e)) aviso(e.message, 'erro'); return false; }
+  };
+  if (!perguntar && !S.dados.setores.length) return faz();
+  confirmar('Carregar estrutura do decreto', 'Isto SUBSTITUI as abas Setores, Vínculos, DGAs, Valores DGA e Parâmetros pela estrutura original do Decreto nº 2.302/2026 (alterações feitas nelas serão perdidas). Chefias e histórico ficam. Continuar?', 'Substituir', faz, true);
+}
+
+/* ===================== conta ===================== */
+function modalTrocarSenha() {
+  modal('Trocar minha senha', campo('m-atual', 'Senha atual', '', { tipo: 'password' }) + campo('m-nova', 'Nova senha (8+ caracteres, letras e números)', '', { tipo: 'password' }) + campo('m-conf', 'Repita a nova senha', '', { tipo: 'password' }), 'Salvar', async () => {
+    if ($('#m-nova').value !== $('#m-conf').value) { aviso('As duas senhas novas não são iguais.', 'erro'); return false; }
+    try { const r = await api('change_password', { senhaAtual: $('#m-atual').value, novaSenha: $('#m-nova').value }); S.token = r.token; LS.set('token', r.token); aviso('Senha alterada. Os outros aparelhos foram desconectados.', 'ok'); }
+    catch (e) { aviso(e.message, 'erro'); return false; }
+  });
+}
+
+/* ===================== exportação para Excel ===================== */
+function carregarXlsx() {
+  if (window.XLSX) return Promise.resolve();
+  return new Promise((ok, erro) => { const s = document.createElement('script'); s.src = 'https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js'; s.onload = ok; s.onerror = () => erro(new Error('Não foi possível carregar o gerador de Excel (sem internet?).')); document.head.appendChild(s); });
+}
+async function exportarExcel() {
+  try { await carregarXlsx(); } catch (e) { return aviso(e.message, 'erro'); }
+  const wb = XLSX.utils.book_new(), d = S.dados, nm = id => (S.idx.porId.get(id) || {}).nome || '';
+  const add = (nome, linhas, larg) => { const ws = XLSX.utils.json_to_sheet(linhas); if (larg) ws['!cols'] = larg.map(w => ({ wch: w })); XLSX.utils.book_append_sheet(wb, ws, nome); };
+  const ordem = []; const visita = (id, n) => (S.idx.filhos.get(id) || []).forEach(f => { ordem.push([f, n]); visita(f.id, n + 1); }); visita('', 0);
+  add('Estrutura', ordem.map(([s, n]) => { const r = resumoUnidade(s.id), c = S.idx.chefiaPor.get(s.id) || {}; return { 'Nível hierárquico': n + 1, 'Item do decreto': s.item, 'Unidade': '   '.repeat(n) + s.nome, 'Sigla': s.sigla, 'Tipo': s.tipo, 'Nível (decreto)': s.nivel, 'Grupo / regional': s.grupo, 'Unidade superior': nm(s.paiId), 'Situação': s.status, 'Titular': c.titular || '', 'Cargos': r.c, 'Funções': r.f, 'Custo mensal (R$)': Math.round(r.custo * 100) / 100, 'ID': s.id }; }), [8, 10, 70, 10, 16, 36, 32, 50, 10, 30, 8, 8, 16, 8]);
+  const tot = totaisPorSimbolo(), ax = anexoII();
+  add('Conferência Anexo II', SIMBOLOS.map(k => ({ 'Simbologia': k, 'Cargos': tot[k].c, 'Cargos (Anexo II)': (ax[k] || {}).cargo || 0, 'Valor cargo (R$)': valorDe(k, 'Cargo'), 'Funções': tot[k].f, 'Funções (Anexo II)': (ax[k] || {}).funcao || 0, 'Valor função (R$)': valorDe(k, 'Função'), 'Custo mensal (R$)': Math.round((tot[k].c * valorDe(k, 'Cargo') + tot[k].f * valorDe(k, 'Função')) * 100) / 100 })), [12, 8, 16, 16, 8, 16, 16, 18]);
+  const pos = new Map(ordem.map(([s], i) => [s.id, i]));
+  add('DGAs', d.dgas.slice().sort((a, b) => (pos.get(a.setorId) || 0) - (pos.get(b.setorId) || 0)).map(x => ({ 'Item': (S.idx.porId.get(x.setorId) || {}).item || '', 'Unidade': nm(x.setorId), 'Área': (areaGabinete(x.setorId) || {}).nome || '', 'Denominação': x.denominacao, 'Simbologia': simbKey(x.simbolo), 'Natureza': natKey(x.natureza), 'Quantidade': num(x.quantidade), 'Valor unitário (R$)': valorDe(x.simbolo, x.natureza), 'Total mensal (R$)': Math.round(num(x.quantidade) * valorDe(x.simbolo, x.natureza) * 100) / 100 })), [10, 70, 50, 40, 10, 10, 10, 16, 16]);
+  add('Chefias', ordem.map(([s]) => [s, S.idx.chefiaPor.get(s.id)]).filter(([, c]) => c).map(([s, c]) => ({ 'Unidade': s.nome, 'Titular': c.titular, 'Situação': c.situacao, 'Desde': c.desde, 'Ato de nomeação': c.atoNomeacao, 'Substituto': c.substituto, 'Ato do substituto': c.atoSubstituto, 'Contato': c.contato, 'Observação': c.observacao })), [60, 30, 12, 12, 24, 30, 24, 24, 30]);
+  add('Vínculos', d.vinculos.map(v => ({ 'Tipo': v.tipo, 'Origem': nm(v.origemId), 'Destino': nm(v.destinoId), 'Descrição': v.descricao })), [20, 60, 60, 60]);
+  add('Valores DGA', d.valores.map(v => ({ 'Simbologia': v.simbolo, 'Natureza': v.natureza, 'Valor mensal (R$)': num(v.valor), 'Fonte': v.fonte })), [12, 10, 16, 50]);
+  add('Histórico', d.historico.map(h => ({ 'Data': h.data, 'Usuário': h.usuario, 'Unidade': nm(h.setorId), 'Ação': h.acao })), [22, 22, 50, 90]);
+  XLSX.writeFile(wb, 'GABOrg-SEJUS-' + new Date().toLocaleDateString('sv-SE') + '.xlsx');
+}
+
+/* ===================== partida ===================== */
+(async function () {
+  if (new URLSearchParams(location.search).has('demo')) return entrarDemo();
+  if (S.token && S.url) { S.modo = 'planilha'; iniciarApp(); }
+  else telaLogin();
+})();
+</script>
+</body>
+</html>
