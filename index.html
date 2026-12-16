@@ -5,199 +5,432 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>GABOrg SEJUS · Estrutura Organizacional</title>
 <meta name="claude:search" content="Sistema de gestão da estrutura organizacional de uma secretaria estadual: painel, organograma interativo, unidades, quadro de cargos em comissão e funções de confiança (DGA), chefias e valores. A pessoa navega pelo organograma, abre cada unidade e edita dados, DGAs e chefias. Visual azul-marinho com detalhes dourados, caixas coloridas por nível hierárquico.">
-<meta name="theme-color" content="#0f2a4a">
+<meta name="theme-color" content="#0b1222">
+<script>try{if(localStorage.getItem('gaborg-sejus:tema')==='escuro')document.documentElement.dataset.tema='escuro'}catch(e){}</script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-:root{--azul:#0f2a4a;--azul2:#173c66;--ouro:#c08a1e;--fundo:#f3f5f8;--card:#fff;--borda:#dde3ea;--texto:#1e293b;--suave:#64748b;--ok:#15803d;--alerta:#b45309;--erro:#b91c1c;--raio:10px;--sombra:0 1px 2px rgba(15,42,74,.06),0 4px 14px rgba(15,42,74,.06)}
-*{box-sizing:border-box}html,body{margin:0;height:100%}
-body{font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--texto);background:var(--fundo)}
+/* ===================== TOKENS (mesmo padrão visual do GABOrg) ===================== */
+:root{
+  --bg:#f3f5f9;--sup:#fff;--sup2:#f8fafc;--sup3:#f1f5f9;
+  --linha:#e2e8f0;--linha2:#cbd5e1;
+  --txt:#0f172a;--txt2:#334155;--mut:#64748b;--mut2:#94a3b8;
+  --marca:#2563eb;--marca2:#1d4ed8;--marca-bg:#eff6ff;--ouro:#c08a1e;
+  --lado:#0b1222;--lado2:#111a2e;--lado-txt:#cbd5e1;
+  --ok:#16a34a;--alerta:#d97706;--perigo:#dc2626;--info:#0891b2;
+  --raio:12px;--raio-s:8px;
+  --sombra:0 1px 2px rgba(15,23,42,.05),0 10px 28px -14px rgba(15,23,42,.28);
+  --sombra-g:0 24px 60px -20px rgba(15,23,42,.45);
+  /* nomes antigos usados por partes do sistema */
+  --azul:#0f2a4a;--azul2:#173c66;--fundo:var(--bg);--card:var(--sup);--borda:var(--linha);--texto:var(--txt);--suave:var(--mut);--erro:var(--perigo)
+}
+html[data-tema="escuro"]{
+  --bg:#0a1020;--sup:#131c2e;--sup2:#0f1727;--sup3:#1a2438;
+  --linha:#25324a;--linha2:#33435f;
+  --txt:#e2e8f0;--txt2:#cbd5e1;--mut:#94a3b8;--mut2:#64748b;
+  --marca:#3b82f6;--marca2:#60a5fa;--marca-bg:#13254a;
+  --lado:#060b17;--lado2:#0c1426;
+  --sombra:0 1px 2px rgba(0,0,0,.3),0 10px 28px -14px rgba(0,0,0,.7);
+  --azul:#93c5fd;--azul2:#93c5fd;color-scheme:dark
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font:14px/1.45 Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--txt);-webkit-font-smoothing:antialiased}
 button,input,select,textarea{font:inherit;color:inherit}
-a{color:var(--azul2)}
+button{cursor:pointer}
+a{color:var(--marca)}
 .oculto{display:none!important}
+::-webkit-scrollbar{width:9px;height:9px}::-webkit-scrollbar-thumb{background:var(--linha2);border-radius:9px;border:2px solid transparent;background-clip:padding-box}
+.fa-solid,.fa-regular{line-height:1}
+
+/* ===================== COMPONENTES ===================== */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:36px;padding:0 14px;border-radius:9px;font-size:13px;font-weight:600;white-space:nowrap;border:1px solid var(--linha);background:var(--sup);color:var(--txt2);transition:background .15s,border-color .15s,color .15s,transform .1s}
+.btn:hover{border-color:var(--linha2);color:var(--txt)}
+.btn:active{transform:scale(.97)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn.pri{background:var(--marca);border-color:var(--marca);color:#fff;box-shadow:0 6px 16px -8px var(--marca)}.btn.pri:hover{background:var(--marca2)}
+.btn.ouro{background:var(--ouro);border-color:var(--ouro);color:#fff}
+.btn.fan{border-color:transparent;background:none;color:var(--mut)}.btn.fan:hover{background:var(--sup3);color:var(--txt)}
+.btn.perigo{color:var(--perigo);border-color:color-mix(in srgb,var(--perigo) 30%,var(--linha))}.btn.perigo:hover{background:color-mix(in srgb,var(--perigo) 8%,var(--sup))}
+.btn.peq{height:30px;padding:0 10px;font-size:12px;border-radius:8px}
+.btn.lg{width:100%;height:44px;font-size:14px}
+.btn.ic{width:36px;padding:0}.btn.peq.ic{width:30px}
+.btn.link{border:0;background:none;color:var(--marca);height:auto;padding:4px 2px;text-decoration:underline}
+.msg{border-radius:10px;padding:10px 12px;font-size:13px;margin:8px 0;border:1px solid}
+.msg.erro{background:color-mix(in srgb,var(--perigo) 8%,var(--sup));color:var(--perigo);border-color:color-mix(in srgb,var(--perigo) 25%,var(--linha))}
+.msg.info{background:var(--marca-bg);color:var(--marca2);border-color:color-mix(in srgb,var(--marca) 25%,var(--linha))}
+.msg.ok{background:color-mix(in srgb,var(--ok) 8%,var(--sup));color:var(--ok);border-color:color-mix(in srgb,var(--ok) 25%,var(--linha))}
+.msg.alerta{background:color-mix(in srgb,var(--alerta) 9%,var(--sup));color:#92400e;border-color:color-mix(in srgb,var(--alerta) 30%,var(--linha))}
+html[data-tema="escuro"] .msg.alerta{color:#fcd34d}
+.chk{display:flex;align-items:center;gap:8px;font-size:13px;margin:4px 0 12px;color:var(--txt2)}
+.campo{display:flex;flex-direction:column;gap:5px;margin-bottom:12px}
+.campo label{font-size:12px;font-weight:600;color:var(--txt2)}
+.campo input,.campo select,.campo textarea{width:100%;min-width:0;border:1px solid var(--linha);border-radius:9px;padding:9px 11px;background:var(--sup);outline:none;color:var(--txt)}
+.campo textarea{min-height:80px;resize:vertical}
+.campo input:focus,.campo select:focus,.campo textarea:focus{border-color:var(--marca);box-shadow:0 0 0 3px color-mix(in srgb,var(--marca) 18%,transparent)}
+.campo input:disabled,.campo select:disabled,.campo textarea:disabled{background:var(--sup2);color:var(--mut)}
+.tag{display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:2px 9px;font-size:11.5px;font-weight:700;background:var(--sup3);color:var(--txt2);white-space:nowrap}
+.tag.ok{background:color-mix(in srgb,var(--ok) 14%,var(--sup));color:var(--ok)}
+.tag.alerta{background:color-mix(in srgb,var(--alerta) 15%,var(--sup));color:#b45309}
+.tag.erro{background:color-mix(in srgb,var(--perigo) 13%,var(--sup));color:var(--perigo)}
+.tag.azul{background:var(--marca-bg);color:var(--marca2)}
+.sub{color:var(--mut);font-size:12px}
+.vazio{padding:30px;text-align:center;color:var(--mut)}
+.card{background:var(--sup);border:1px solid var(--linha);border-radius:var(--raio);box-shadow:var(--sombra);padding:18px}
+.card h3{margin:0 0 14px;font-size:14.5px;font-weight:800;display:flex;align-items:center;gap:9px;color:var(--txt)}
+.card h3 i{color:var(--marca)}
+.card h3 .dir{margin-left:auto;font-weight:500}
+.grade{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:14px;margin-bottom:16px}
+.kpi{background:var(--sup);border:1px solid var(--linha);border-radius:var(--raio);padding:14px 16px 13px;box-shadow:var(--sombra);border-top:3px solid var(--cor,var(--marca));position:relative}
+.kpi small{color:var(--mut);font-size:12.5px;font-weight:600;display:block}
+.kpi b{font-size:24px;font-weight:800;letter-spacing:-.02em;display:block;margin-top:2px;font-variant-numeric:tabular-nums;color:var(--txt)}
+.kpi span{font-size:12px;color:var(--mut)}
+.kpi>i{position:absolute;right:12px;top:12px;width:30px;height:30px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--cor,var(--marca)) 12%,var(--sup));color:var(--cor,var(--marca));font-size:14px}
+.barras .lin{display:grid;grid-template-columns:minmax(120px,38%) 1fr auto;gap:12px;align-items:center;padding:6px 0;font-size:13px}
+.barras .trilho{background:var(--sup3);border-radius:6px;height:12px;overflow:hidden}
+.barras .enche{height:100%;border-radius:6px;background:var(--marca)}
+.barras .val{font-variant-numeric:tabular-nums;color:var(--txt2);font-size:12.5px;text-align:right;min-width:90px}
+.barras .rot{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.barras .lin.clic{cursor:pointer;border-radius:8px}.barras .lin.clic:hover .rot{color:var(--marca)}
+.filtros{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px;align-items:center}
+.filtros select{flex:0 1 auto;max-width:300px}
+.filtros input,.filtros select{border:1px solid var(--linha);border-radius:10px;height:40px;padding:0 12px;background:var(--sup);min-width:0;color:var(--txt)}
+.filtros input[type=search]{flex:1;min-width:220px;padding-left:36px;background:var(--sup) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.5-3.5'/%3E%3C/svg%3E") no-repeat 12px center}
+.tab-wrap{overflow:auto;border:1px solid var(--linha);border-radius:var(--raio);background:var(--sup);box-shadow:var(--sombra)}
+table.t{border-collapse:collapse;width:100%;font-size:13px}
+table.t th{position:sticky;top:0;background:var(--sup2);text-align:left;font-size:11.5px;font-weight:700;color:var(--mut);padding:11px 12px;border-bottom:1px solid var(--linha);white-space:nowrap;z-index:1}
+table.t td{padding:10px 12px;border-bottom:1px solid var(--linha);vertical-align:top}
+table.t tr.clic{cursor:pointer}table.t tr.clic:hover td{background:color-mix(in srgb,var(--marca) 5%,var(--sup))}
+table.t td.n,table.t th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+table.t tr.grupo td{background:var(--sup3);font-weight:700;color:var(--txt)}
+table.t tr.total td{background:var(--sup2);font-weight:800;border-top:2px solid var(--linha)}
+table.t input,table.t select{border:1px solid var(--linha);border-radius:7px;padding:6px 8px;width:100%;background:var(--sup);color:var(--txt)}
+table.t input.num{text-align:right;max-width:120px}
+table.t select{min-width:96px}
+.acoes{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.seg{display:inline-flex;gap:3px;padding:4px;background:var(--sup);border:1px solid var(--linha);border-radius:12px;box-shadow:var(--sombra);flex-wrap:wrap;margin-bottom:16px}
+.seg button{border:0;background:none;height:34px;padding:0 14px;border-radius:9px;font-size:13px;font-weight:600;color:var(--mut);display:flex;align-items:center;gap:8px}
+.seg button:hover{color:var(--txt)}.seg button.ativo{background:var(--marca-bg);color:var(--marca)}
+
+/* ===================== ESTRUTURA DO APP: menu lateral + área principal ===================== */
+#app{display:flex;height:100vh;height:100dvh;overflow:hidden}
+.lado-vaga{width:236px;flex:none;transition:width .22s cubic-bezier(.2,.8,.2,1)}
+.lado{position:fixed;left:0;top:0;bottom:0;width:236px;background:var(--lado);color:var(--lado-txt);display:flex;flex-direction:column;border-right:1px solid #1e293b;z-index:40;transition:width .22s cubic-bezier(.2,.8,.2,1),box-shadow .22s}
+.lado-logo{height:66px;display:flex;align-items:center;gap:11px;padding:0 16px;border-bottom:1px solid #1e293b;flex:none;overflow:hidden}
+.lado-logo .ic{width:36px;height:36px;border-radius:10px;flex:none;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#173c66,#0e7490)}
+.lado-logo b{font-size:19px;font-weight:900;color:#fff;letter-spacing:-.03em;white-space:nowrap}.lado-logo b span{color:#f3c56b}
+.lado-logo small{display:block;font-size:10.5px;color:#64748b;font-weight:600;white-space:nowrap}
+.lado-tg{position:absolute;top:21px;right:-13px;width:26px;height:26px;border-radius:50%;background:var(--sup);color:var(--txt2);border:1px solid var(--linha2);box-shadow:var(--sombra);font-size:11px;display:flex;align-items:center;justify-content:center;z-index:2}
+.lado-tg:hover{color:var(--marca);border-color:var(--marca)}
+.lado nav{flex:1;padding:12px 10px;display:flex;flex-direction:column;gap:3px;overflow-y:auto;overflow-x:hidden}
+.lado nav h6{margin:14px 10px 6px;font-size:10.5px;font-weight:700;color:#64748b;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+.lado-busca{display:flex;align-items:center;gap:10px;height:38px;padding:0 12px;border-radius:9px;border:1px solid #1e293b;background:#0f1729;color:#94a3b8;font-size:13px;margin-bottom:6px;width:100%;white-space:nowrap;overflow:hidden}
+.lado-busca kbd{margin-left:auto;font:600 10px Inter,system-ui;background:#1e293b;border-radius:5px;padding:2px 6px;color:#94a3b8}
+.lado-busca:hover{border-color:#334155;color:#fff}
+.nav-b{display:flex;align-items:center;gap:12px;height:40px;padding:0 12px;border-radius:9px;font-size:13.5px;font-weight:500;color:#94a3b8;width:100%;text-align:left;text-decoration:none;white-space:nowrap;position:relative;border:0;background:none}
+.nav-b i{width:18px;text-align:center;font-size:14.5px;flex:none}
+.nav-b:hover{background:#151f35;color:#fff}
+.nav-b.ativo{background:var(--marca);color:#fff;box-shadow:0 6px 16px -8px var(--marca)}
+.nav-b .qt{margin-left:auto;min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:#d97706;color:#fff;font-size:10.5px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.lado-pe{padding:12px;border-top:1px solid #1e293b;display:flex;align-items:center;gap:10px;flex:none;overflow:hidden}
+.av{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#1e3a8a,#0e7490);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:12.5px;flex:none;border:0}
+.lado-pe .info{flex:1;min-width:0}
+.lado-pe .nome{font-size:13px;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lado-pe .perfil{font-size:11px;color:#94a3b8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sync{font-size:10.5px;font-weight:600;display:flex;align-items:center;gap:5px;color:#94a3b8;white-space:nowrap}
+.sync i{width:7px;height:7px;border-radius:50%;background:#64748b;display:inline-block;flex:none}
+.sync.ok i{background:#22c55e}.sync.env i{background:#f59e0b}.sync.erro i{background:#ef4444}.sync.demo i{background:#38bdf8}
+.lado-pe .bt{width:32px;height:32px;border-radius:8px;color:#94a3b8;border:0;background:none;flex:none}.lado-pe .bt:hover{background:#151f35;color:#fff}
+/* menu recolhido: só ícones; abre por cima ao passar o mouse */
+body.lado-mini .lado-vaga{width:68px}
+body.lado-mini .lado:not(:hover){width:68px}
+body.lado-mini .lado:hover{box-shadow:24px 0 60px -20px rgba(0,0,0,.6)}
+body.lado-mini .lado:not(:hover) .lado-logo{padding:0 16px}
+body.lado-mini .lado:not(:hover) nav h6{font-size:0;height:1px;background:#1e293b;margin:10px 8px}
+body.lado-mini .lado:not(:hover) .nav-b{justify-content:center;padding:0;gap:0}
+body.lado-mini .lado:not(:hover) .nav-b span,body.lado-mini .lado:not(:hover) .lado-busca span,body.lado-mini .lado:not(:hover) .lado-busca kbd{display:none}
+body.lado-mini .lado:not(:hover) .lado-busca{justify-content:center;padding:0}
+body.lado-mini .lado:not(:hover) .nav-b .qt{position:absolute;top:2px;right:4px;min-width:16px;height:16px;font-size:9.5px;padding:0 4px}
+body.lado-mini .lado:not(:hover) .lado-pe{justify-content:center;padding:12px 6px}
+body.lado-mini .lado:not(:hover) .lado-pe .info,body.lado-mini .lado:not(:hover) .lado-pe .bt{display:none}
+body.lado-mini .lado-tg i{transform:rotate(45deg)}
+.principal{flex:1;min-width:0;height:100%;overflow:auto;position:relative;display:flex;flex-direction:column}
+.faixa-demo{background:color-mix(in srgb,#38bdf8 14%,var(--sup));color:var(--txt2);border-bottom:1px solid var(--linha);padding:7px 22px;font-size:12.5px;display:flex;gap:8px;align-items:center;flex:none}
+.faixa-demo i{color:#0284c7}
+#tela{flex:1;display:flex;flex-direction:column;min-height:0}
+.topo{flex:none;display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 24px;background:var(--sup);border-bottom:1px solid var(--linha);position:sticky;top:0;z-index:20}
+.topo h1{margin:0;font-size:18px;font-weight:800;letter-spacing:-.02em;display:flex;align-items:center;gap:10px}
+.topo h1 i{color:var(--marca);font-size:16px}
+.topo p{margin:2px 0 0;font-size:12.5px;color:var(--mut)}
+.topo .dir{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.rolagem{padding:20px 24px 48px;flex:1}
+.menu-u{position:fixed;left:248px;bottom:14px;background:var(--sup);color:var(--txt);border:1px solid var(--linha);border-radius:14px;box-shadow:var(--sombra-g);min-width:270px;padding:8px;z-index:70}
+body.lado-mini .menu-u{left:80px}
+.menu-u .cab{display:flex;gap:12px;align-items:center;padding:6px 6px 12px;border-bottom:1px solid var(--linha);margin-bottom:6px}
+.menu-u .cab b{display:block;font-size:14.5px}.menu-u .cab small{color:var(--mut);font-size:12px}
+.menu-u button{display:flex;align-items:center;gap:12px;width:100%;text-align:left;height:42px;padding:0 10px;border-radius:10px;font-size:13.5px;font-weight:600;border:0;background:none;color:var(--txt)}
+.menu-u button:hover{background:var(--sup3)}
+.menu-u button i{width:20px;text-align:center;color:var(--mut)}
+.menu-u button.perigo,.menu-u button.perigo i{color:var(--perigo)}
+
+/* ===================== INÍCIO ===================== */
+.ini-hero{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;margin-bottom:16px}
+.ini-boas{border-radius:16px;padding:24px 26px;color:#e6edf6;position:relative;overflow:hidden;background:radial-gradient(120% 120% at 0% 0%,#173c66 0%,#0b1f38 55%,#08162a 100%);box-shadow:var(--sombra)}
+.ini-boas::after{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(148,178,214,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(148,178,214,.06) 1px,transparent 1px);background-size:36px 36px;mask-image:linear-gradient(90deg,transparent,#000);pointer-events:none}
+.ini-boas>*{position:relative;z-index:1}
+.ini-boas .sd{color:#f3c56b;font-weight:700;font-size:13px}
+.ini-boas h2{margin:4px 0 6px;font-size:26px;font-weight:800;letter-spacing:-.02em;color:#fff}
+.ini-boas p{margin:0;color:#a9bdd6;font-size:13.5px;max-width:560px}
+.ini-atalhos{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.ini-atalhos button{height:36px;padding:0 13px;border-radius:9px;border:1px solid rgba(148,178,214,.25);background:rgba(255,255,255,.06);color:#fff;font-size:13px;font-weight:600;display:flex;align-items:center;gap:8px}
+.ini-atalhos button:hover{background:rgba(255,255,255,.13)}
+.ini-conf{display:flex;flex-direction:column;justify-content:space-between}
+.anel{display:flex;align-items:center;gap:18px}
+.anel svg{flex:none}
+.anel b{font-size:15px}
+.leitura{display:flex;flex-direction:column;gap:8px}
+.leitura div{border-left:3px solid var(--marca);background:color-mix(in srgb,var(--marca) 6%,var(--sup));border-radius:0 10px 10px 0;padding:9px 12px;font-size:13px;color:var(--txt2)}
+.leitura div.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 7%,var(--sup))}
+.leitura div.alerta{border-color:var(--alerta);background:color-mix(in srgb,var(--alerta) 8%,var(--sup))}
+.leitura div.erro{border-color:var(--perigo);background:color-mix(in srgb,var(--perigo) 7%,var(--sup))}
+.leitura div a{font-weight:600}
+.areas{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:12px}
+.area{border:1px solid var(--linha);border-radius:12px;padding:13px 14px;background:var(--sup);cursor:pointer;transition:border-color .15s,transform .15s,box-shadow .15s;border-left:4px solid var(--cor,var(--marca));text-align:left;color:var(--txt)}
+.area:hover{border-color:var(--marca);transform:translateY(-1px);box-shadow:var(--sombra)}
+.area b{display:block;font-size:13.5px;line-height:1.3}
+.area .nums{display:flex;gap:12px;margin-top:8px;font-size:12px;color:var(--mut)}
+.area .nums strong{color:var(--txt);font-size:15px;display:block}
+.mapa-cx{border-radius:14px;overflow:hidden;position:relative;background:radial-gradient(120% 90% at 30% 35%,#102a4a 0%,#0a1b31 55%,#060f1d 100%);min-height:300px}
+.mapa-cx{display:flex;align-items:center;justify-content:center;padding:18px}
+.mapa-cx svg{width:100%;max-width:440px;max-height:400px;height:auto;display:block;overflow:visible}
+
+/* ===================== ORGANOGRAMA (tela cheia com ferramentas flutuantes) ===================== */
+.org-tela{position:relative;flex:1;min-height:420px;background:var(--bg);background-image:radial-gradient(var(--linha) 1px,transparent 1px);background-size:22px 22px}
+.org-palco{position:absolute;inset:0;overflow:auto;cursor:grab}
+.org-palco.arrastando{cursor:grabbing;user-select:none}
+.org-flut{position:absolute;top:14px;left:16px;right:16px;display:flex;gap:10px;flex-wrap:wrap;z-index:15;pointer-events:none}
+.org-flut>*{pointer-events:auto}
+.pilula{display:flex;align-items:center;gap:4px;background:var(--sup);border:1px solid var(--linha);border-radius:12px;box-shadow:var(--sombra);padding:4px;flex-wrap:nowrap;overflow-x:auto;max-width:100%}
+.pilula select{max-width:230px}
+.pilula select,.pilula input{border:0;background:var(--sup2);border-radius:9px;height:34px;padding:0 10px;color:var(--txt);font-weight:600;font-size:13px;outline:none}
+.org-busca{position:relative;flex:0 1 300px}
+.org-busca input{width:100%;height:44px;border:1px solid var(--linha);border-radius:12px;box-shadow:var(--sombra);padding:0 14px 0 38px;background:var(--sup);color:var(--txt);outline:none}
+.org-busca>i{position:absolute;left:14px;top:15px;color:var(--mut2)}
+.org-busca .res{position:absolute;top:48px;left:0;right:0;background:var(--sup);border:1px solid var(--linha);border-radius:12px;box-shadow:var(--sombra-g);max-height:340px;overflow:auto;padding:6px}
+.org-busca .res button{display:block;width:100%;text-align:left;border:0;background:none;padding:8px 10px;border-radius:8px;font-size:13px;color:var(--txt)}
+.org-busca .res button:hover,.org-busca .res button.foco{background:var(--sup3)}
+.org-busca .res small{display:block;color:var(--mut);font-size:11.5px}
+.org-leg{position:absolute;left:16px;bottom:16px;background:var(--sup);border:1px solid var(--linha);border-radius:14px;box-shadow:var(--sombra-g);padding:12px 14px;z-index:15;max-width:min(560px,calc(100% - 120px))}
+.org-leg .lt{font-weight:800;font-size:13px;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.org-leg .lt .sub{font-weight:500}
+.org-leg .itens{display:flex;flex-wrap:wrap;gap:6px}
+.org-leg button{display:flex;align-items:center;gap:7px;border:1px solid var(--linha);background:var(--sup);border-radius:9px;padding:4px 9px;font-size:12px;font-weight:600;color:var(--txt2)}
+.org-leg button i.b{width:11px;height:11px;border-radius:50%;display:inline-block}
+.org-leg button em{font-style:normal;background:var(--sup3);border-radius:6px;padding:0 6px;font-size:11px;color:var(--mut)}
+.org-leg button.on{border-color:var(--marca);background:var(--marca-bg)}
+.org-leg button.apaga{opacity:.45}
+.org-zoom{position:absolute;right:16px;bottom:16px;display:flex;flex-direction:column;background:var(--sup);border:1px solid var(--linha);border-radius:12px;box-shadow:var(--sombra);overflow:hidden;z-index:15}
+.org-zoom button{width:42px;height:40px;border:0;border-bottom:1px solid var(--linha);background:none;color:var(--txt2)}
+.org-zoom button:hover{background:var(--sup3);color:var(--marca)}
+.org-zoom span{font-size:11px;font-weight:700;text-align:center;padding:6px 0;border-bottom:1px solid var(--linha);color:var(--mut)}
+.org-dica{position:absolute;z-index:16;pointer-events:none;background:var(--sup);border:1px solid var(--linha);border-radius:14px;box-shadow:var(--sombra-g);padding:12px 14px;max-width:320px;opacity:0;transition:opacity .12s}
+.org-dica .tp{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--mut)}
+.org-dica b{display:block;font-size:15px;margin:3px 0 6px;line-height:1.25}
+.org-dica .ln{font-size:12.5px;color:var(--txt2);margin-top:3px}
+.org{display:inline-block;min-width:100%;padding:96px 40px 180px}
+.org ul{padding-top:22px;position:relative;display:flex;justify-content:center;justify-content:safe center;margin:0;padding-left:0}
+.org>ul{padding-top:0}
+.org li{list-style:none;position:relative;padding:22px 6px 0;display:flex;flex-direction:column;align-items:center;align-items:safe center;flex:none}
+.org>ul>li{padding-top:0}
+.org li::before,.org li::after{content:'';position:absolute;top:0;right:50%;border-top:1.5px solid var(--linha2);width:50%;height:22px}
+.org li::after{right:auto;left:50%;border-left:1.5px solid var(--linha2)}
+.org li:only-child::before,.org li:only-child::after{display:none}
+.org li:only-child{padding-top:0}
+.org li:first-child::before,.org li:last-child::after{border:0 none}
+.org li:last-child::before{border-right:1.5px solid var(--linha2)}
+.org ul ul::before{content:'';position:absolute;top:0;left:50%;border-left:1.5px solid var(--linha2);height:22px}
+.org>ul>li::before,.org>ul>li::after{display:none}
+.no{width:196px;background:var(--sup);border:1px solid var(--linha2);border-radius:8px;box-shadow:0 1px 2px rgba(15,23,42,.06);cursor:pointer;position:relative;text-align:center;overflow:hidden;transition:box-shadow .15s,transform .15s,opacity .15s}
+.no:hover{box-shadow:0 8px 22px -8px rgba(15,23,42,.35);transform:translateY(-1px)}
+.no .faixa{height:4px}
+.no .corpo{padding:7px 9px 9px}
+.no .tp{font-size:9.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);font-weight:800}
+.no .nm{font-size:12px;font-weight:700;color:var(--txt);line-height:1.25;margin-top:3px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.no .rd{display:flex;gap:4px;flex-wrap:wrap;margin-top:6px;justify-content:center}
+.no .tit{font-size:10.5px;color:var(--mut);margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-top:1px solid var(--linha);padding-top:4px}
+.no .pill{font-size:10px;border-radius:5px;padding:1px 6px;background:var(--sup3);color:var(--txt2);font-weight:700}
+.no .pill.c{background:#e0e7ff;color:#3730a3}.no .pill.f{background:#dcfce7;color:#166534}
+html[data-tema="escuro"] .no .pill.c{background:#1e2a5a;color:#c7d2fe}html[data-tema="escuro"] .no .pill.f{background:#123524;color:#86efac}
+.no.raiz{width:250px;background:var(--cor-raiz,#0f2a4a);border-color:transparent}
+.no.raiz .tp{color:#bcd0ea}.no.raiz .nm{color:#fff;font-size:13.5px}.no.raiz .faixa{background:#f3c56b!important}
+.no.achado{outline:3px solid var(--ouro);outline-offset:3px}
+.no.apagado{opacity:.22}
+.no.extinto .nm{text-decoration:line-through}
+.no .abre{position:absolute;bottom:0;right:0;border:0;border-top:1px solid var(--linha);border-left:1px solid var(--linha);background:var(--sup2);border-radius:7px 0 0 0;font-size:10.5px;padding:1px 7px;color:var(--marca);font-weight:800}
+.no .abre:hover{background:var(--marca-bg)}
+.org ul.painel{display:block;padding:22px 0 0}
+.org ul.painel>li{padding:0}
+.org ul.painel>li::before,.org ul.painel>li::after{display:none}
+.caixa-grupo{border:1.5px dashed var(--linha2);border-radius:14px;padding:12px;background:color-mix(in srgb,var(--sup) 55%,transparent);max-width:1500px}
+.caixa-grupo .gt:not(:first-child){margin-top:14px;padding-top:10px;border-top:1px solid var(--linha)}
+.caixa-grupo .gt{font-size:11px;font-weight:800;color:var(--mut);text-transform:uppercase;letter-spacing:.06em;margin:2px 4px 10px;text-align:left}
+.caixa-grupo .itens{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:flex-start}
+.caixa-grupo .itens>.sub-arvore{display:flex;flex-direction:column;align-items:center;align-items:safe center}
+.caixa-grupo .itens>.sub-arvore>ul{padding-top:16px}
+.caixa-grupo .itens>.sub-arvore>ul::before{height:16px}
+
+/* ===================== GAVETA (ficha da unidade) E MODAIS ===================== */
+.veu{position:fixed;inset:0;background:rgba(15,23,42,.42);backdrop-filter:blur(2px);z-index:50}
+.gaveta{position:fixed;top:0;right:0;bottom:0;width:min(780px,100%);background:var(--sup);z-index:51;display:flex;flex-direction:column;box-shadow:var(--sombra-g);animation:entra .22s ease-out}
+@keyframes entra{from{transform:translateX(30px);opacity:0}}
+.gaveta .gcab{padding:0;border-bottom:1px solid var(--linha)}
+.gaveta .gfaixa{padding:16px 20px 14px;color:#fff;position:relative}
+.gaveta .gfaixa .sub,.gaveta .gfaixa .sub a{color:rgba(255,255,255,.78)}
+.gaveta .gfaixa h2{margin:6px 0 4px;font-size:18px;line-height:1.3;color:#fff}
+.gaveta .gfaixa .x{position:absolute;right:12px;top:12px;width:32px;height:32px;border-radius:9px;border:0;background:rgba(255,255,255,.14);color:#fff}
+.gaveta .gnums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;padding:12px 20px}
+.gaveta .gnums div{background:var(--sup2);border:1px solid var(--linha);border-radius:10px;padding:8px 10px}
+.gaveta .gnums b{display:block;font-size:17px;font-variant-numeric:tabular-nums}
+.gaveta .gnums span{font-size:11px;color:var(--mut)}
+.gaveta .gcorpo{flex:1;overflow:auto;padding:16px 20px}
+.gaveta .grod{padding:12px 20px;border-top:1px solid var(--linha);display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;background:var(--sup2)}
+.gaveta .grod:empty{display:none}
+.abas{display:flex;gap:2px;overflow-x:auto;padding:0 14px}
+.abas button{border:0;background:none;padding:10px 12px;color:var(--mut);border-bottom:2px solid transparent;white-space:nowrap;font-weight:600;font-size:13px;display:flex;gap:7px;align-items:center}
+.abas button.ativo{color:var(--marca);border-bottom-color:var(--marca)}
+.form2{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.form2 .larga{grid-column:1/-1}
+.form2>*{min-width:0}
+.modal{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--sup);border:1px solid var(--linha);border-radius:16px;z-index:61;width:min(560px,calc(100% - 24px));max-height:calc(100% - 40px);overflow:auto;box-shadow:var(--sombra-g)}
+.modal .mcab{padding:18px 20px 6px;font-weight:800;font-size:16px}
+.modal .mcorpo{padding:6px 20px 8px}
+.modal .mrod{padding:12px 20px 18px;display:flex;justify-content:flex-end;gap:8px}
+.veu.m{z-index:60}
+.senha-prov{font:700 20px/1.2 ui-monospace,Consolas,monospace;background:var(--sup3);border-radius:10px;padding:14px;text-align:center;letter-spacing:1px;user-select:all}
+.paleta{position:fixed;left:50%;top:12vh;transform:translateX(-50%);width:min(620px,calc(100% - 24px));background:var(--sup);border:1px solid var(--linha);border-radius:16px;box-shadow:var(--sombra-g);z-index:61;overflow:hidden}
+.paleta .pq{display:flex;align-items:center;gap:10px;padding:0 16px;border-bottom:1px solid var(--linha)}
+.paleta .pq i{color:var(--mut2)}
+.paleta input{flex:1;border:0;outline:none;height:54px;font-size:16px;background:none;color:var(--txt)}
+.paleta .pl{max-height:min(420px,60vh);overflow:auto;padding:6px}
+.paleta .pl button{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:0;background:none;padding:9px 10px;border-radius:9px;color:var(--txt)}
+.paleta .pl button i{width:20px;text-align:center;color:var(--mut)}
+.paleta .pl button small{display:block;color:var(--mut);font-size:11.5px}
+.paleta .pl button.foco{background:var(--marca-bg)}
+.paleta .pl h6{margin:8px 10px 4px;font-size:10.5px;color:var(--mut);text-transform:uppercase;letter-spacing:.06em}
+#avisos{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:80;display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none}
+.aviso{background:#0f172a;color:#fff;border-radius:11px;padding:11px 16px;font-size:13.5px;box-shadow:0 10px 30px rgba(0,0,0,.3);max-width:560px;display:flex;gap:9px;align-items:center;animation:sobe .2s ease-out}
+@keyframes sobe{from{transform:translateY(10px);opacity:0}}
+.aviso.erro{background:var(--perigo)}.aviso.ok{background:#166534}
+.carregando{display:flex;align-items:center;justify-content:center;gap:10px;padding:80px;color:var(--mut)}
+.giro{width:20px;height:20px;border:3px solid var(--linha2);border-top-color:var(--marca);border-radius:50%;animation:g 1s linear infinite}
+@keyframes g{to{transform:rotate(360deg)}}
+.lista-hist{list-style:none;margin:0;padding:0}
+.lista-hist li{padding:10px 0 10px 18px;border-bottom:1px solid var(--linha);font-size:13px;position:relative}
+.lista-hist li::before{content:'';position:absolute;left:3px;top:16px;width:7px;height:7px;border-radius:50%;background:var(--marca)}
+.lista-hist li small{color:var(--mut);display:block;margin-top:2px}
+.sel-secao{display:grid;grid-template-columns:1fr 170px;gap:6px 10px;align-items:center;font-size:13px}
+.sel-secao select{border:1px solid var(--linha);border-radius:8px;padding:6px 8px;background:var(--sup);color:var(--txt)}
+
+/* ===================== CELULAR ===================== */
+@media (max-width:820px){
+  #app{flex-direction:column-reverse}
+  .lado-vaga{display:none}
+  .lado,body.lado-mini .lado:not(:hover),body.lado-mini .lado:hover{position:relative;width:100%;height:62px;flex-direction:row;border-right:0;border-top:1px solid #1e293b;box-shadow:none}
+  .lado-logo,.lado nav h6,.lado-pe .info,.lado-pe .bt,.lado-tg,.lado-busca{display:none!important}
+  .lado nav{flex-direction:row;padding:6px;gap:2px;overflow-x:auto}
+  .nav-b,body.lado-mini .lado:not(:hover) .nav-b{flex-direction:column;height:50px;gap:3px;font-size:10px;padding:0 10px;justify-content:center;width:auto;flex:none}
+  .nav-b span:not(.qt),body.lado-mini .lado:not(:hover) .nav-b span:not(.qt){display:block!important}
+  .lado-pe{border:0;padding:6px}
+  .principal{height:auto;flex:1}
+  .topo{padding:12px 14px}.rolagem{padding:14px 14px 30px}
+  .ini-hero{grid-template-columns:1fr}
+  .form2{grid-template-columns:1fr}
+  .gaveta .gnums{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .org-leg{display:none}
+  .org-tela{min-height:calc(100dvh - 62px)}
+  .pilula span{display:none}
+  .org-busca{flex:1 1 100%}
+  .menu-u{left:auto;right:8px;bottom:70px}
+}
+@media print{
+  .lado,.lado-vaga,.faixa-demo,.org-flut,.org-leg,.org-zoom,.topo .dir,#avisos{display:none!important}
+  #app{height:auto;display:block}.principal{overflow:visible;height:auto}
+  .org-tela{background:#fff}.org-palco{position:static;overflow:visible}
+  .no{box-shadow:none;break-inside:avoid}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* ===================== TELA DE ENTRADA ===================== */
 /* ---------- login ---------- */
-#login{min-height:100%;display:flex;align-items:center;justify-content:center;padding:24px;background:linear-gradient(160deg,#0f2a4a 0%,#173c66 55%,#24507f 100%)}
-.cx-login{background:#fff;border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,.25);width:100%;max-width:400px;padding:30px 30px 24px}
+#login{min-height:100%;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);background:var(--sup)}
+.l-mapa{position:relative;overflow:hidden;color:#e6edf6;padding:32px 40px 28px;display:flex;flex-direction:column;gap:14px;background:radial-gradient(120% 90% at 30% 35%,#102a4a 0%,#0a1b31 55%,#060f1d 100%)}
+.l-mapa::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(148,178,214,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(148,178,214,.06) 1px,transparent 1px);background-size:44px 44px;mask-image:radial-gradient(80% 70% at 45% 50%,#000 30%,transparent 100%);pointer-events:none}
+.l-logo{display:flex;align-items:center;gap:14px;position:relative;z-index:1}
+.l-logo b{font-size:22px;letter-spacing:.2px;color:#fff;display:block}
+.l-logo small{color:#93a9c4;font-size:13px}
+.l-palco{position:relative;flex:1;min-height:320px;display:flex;align-items:center;justify-content:center;z-index:1}
+#mapa-mt{width:100%;max-width:640px;height:auto;overflow:visible;transition:transform .25s ease-out}
+.mapa-mt .uf{fill:url(#g-uf);stroke:#3f6694;stroke-width:1.6;filter:drop-shadow(0 18px 40px rgba(0,0,0,.55))}
+.mapa-mt .uf-borda{fill:none;stroke:#c08a1e;stroke-width:1.2;stroke-dasharray:6 10;opacity:.55;animation:borda 40s linear infinite}
+@keyframes borda{to{stroke-dashoffset:-800}}
+.mapa-mt .rede{stroke:#5b86b8;stroke-width:.7;opacity:.22}
+.mapa-mt .pt{cursor:pointer}
+.mapa-mt .pt .nucleo{fill:#f3c56b;stroke:#0a1b31;stroke-width:1.2}
+.mapa-mt .pt .halo{fill:#f3c56b;opacity:.35;transform-box:fill-box;transform-origin:center;animation:pulso 2.6s ease-out infinite}
+.mapa-mt .pt.se .nucleo,.mapa-mt .pt.se .halo{fill:#7dd3fc}
+.mapa-mt .pt:hover .nucleo,.mapa-mt .pt.ativo .nucleo{fill:#fff}
+.mapa-mt .capital text{fill:#cfe0f3;font-size:11px;font-weight:600}
+@keyframes pulso{0%{transform:scale(.6);opacity:.55}100%{transform:scale(2.6);opacity:0}}
+.l-dica{position:absolute;pointer-events:none;background:rgba(6,15,29,.92);border:1px solid #2c4a70;border-radius:10px;padding:10px 12px;font-size:12.5px;max-width:300px;box-shadow:0 10px 30px rgba(0,0,0,.4);opacity:0;transition:opacity .15s;z-index:3}
+.l-dica b{color:#f3c56b;font-size:13.5px;display:block;margin-bottom:4px}
+.l-dica ul{margin:0;padding-left:16px;color:#d5e2f1}
+.l-numeros{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;position:relative;z-index:1}
+.l-numeros div{border:1px solid rgba(148,178,214,.18);background:rgba(255,255,255,.03);border-radius:12px;padding:10px 12px}
+.l-numeros b{display:block;font-size:24px;color:#fff;font-variant-numeric:tabular-nums}
+.l-numeros span{font-size:12px;color:#93a9c4}
+.l-leg{display:flex;gap:16px;font-size:12px;color:#93a9c4;position:relative;z-index:1;flex-wrap:wrap}
+.l-leg i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:0}
+.l-form{display:flex;align-items:center;justify-content:center;padding:40px 28px;background:var(--sup);position:relative}
+.l-form::after{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(#c08a1e,#0f2a4a)}
+.cx-login{width:100%;max-width:400px}
+.l-gov{margin-bottom:26px}
+.l-gov span{display:block;font-size:13px;font-weight:700;color:#c08a1e;text-transform:uppercase;letter-spacing:.12em}
+.l-gov h1{font-size:30px;line-height:1.12;margin:6px 0 8px;color:var(--azul)}
+.l-gov p{margin:0;color:var(--suave);font-size:14px}
+.cx-login .campo input{padding:12px 13px;font-size:15px;border-radius:10px}
+.cx-login .btn.lg{padding:13px;border-radius:10px;font-size:15px}
+.l-rod{margin-top:28px;font-size:12px;color:#94a3b8;border-top:1px solid var(--borda);padding-top:12px}
+@media (max-width:900px){#login{grid-template-columns:1fr}.l-form{order:-1;padding:28px 22px}.l-gov h1{font-size:26px}.l-mapa{padding:22px 20px}.l-palco{min-height:240px}#mapa-mt{max-width:420px}.l-numeros{grid-template-columns:repeat(2,minmax(0,1fr))}.l-form::after{width:auto;height:4px;right:0;bottom:auto}}
+@media (prefers-reduced-motion:reduce){.mapa-mt .halo,.mapa-mt .uf-borda{animation:none}}
 .marca{display:flex;align-items:center;gap:12px;margin-bottom:6px}
 .marca svg{flex:none}
 .marca b{font-size:20px;letter-spacing:.3px;color:var(--azul)}
 .marca small{display:block;color:var(--suave);font-size:12px;line-height:1.3}
 .cx-login h2{font-size:15px;margin:18px 0 12px;color:var(--azul)}
-.campo{display:flex;flex-direction:column;gap:4px;margin-bottom:12px}
-.campo label{font-size:12px;font-weight:600;color:#334155}
-.campo input,.campo select,.campo textarea{border:1px solid var(--borda);border-radius:8px;padding:9px 10px;background:#fff;outline:none;min-width:0}
-.campo textarea{min-height:70px;resize:vertical}
-.campo input:focus,.campo select:focus,.campo textarea:focus{border-color:var(--azul2);box-shadow:0 0 0 3px rgba(23,60,102,.12)}
-.campo input[readonly]{background:#f8fafc;color:var(--suave)}
-.btn{border:1px solid var(--borda);background:#fff;border-radius:8px;padding:8px 13px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;font-weight:500}
-.btn:hover{background:#f1f5f9}.btn:disabled{opacity:.5;cursor:not-allowed}
-.btn.pri{background:var(--azul);border-color:var(--azul);color:#fff}.btn.pri:hover{background:var(--azul2)}
-.btn.ouro{background:var(--ouro);border-color:var(--ouro);color:#fff}
-.btn.perigo{color:var(--erro);border-color:#fecaca}.btn.perigo:hover{background:#fef2f2}
-.btn.peq{padding:4px 9px;font-size:12.5px}.btn.lg{width:100%;justify-content:center;padding:11px}
-.btn.link{border:0;background:none;color:var(--azul2);padding:4px 2px;text-decoration:underline}
-.msg{border-radius:8px;padding:9px 11px;font-size:13px;margin:8px 0}
-.msg.erro{background:#fef2f2;color:var(--erro);border:1px solid #fecaca}
-.msg.info{background:#eff6ff;color:#1e3a8a;border:1px solid #bfdbfe}
-.msg.ok{background:#f0fdf4;color:var(--ok);border:1px solid #bbf7d0}
-.msg.alerta{background:#fffbeb;color:#92400e;border:1px solid #fde68a}
-.chk{display:flex;align-items:center;gap:7px;font-size:13px;margin:4px 0 12px}
-details.cfg{margin-top:14px;font-size:13px;color:var(--suave)}details.cfg summary{cursor:pointer}
-/* ---------- estrutura do app ---------- */
-#app{display:flex;flex-direction:column;min-height:100%}
-header.topo{background:var(--azul);color:#fff;display:flex;align-items:center;gap:14px;padding:0 16px;height:56px;position:sticky;top:0;z-index:30}
-header.topo .marca b{color:#fff;font-size:17px}header.topo .marca small{color:#b8c7da}
-nav.menu{display:flex;gap:2px;overflow-x:auto;flex:1;scrollbar-width:none}
-nav.menu a{color:#d7e2ef;text-decoration:none;padding:8px 11px;border-radius:7px;white-space:nowrap;font-size:13.5px}
-nav.menu a:hover{background:rgba(255,255,255,.08);color:#fff}
-nav.menu a.ativo{background:rgba(255,255,255,.14);color:#fff;font-weight:600;box-shadow:inset 0 -2px 0 var(--ouro)}
-.usuario{display:flex;align-items:center;gap:8px;position:relative;margin-left:auto}
-.avatar{width:32px;height:32px;border-radius:50%;background:var(--ouro);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;cursor:pointer;border:0}
-.menu-u{position:absolute;right:0;top:42px;background:#fff;color:var(--texto);border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.18);min-width:250px;padding:8px;z-index:40}
-.menu-u .cab{padding:8px 10px 10px;border-bottom:1px solid var(--borda);margin-bottom:6px}
-.menu-u .cab small{color:var(--suave)}
-.menu-u button{display:block;width:100%;text-align:left;border:0;background:none;padding:8px 10px;border-radius:7px;cursor:pointer}
-.menu-u button:hover{background:#f1f5f9}
-.faixa-demo{background:#fffbeb;color:#92400e;border-bottom:1px solid #fde68a;padding:6px 16px;font-size:13px;text-align:center}
-.sinc{font-size:12px;color:#b8c7da;white-space:nowrap}
-main{flex:1;padding:18px 20px 40px;max-width:1500px;width:100%;margin:0 auto}
-.titulo{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
-.titulo h1{font-size:21px;margin:0;color:var(--azul)}
-.titulo p{margin:3px 0 0;color:var(--suave);font-size:13px}
-.acoes{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.card{background:var(--card);border:1px solid var(--borda);border-radius:var(--raio);box-shadow:var(--sombra);padding:16px}
-.card h3{margin:0 0 12px;font-size:14.5px;color:var(--azul)}
-.grade{display:grid;gap:14px}
-.g2{grid-template-columns:repeat(auto-fit,minmax(360px,1fr))}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:14px}
-.kpi{background:#fff;border:1px solid var(--borda);border-radius:var(--raio);padding:13px 15px;box-shadow:var(--sombra);border-top:3px solid var(--azul)}
-.kpi small{color:var(--suave);font-size:12px;display:block}
-.kpi b{font-size:24px;color:var(--azul);display:block;margin-top:2px;font-variant-numeric:tabular-nums}
-.kpi span{font-size:12px;color:var(--suave)}
-.barras .lin{display:grid;grid-template-columns:minmax(120px,36%) 1fr auto;gap:10px;align-items:center;padding:5px 0;font-size:13px}
-.barras .trilho{background:#eef2f6;border-radius:5px;height:12px;overflow:hidden}
-.barras .enche{height:100%;border-radius:5px;background:var(--azul2)}
-.barras .val{font-variant-numeric:tabular-nums;color:#334155;font-size:12.5px;text-align:right;min-width:90px}
-.barras .rot{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-/* ---------- tabelas ---------- */
-.filtros{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;align-items:center}
-.filtros input,.filtros select{border:1px solid var(--borda);border-radius:8px;padding:8px 10px;background:#fff;min-width:0}
-.filtros input[type=search]{flex:1;min-width:220px}
-.tab-wrap{overflow:auto;border:1px solid var(--borda);border-radius:var(--raio);background:#fff;box-shadow:var(--sombra)}
-table.t{border-collapse:collapse;width:100%;font-size:13px}
-table.t th{position:sticky;top:0;background:#f8fafc;text-align:left;font-weight:600;color:#334155;padding:9px 10px;border-bottom:1px solid var(--borda);white-space:nowrap;z-index:1}
-table.t td{padding:8px 10px;border-bottom:1px solid #eef2f6;vertical-align:top}
-table.t tr.clic{cursor:pointer}table.t tr.clic:hover td{background:#f8fafc}
-table.t td.n,table.t th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-table.t tr.grupo td{background:#f1f5f9;font-weight:600;color:var(--azul)}
-table.t tr.total td{background:#f8fafc;font-weight:700;border-top:2px solid var(--borda)}
-table.t input,table.t select{border:1px solid var(--borda);border-radius:6px;padding:5px 7px;width:100%;background:#fff}
-table.t input.num{text-align:right;max-width:110px}
-table.t select{min-width:96px}
-.tag{display:inline-block;border-radius:999px;padding:1px 8px;font-size:11.5px;font-weight:600;background:#eef2f6;color:#334155;white-space:nowrap}
-.tag.ok{background:#dcfce7;color:#166534}.tag.alerta{background:#fef3c7;color:#92400e}.tag.erro{background:#fee2e2;color:#991b1b}.tag.azul{background:#dbeafe;color:#1e3a8a}
-.sub{color:var(--suave);font-size:12px}
-.vazio{padding:28px;text-align:center;color:var(--suave)}
-/* ---------- organograma ---------- */
-.org-barra{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
-.org-barra select,.org-barra input{border:1px solid var(--borda);border-radius:8px;padding:7px 9px;background:#fff;max-width:min(380px,100%)}
-.org-palco{background:#fff;border:1px solid var(--borda);border-radius:var(--raio);box-shadow:var(--sombra);overflow:auto;height:calc(100vh - 200px);min-height:420px;position:relative;cursor:grab}
-.org-palco.arrastando{cursor:grabbing;user-select:none}
-.org{display:inline-block;min-width:100%;padding:24px 30px 60px}
-.org ul{padding-top:20px;position:relative;display:flex;justify-content:center;justify-content:safe center;margin:0;padding-left:0}
-.org>ul{padding-top:0}
-.org li{list-style:none;position:relative;padding:20px 5px 0;display:flex;flex-direction:column;align-items:center;align-items:safe center;flex:none}
-.org>ul>li{padding-top:0}
-.org li::before,.org li::after{content:'';position:absolute;top:0;right:50%;border-top:2px solid #9fb0c4;width:50%;height:20px}
-.org li::after{right:auto;left:50%;border-left:2px solid #9fb0c4}
-.org li:only-child::before,.org li:only-child::after{display:none}
-.org li:only-child{padding-top:0}
-.org li:first-child::before,.org li:last-child::after{border:0 none}
-.org li:last-child::before{border-right:2px solid #9fb0c4;border-radius:0 6px 0 0}
-.org li:first-child::after{border-radius:6px 0 0 0}
-.org ul ul::before{content:'';position:absolute;top:0;left:50%;border-left:2px solid #9fb0c4;height:20px}
-.org>ul>li::before,.org>ul>li::after{display:none}
-.no{width:200px;background:#fff;border:1px solid #cfd8e3;border-radius:9px;box-shadow:0 1px 3px rgba(15,42,74,.08);cursor:pointer;position:relative;text-align:left;overflow:hidden;transition:box-shadow .15s,transform .15s}
-.no:hover{box-shadow:0 4px 14px rgba(15,42,74,.16);transform:translateY(-1px)}
-.no .faixa{height:5px}
-.no .corpo{padding:7px 9px 8px}
-.no .tp{font-size:10.5px;text-transform:uppercase;letter-spacing:.4px;color:var(--suave);font-weight:700;display:flex;justify-content:space-between;gap:4px}
-.no .nm{font-size:12.5px;font-weight:600;color:#0f172a;line-height:1.25;margin-top:2px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.no .rd{display:flex;gap:4px;flex-wrap:wrap;margin-top:6px;align-items:center}
-.no .tit{font-size:11px;color:#334155;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.no .pill{font-size:10.5px;border-radius:5px;padding:1px 5px;background:#f1f5f9;color:#334155;font-weight:600}
-.no .pill.c{background:#e0e7ff;color:#3730a3}.no .pill.f{background:#dcfce7;color:#166534}
-.no.raiz{width:250px}.no.raiz .nm{font-size:14px}
-.no.achado{outline:3px solid var(--ouro);outline-offset:2px}
-.no.extinto{opacity:.55}.no.extinto .nm{text-decoration:line-through}
-.no .abre{position:absolute;bottom:-1px;right:-1px;border:1px solid #cfd8e3;background:#f8fafc;border-radius:8px 0 8px 0;font-size:11px;padding:1px 7px;cursor:pointer;color:var(--azul2);font-weight:700}
-.no .abre:hover{background:#e2e8f0}
-.org ul.painel{display:block;padding:20px 0 0}
-.org ul.painel>li{padding:0}
-.org ul.painel>li::before,.org ul.painel>li::after{display:none}
-.caixa-grupo{border:1.5px dashed #b6c3d3;border-radius:12px;padding:10px;background:#fafbfd;max-width:1500px}
-.caixa-grupo .gt:not(:first-child){margin-top:14px;padding-top:10px;border-top:1px solid #e2e8f0}
-.caixa-grupo .gt{font-size:11.5px;font-weight:700;color:var(--azul2);text-transform:uppercase;letter-spacing:.4px;margin:4px 4px 8px}
-.caixa-grupo .itens{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:flex-start}
-.caixa-grupo .itens.pilha{flex-direction:column;align-items:center;gap:7px}
-.caixa-grupo .itens>.sub-arvore{display:flex;flex-direction:column;align-items:center;align-items:safe center}
-.caixa-grupo .itens>.sub-arvore>ul{padding-top:16px}
-.caixa-grupo .itens>.sub-arvore>ul::before{height:16px}
-.legenda{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:#334155;margin-top:10px}
-.legenda i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-2px}
-/* ---------- gaveta e modal ---------- */
-.veu{position:fixed;inset:0;background:rgba(15,23,42,.38);z-index:50}
-.gaveta{position:fixed;top:0;right:0;bottom:0;width:min(760px,100%);background:#fff;z-index:51;display:flex;flex-direction:column;box-shadow:-10px 0 40px rgba(0,0,0,.2)}
-.gaveta .gcab{padding:16px 18px 0;border-bottom:1px solid var(--borda)}
-.gaveta .gcab h2{margin:4px 0 6px;font-size:17px;color:var(--azul);line-height:1.3}
-.gaveta .gcorpo{flex:1;overflow:auto;padding:16px 18px}
-.gaveta .grod{padding:12px 18px;border-top:1px solid var(--borda);display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
-.abas{display:flex;gap:2px;overflow-x:auto;margin-top:8px}
-.abas button{border:0;background:none;padding:9px 12px;cursor:pointer;color:var(--suave);border-bottom:2px solid transparent;white-space:nowrap;font-weight:500}
-.abas button.ativo{color:var(--azul);border-bottom-color:var(--ouro);font-weight:600}
-.form2{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
-.form2 .larga{grid-column:1/-1}
-.form2>*{min-width:0}
-.campo input,.campo select,.campo textarea{width:100%}
-.modal{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);background:#fff;border-radius:14px;z-index:61;width:min(560px,calc(100% - 24px));max-height:calc(100% - 40px);overflow:auto;box-shadow:0 20px 60px rgba(0,0,0,.3)}
-.modal .mcab{padding:16px 18px 6px;font-weight:700;color:var(--azul);font-size:16px}
-.modal .mcorpo{padding:6px 18px 8px}
-.modal .mrod{padding:12px 18px 16px;display:flex;justify-content:flex-end;gap:8px}
-.veu.m{z-index:60}
-.senha-prov{font:600 20px/1.2 ui-monospace,Consolas,monospace;background:#f1f5f9;border-radius:8px;padding:12px;text-align:center;letter-spacing:1px;user-select:all}
-#avisos{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);z-index:80;display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none}
-.aviso{background:#0f172a;color:#fff;border-radius:9px;padding:10px 16px;font-size:13.5px;box-shadow:0 8px 24px rgba(0,0,0,.25);max-width:560px}
-.aviso.erro{background:var(--erro)}.aviso.ok{background:#166534}
-.carregando{display:flex;align-items:center;justify-content:center;gap:10px;padding:60px;color:var(--suave)}
-.giro{width:20px;height:20px;border:3px solid #cbd5e1;border-top-color:var(--azul);border-radius:50%;animation:g 1s linear infinite}
-@keyframes g{to{transform:rotate(360deg)}}
-.lista-hist{list-style:none;margin:0;padding:0}
-.lista-hist li{padding:9px 0;border-bottom:1px solid #eef2f6;font-size:13px}
-.lista-hist li small{color:var(--suave);display:block}
-.sel-secao{display:grid;grid-template-columns:1fr 150px;gap:6px 10px;align-items:center;font-size:13px}
-@media (max-width:760px){
-  header.topo{height:auto;flex-wrap:wrap;padding:8px 12px;gap:8px}
-  nav.menu{order:3;flex-basis:100%}
-  .sinc{display:none}
-  main{padding:14px 12px 30px}
-  .form2{grid-template-columns:1fr}
-  .org-palco{height:calc(100vh - 230px)}
-}
-@media print{
-  header.topo,.faixa-demo,.org-barra,.titulo .acoes,#avisos{display:none!important}
-  body{background:#fff}main{padding:0;max-width:none}
-  .org-palco{height:auto;overflow:visible;border:0;box-shadow:none}
-  .no{box-shadow:none;break-inside:avoid}
-}
+details.cfg{margin-top:14px;font-size:13px;color:var(--mut)}details.cfg summary{cursor:pointer}
+.l-dica{position:absolute}
 </style>
 </head>
 <body>
 <div id="login">
-  <div class="cx-login">
-    <div class="marca">
-      <svg width="44" height="44" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#0f2a4a"/><path d="M32 12v40M20 52h24M14 22h36" stroke="#c08a1e" stroke-width="3.5" stroke-linecap="round"/><path d="M14 22l-7 14h14zM50 22l-7 14h14z" fill="none" stroke="#fff" stroke-width="2.6" stroke-linejoin="round"/><path d="M7 36a7 4 0 0 0 14 0M43 36a7 4 0 0 0 14 0" fill="#fff"/></svg>
-      <div><b>GABOrg SEJUS</b><small>Estrutura organizacional · Secretaria de Estado de Justiça de Mato Grosso</small></div>
+  <section class="l-mapa" id="l-mapa">
+    <div class="l-logo">
+      <svg width="48" height="48" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#173c66"/><path d="M32 12v40M20 52h24M14 22h36" stroke="#c08a1e" stroke-width="3.5" stroke-linecap="round"/><path d="M14 22l-7 14h14zM50 22l-7 14h14z" fill="none" stroke="#fff" stroke-width="2.6" stroke-linejoin="round"/><path d="M7 36a7 4 0 0 0 14 0M43 36a7 4 0 0 0 14 0" fill="#fff"/></svg>
+      <div><b>GABOrg SEJUS</b><small>Estrutura organizacional · Decreto nº 2.302/2026</small></div>
     </div>
+    <div class="l-palco" id="l-palco"><svg id="mapa-mt" role="img" aria-label="Mapa de Mato Grosso com as unidades da SEJUS por município"></svg><div class="l-dica" id="l-dica"></div></div>
+    <div class="l-leg"><span><i style="background:#f3c56b"></i>Unidades do sistema penitenciário</span><span><i style="background:#7dd3fc"></i>Unidades do sistema socioeducativo</span><span>Passe o mouse ou toque nos pontos</span></div>
+    <div class="l-numeros" id="l-numeros"></div>
+  </section>
+  <section class="l-form">
+  <div class="cx-login">
+    <div class="l-gov"><span>Governo de Mato Grosso</span><h1>Secretaria de Estado de Justiça</h1><p>Acesse o GABOrg para consultar e atualizar a estrutura organizacional.</p></div>
     <div id="l-entrar">
-      <h2>Entrar</h2>
+      <h2>Entrar no sistema</h2>
       <form id="f-login" autocomplete="on">
         <div class="campo"><label for="l-usuario">Usuário ou e-mail</label><input id="l-usuario" autocomplete="username" required></div>
         <div class="campo"><label for="l-senha">Senha</label><input id="l-senha" type="password" autocomplete="current-password" required></div>
@@ -223,24 +456,29 @@ table.t select{min-width:96px}
         <button class="btn link" type="button" id="t-sair">Voltar</button>
       </form>
     </div>
+    <div class="l-rod">GABOrg SEJUS · Governo de Mato Grosso · Secretaria de Estado de Justiça</div>
   </div>
+  </section>
 </div>
 
 <div id="app" class="oculto">
-  <header class="topo">
-    <div class="marca">
-      <svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#173c66"/><path d="M32 12v40M20 52h24M14 22h36" stroke="#c08a1e" stroke-width="4" stroke-linecap="round"/><path d="M14 22l-7 14h14zM50 22l-7 14h14z" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></svg>
-      <div><b>GABOrg SEJUS</b><small>Decreto nº 2.302/2026</small></div>
+  <div class="lado-vaga"></div>
+  <aside class="lado">
+    <div class="lado-logo"><span class="ic"><svg width="22" height="22" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 10v42M20 54h24M12 22h40" stroke="#f3c56b" stroke-width="5" stroke-linecap="round"/><path d="M12 22l-7 14h14zM52 22l-7 14h14z" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round"/></svg></span><div><b>GAB<span>Org</span> SEJUS</b><small>Decreto nº 2.302/2026</small></div></div>
+    <button type="button" class="lado-tg" id="lado-tg" title="Fixar o menu aberto (tecla [ )"><i class="fa-solid fa-thumbtack"></i></button>
+    <nav id="menu"></nav>
+    <div class="lado-pe">
+      <button type="button" class="av" id="avatar" title="Minha conta">?</button>
+      <div class="info"><div class="nome" id="lp-nome">—</div><div class="perfil" id="lp-perfil"></div><div class="sync" id="sinc"><i></i><span>—</span></div></div>
+      <button class="bt" id="bt-tema" title="Tema claro/escuro"><i class="fa-solid fa-circle-half-stroke"></i></button>
+      <button class="bt" id="bt-sair" title="Sair"><i class="fa-solid fa-power-off"></i></button>
     </div>
-    <nav class="menu" id="menu"></nav>
-    <span class="sinc" id="sinc"></span>
-    <div class="usuario">
-      <button class="avatar" id="avatar" title="Conta"></button>
-      <div class="menu-u oculto" id="menu-u"></div>
-    </div>
-  </header>
-  <div class="faixa-demo oculto" id="faixa-demo">Modo demonstração: os dados são os do Decreto nº 2.302/2026 e as alterações ficam só nesta aba do navegador (nada é gravado na planilha).</div>
-  <main id="tela"></main>
+  </aside>
+  <main class="principal" id="principal">
+    <div class="faixa-demo oculto" id="faixa-demo"><i class="fa-solid fa-circle-info"></i>Modo demonstração: dados do Decreto nº 2.302/2026; as alterações ficam só nesta aba do navegador (nada é gravado na planilha).</div>
+    <div id="tela"></div>
+  </main>
+  <div class="menu-u oculto" id="menu-u"></div>
 </div>
 <div id="camada"></div>
 <div id="avisos"></div>
@@ -271,6 +509,8 @@ const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => Array.from(el.querySelectorAll(s));
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const norm = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+// busca por palavras: todas precisam aparecer, em qualquer ordem ("cadeia sorriso" acha "Diretoria da Cadeia Pública de Sorriso")
+const tem = (txt, t) => t.split(/\s+/).every(w => txt.includes(w));
 const novoId = p => p + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
 function num(v) {
   if (v == null || v === '') return 0;
@@ -349,11 +589,12 @@ function telaLogin(msg, tipo) {
   $('#l-url').value = S.url || '';
   $('#l-msg').innerHTML = msg ? '<div class="msg ' + (tipo || 'erro') + '">' + esc(msg) + '</div>' : '';
   if (!S.url) $('details.cfg').open = true;
+  desenharMapaLogin();
   setTimeout(() => $('#l-usuario').focus(), 50);
 }
 function mostrarTroca() {
   $('#app').classList.add('oculto'); $('#login').classList.remove('oculto');
-  $('#l-entrar').classList.add('oculto'); $('#l-troca').classList.remove('oculto'); $('#t-msg').innerHTML = '';
+  $('#l-entrar').classList.add('oculto'); $('#l-troca').classList.remove('oculto'); $('#t-msg').innerHTML = ''; desenharMapaLogin();
   setTimeout(() => $('#t-atual').focus(), 50);
 }
 $('#f-login').addEventListener('submit', async ev => {
@@ -416,10 +657,10 @@ async function verificarVersao() {
   try {
     const r = await api('version');
     if (r.versao !== S.versao) { await recarregar(); renderTela(true); aviso('Dados atualizados com alterações de outras pessoas.'); }
-    else { S.ultimaSinc = new Date(); atualizarSinc(); }
-  } catch (e) { tratarErroSessao(e); }
+    else { S.ultimaSinc = new Date(); S.erroSinc = false; atualizarSinc(); }
+  } catch (e) { if (!tratarErroSessao(e)) { S.erroSinc = true; atualizarSinc(); } }
 }
-function atualizarSinc() { $('#sinc').textContent = S.modo === 'demo' ? 'demonstração' : S.pendentes ? 'gravando...' : S.ultimaSinc ? 'sincronizado ' + S.ultimaSinc.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }) : ''; }
+function atualizarSinc() { const el = $('#sinc'); if (!el) return; const [c, t] = S.modo === 'demo' ? ['demo', 'demonstração'] : S.pendentes ? ['env', 'gravando...'] : S.erroSinc ? ['erro', 'sem conexão'] : S.ultimaSinc ? ['ok', 'sincronizado ' + S.ultimaSinc.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })] : ['', '—']; el.className = 'sync ' + c; el.querySelector('span').textContent = t; }
 
 /* Grava um lote: aplica na hora na tela e manda para a planilha; se der erro, relê a planilha. */
 async function salvar(ops, historico) {
@@ -493,50 +734,185 @@ const P = {
   admin: () => !!acesso().administrar, exportar: () => !!(acesso().administrar || (acesso().extras || {}).exportar)
 };
 
-/* ===================== topo e navegação ===================== */
+/* ===================== menu lateral e navegação ===================== */
+const ic = (n, extra) => '<i class="fa-solid fa-' + n + '"' + (extra ? ' ' + extra : '') + '></i>';
 const TELAS = [
-  { id: 'painel', nome: 'Painel', ve: () => true },
-  { id: 'organograma', nome: 'Organograma', ve: () => true },
-  { id: 'unidades', nome: 'Unidades', ve: () => ve('estrutura') },
-  { id: 'dga', nome: 'Quadro de DGAs', ve: () => ve('dga') },
-  { id: 'chefias', nome: 'Chefias', ve: () => ve('chefias') },
-  { id: 'valores', nome: 'Valores DGA', ve: () => ve('valores') || ve('dga') },
-  { id: 'historico', nome: 'Histórico', ve: () => ve('historico') },
-  { id: 'admin', nome: 'Administração', ve: () => P.admin() }
+  { id: 'inicio', nome: 'Início', ico: 'house', grupo: '', ve: () => true },
+  { id: 'organograma', nome: 'Organograma', ico: 'sitemap', grupo: 'Estrutura organizacional', ve: () => true },
+  { id: 'unidades', nome: 'Unidades', ico: 'list-ul', grupo: 'Estrutura organizacional', ve: () => ve('estrutura') },
+  { id: 'chefias', nome: 'Chefias', ico: 'user-tie', grupo: 'Estrutura organizacional', ve: () => ve('chefias') },
+  { id: 'dga', nome: 'Quadro de DGAs', ico: 'table-cells', grupo: 'Cargos e custos', ve: () => ve('dga') },
+  { id: 'valores', nome: 'Valores DGA', ico: 'sack-dollar', grupo: 'Cargos e custos', ve: () => ve('valores') || ve('dga') },
+  { id: 'territorio', nome: 'Mapa de MT', ico: 'map-location-dot', grupo: 'Território e painéis', ve: () => true },
+  { id: 'indicadores', nome: 'Indicadores', ico: 'chart-simple', grupo: 'Território e painéis', ve: () => true },
+  { id: 'historico', nome: 'Histórico', ico: 'clock-rotate-left', grupo: 'Sistema', ve: () => ve('historico') },
+  { id: 'admin', nome: 'Administração', ico: 'user-shield', grupo: 'Sistema', ve: () => P.admin() }
 ];
 function montarTopo() {
-  $('#menu').innerHTML = TELAS.filter(t => t.ve()).map(t => '<a href="#' + t.id + '" data-t="' + t.id + '">' + t.nome + '</a>').join('');
+  let g = null, h = '<button type="button" class="lado-busca" id="bt-paleta" title="Busca rápida (Ctrl + K)">' + ic('magnifying-glass') + '<span>Buscar...</span><kbd>Ctrl K</kbd></button>';
+  TELAS.filter(t => t.ve()).forEach(t => {
+    if (t.grupo !== g) { g = t.grupo; if (g) h += '<h6>' + esc(g) + '</h6>'; }
+    h += '<a class="nav-b" href="#' + t.id + '" data-t="' + t.id + '" title="' + esc(t.nome) + '">' + ic(t.ico) + '<span>' + esc(t.nome) + '</span>' + (t.id === 'chefias' ? '<span class="qt oculto" id="qt-chefias"></span>' : '') + '</a>';
+  });
+  $('#menu').innerHTML = h;
+  $('#bt-paleta').onclick = abrirPaleta;
   const u = S.usuario, ini = String(u.nome || u.login || '?').trim().split(/\s+/).map(x => x[0]).slice(0, 2).join('').toUpperCase();
-  $('#avatar').textContent = ini;
-  $('#menu-u').innerHTML = '<div class="cab"><b>' + esc(u.nome) + '</b><br><small>' + esc(u.login) + ' · perfil ' + esc(u.perfil) + '</small></div>' +
-    (S.modo === 'planilha' ? '<button data-a="senha">Trocar minha senha</button><button data-a="recarregar">Recarregar dados da planilha</button>' : '') +
-    (P.exportar() ? '<button data-a="exportar">Exportar para Excel (.xlsx)</button>' : '') +
-    '<button data-a="sair">Sair</button><div class="sub" style="padding:6px 10px 2px">GABOrg SEJUS v' + VERSAO_APP + '</div>';
+  $('#avatar').textContent = ini; $('#lp-nome').textContent = u.nome || u.login; $('#lp-perfil').textContent = 'Perfil ' + u.perfil;
+  $('#menu-u').innerHTML = '<div class="cab"><span class="av" style="width:44px;height:44px;font-size:15px">' + esc(ini) + '</span><div><b>' + esc(u.nome) + '</b><small>' + esc(u.login) + ' · perfil ' + esc(u.perfil) + '</small></div></div>' +
+    (S.modo === 'planilha' ? '<button data-a="senha">' + ic('key') + 'Trocar minha senha</button><button data-a="recarregar">' + ic('rotate') + 'Recarregar dados da planilha</button>' : '') +
+    (P.exportar() ? '<button data-a="exportar">' + ic('file-excel') + 'Exportar tudo para Excel</button>' : '') +
+    '<button data-a="tema">' + ic('circle-half-stroke') + 'Tema claro / escuro</button><button data-a="sair" class="perigo">' + ic('power-off') + 'Sair</button><div class="sub" style="padding:8px 10px 2px">GABOrg SEJUS v' + VERSAO_APP + '</div>';
+  contarPendencias();
+}
+function contarPendencias() {
+  const b = $('#qt-chefias'); if (!b || !S.idx) return;
+  const n = S.dados.chefias.filter(c => c.situacao === 'Vago').length;
+  b.textContent = n; b.classList.toggle('oculto', !n); b.title = n + ' chefia(s) vaga(s)';
 }
 $('#avatar').onclick = e => { e.stopPropagation(); $('#menu-u').classList.toggle('oculto'); };
-document.addEventListener('click', e => { if (!e.target.closest('.usuario')) $('#menu-u').classList.add('oculto'); });
+document.addEventListener('click', e => { if (!e.target.closest('#menu-u') && !e.target.closest('#avatar')) $('#menu-u').classList.add('oculto'); });
 $('#menu-u').addEventListener('click', async e => {
   const a = e.target.closest('button') && e.target.closest('button').dataset.a; if (!a) return;
   $('#menu-u').classList.add('oculto');
   if (a === 'sair') sair();
   if (a === 'senha') modalTrocarSenha();
   if (a === 'exportar') exportarExcel();
+  if (a === 'tema') alternarTema();
   if (a === 'recarregar') { try { await recarregar(); renderTela(true); aviso('Dados recarregados.', 'ok'); } catch (x) { if (!tratarErroSessao(x)) aviso(x.message, 'erro'); } }
 });
+$('#bt-tema').onclick = () => alternarTema();
+$('#bt-sair').onclick = () => sair();
+function alternarTema() {
+  const esc_ = document.documentElement.dataset.tema === 'escuro';
+  if (esc_) delete document.documentElement.dataset.tema; else document.documentElement.dataset.tema = 'escuro';
+  LS.set('tema', esc_ ? 'claro' : 'escuro');
+}
+function aplicarLado() { document.body.classList.toggle('lado-mini', LS.get('lado') !== 'fixo'); }
+$('#lado-tg').onclick = () => { LS.set('lado', LS.get('lado') === 'fixo' ? 'auto' : 'fixo'); aplicarLado(); };
+aplicarLado();
 window.addEventListener('hashchange', () => { if (S.dados) irPara(location.hash.slice(1)); });
+document.addEventListener('keydown', e => {
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k' && S.dados) { e.preventDefault(); abrirPaleta(); }
+  if (e.key === '[' && S.dados && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) { LS.set('lado', LS.get('lado') === 'fixo' ? 'auto' : 'fixo'); aplicarLado(); }
+});
 function irPara(t) {
-  const tela = TELAS.find(x => x.id === t && x.ve()) ? t : 'painel';
+  if (t === 'painel') t = 'inicio';
+  const tela = TELAS.find(x => x.id === t && x.ve()) ? t : 'inicio';
   S.tela = tela; if (location.hash.slice(1) !== tela) history.replaceState(null, '', '#' + tela);
-  $$('#menu a').forEach(a => a.classList.toggle('ativo', a.dataset.t === tela));
+  $$('#menu .nav-b').forEach(a => a.classList.toggle('ativo', a.dataset.t === tela));
   renderTela();
 }
 function renderTela(manter) {
   if (!S.dados) return;
-  const y = window.scrollY;
-  ({ painel: telaPainel, organograma: telaOrganograma, unidades: telaUnidades, dga: telaDga, chefias: telaChefias, valores: telaValores, historico: telaHistorico, admin: telaAdmin })[S.tela]();
-  if (manter) window.scrollTo(0, y); else window.scrollTo(0, 0);
+  const pr = $('#principal'), y = pr.scrollTop;
+  ({ inicio: telaInicio, organograma: telaOrganograma, unidades: telaUnidades, dga: telaDga, chefias: telaChefias, valores: telaValores, territorio: telaTerritorio, indicadores: telaPainel, historico: telaHistorico, admin: telaAdmin })[S.tela]();
+  pr.scrollTop = manter ? y : 0;
+  contarPendencias();
 }
-const cabecalho = (t, sub, acoes) => '<div class="titulo"><div><h1>' + t + '</h1>' + (sub ? '<p>' + sub + '</p>' : '') + '</div><div class="acoes">' + (acoes || '') + '</div></div>';
+// cabeçalho fixo da página (ícone, título, descrição e ações); o conteúdo que vem depois fica na área de rolagem
+const ICO_TITULO = { 'Unidades administrativas': 'list-ul', 'Quadro de cargos em comissão e funções de confiança': 'table-cells', 'Chefias das unidades': 'user-tie', 'Valores DGA': 'sack-dollar', 'Histórico de alterações': 'clock-rotate-left', 'Administração': 'user-shield' };
+const cabecalho = (t, sub, acoes, icone) => '<div class="topo"><div><h1>' + ((icone = icone || ICO_TITULO[t]) ? ic(icone) : '') + t + '</h1>' + (sub ? '<p>' + sub + '</p>' : '') + '</div><div class="dir">' + (acoes || '') + '</div></div><div class="rolagem">';
+
+/* ---------- busca rápida (Ctrl + K) ---------- */
+function abrirPaleta() {
+  fecharCamada();
+  $('#camada').innerHTML = '<div class="veu m" id="p-veu"></div><div class="paleta" role="dialog" aria-label="Busca rápida"><div class="pq">' + ic('magnifying-glass') + '<input id="p-q" placeholder="Buscar unidade, sigla, titular ou tela..." autocomplete="off"><kbd class="sub">Esc</kbd></div><div class="pl" id="p-l"></div></div>';
+  $('#p-veu').onclick = fecharCamada;
+  let itens = [], foco = 0;
+  const lista = () => {
+    const t = norm($('#p-q').value).trim();
+    const telas = TELAS.filter(x => x.ve() && (!t || tem(norm(x.nome), t))).map(x => ({ k: 't', id: x.id, nome: x.nome, ico: x.ico, sub: x.grupo || 'Página' }));
+    const un = !t ? [] : S.dados.setores.filter(s => { const c = S.idx.chefiaPor.get(s.id) || {}; return tem(norm([s.nome, s.sigla, s.item, c.titular].join(' ')), t); }).slice(0, 40).map(s => ({ k: 'u', id: s.id, nome: s.nome, ico: 'building-columns', sub: [s.item, s.tipo, (S.idx.chefiaPor.get(s.id) || {}).titular].filter(Boolean).join(' · ') }));
+    itens = (t ? un.concat(telas) : telas); foco = Math.min(foco, Math.max(0, itens.length - 1));
+    $('#p-l').innerHTML = (un.length ? '<h6>Unidades</h6>' : '') + itens.map((x, i) => (x.k === 't' && (i === 0 || itens[i - 1].k !== 't') ? '<h6>Páginas</h6>' : '') + '<button data-i="' + i + '"' + (i === foco ? ' class="foco"' : '') + '>' + ic(x.ico) + '<span>' + esc(x.nome) + '<small>' + esc(x.sub) + '</small></span></button>').join('') || '<div class="vazio">Nada encontrado.</div>';
+    $$('#p-l button').forEach(b => b.onclick = () => escolher(+b.dataset.i));
+  };
+  const escolher = i => { const x = itens[i]; if (!x) return; fecharCamada(); if (x.k === 't') location.hash = x.id; else abrirUnidade(x.id); };
+  $('#p-q').oninput = () => { foco = 0; lista(); };
+  $('#p-q').onkeydown = e => {
+    if (e.key === 'ArrowDown') { foco = Math.min(itens.length - 1, foco + 1); lista(); e.preventDefault(); }
+    if (e.key === 'ArrowUp') { foco = Math.max(0, foco - 1); lista(); e.preventDefault(); }
+    if (e.key === 'Enter') escolher(foco);
+  };
+  lista(); setTimeout(() => $('#p-q').focus(), 20);
+}
+
+/* ===================== INÍCIO ===================== */
+function saudacao() { const h = new Date().getHours(); return h < 12 ? 'Bom dia' : h < 18 ? 'Boa tarde' : 'Boa noite'; }
+function telaInicio() {
+  const d = S.dados;
+  if (!S.idx.raiz) { $('#tela').innerHTML = cabecalho('Início', '', '', 'house') + semEstrutura(); ligarSemEstrutura(); return; }
+  const ativos = d.setores.filter(s => s.status !== 'Extinto'), tot = totaisPorSimbolo(), ax = anexoII();
+  let c = 0, f = 0, custo = 0, dif = 0, ca = 0, fa = 0;
+  SIMBOLOS.forEach(k => { const a = ax[k] || { cargo: 0, funcao: 0 }; c += tot[k].c; f += tot[k].f; ca += a.cargo; fa += a.funcao; custo += tot[k].c * valorDe(k, 'Cargo') + tot[k].f * valorDe(k, 'Função'); dif += Math.abs(tot[k].c - a.cargo) + Math.abs(tot[k].f - a.funcao); });
+  const chefiaveis = ativos.filter(s => (S.idx.dgasPor.get(s.id) || []).length);
+  const comTit = chefiaveis.filter(s => (S.idx.chefiaPor.get(s.id) || {}).titular).length;
+  const vagas = d.chefias.filter(x => x.situacao === 'Vago').length, interinos = d.chefias.filter(x => x.situacao === 'Interino').length;
+  const prisionais = ativos.filter(s => s.tipo === 'Diretoria' && /Regional/.test(s.grupo || '')).length;
+  const socio = ativos.filter(s => s.tipo === 'Diretoria' && /Socioeducativ|Semiliberdade/.test(s.nome)).length;
+  const semDga = ativos.filter(s => !(S.idx.dgasPor.get(s.id) || []).length && !/Conselho|Comissão|Fundação/.test(s.tipo)).length;
+  const pctTit = chefiaveis.length ? Math.round(comTit * 100 / chefiaveis.length) : 0;
+  // leitura automática
+  const L = [];
+  if (Object.keys(ax).length) L.push(dif === 0 ? ['ok', '<b>Quadro de DGAs confere com o Anexo II</b>: ' + c + ' cargos e ' + f + ' funções (' + (c + f) + ' no total).'] : ['erro', '<b>' + dif + ' diferença(s)</b> entre os DGAs cadastrados (' + (c + f) + ') e o Anexo II do decreto (' + (ca + fa) + '). <a href="#dga">Ver conferência</a>']);
+  L.push([pctTit >= 80 ? 'ok' : pctTit >= 40 ? 'alerta' : 'erro', '<b>' + comTit + ' de ' + chefiaveis.length + '</b> unidades com cargo ou função têm titular informado (' + pctTit + '%). <a href="#chefias">Atualizar chefias</a>']);
+  if (vagas || interinos) L.push(['alerta', (vagas ? '<b>' + vagas + '</b> chefia(s) vaga(s)' : '') + (vagas && interinos ? ' e ' : '') + (interinos ? '<b>' + interinos + '</b> com interino' : '') + '.']);
+  const areas = areasResumo().sort((a, b) => b.custo - a.custo);
+  if (areas.length) L.push(['', '<b>' + esc(nomeArea(areas[0].s)) + '</b> concentra ' + Math.round(areas[0].custo * 100 / Math.max(1, custo)) + '% do custo mensal dos DGAs (' + fmtR(areas[0].custo) + ') e ' + areas[0].n + ' unidades.']);
+  if (semDga) L.push(['', '<b>' + semDga + '</b> unidade(s) sem cargo nem função vinculados (núcleos de inteligência e similares).']);
+  const ult = d.historico[0];
+  if (ult) L.push(['', 'Última alteração: ' + esc(ult.acao) + ' <span class="sub">(' + fmtData(ult.data) + ' · ' + esc(ult.usuario) + ')</span>']);
+  const anel = (p, cor) => { const r = 34, cc = 2 * Math.PI * r; return '<svg width="88" height="88" viewBox="0 0 88 88"><circle cx="44" cy="44" r="' + r + '" fill="none" stroke="var(--sup3)" stroke-width="9"/><circle cx="44" cy="44" r="' + r + '" fill="none" stroke="' + cor + '" stroke-width="9" stroke-linecap="round" stroke-dasharray="' + (cc * p / 100).toFixed(1) + ' ' + cc.toFixed(1) + '" transform="rotate(-90 44 44)"/><text x="44" y="50" text-anchor="middle" font-size="19" font-weight="800" fill="var(--txt)">' + p + '%</text></svg>'; };
+  const confPct = ca + fa ? Math.max(0, Math.round(100 - dif * 100 / (ca + fa))) : 100;
+  $('#tela').innerHTML = cabecalho('Início', esc((d.parametros.find(p => p.id === 'decreto') || {}).valor || 'Decreto nº 2.302/2026'),
+    (P.exportar() ? '<button class="btn" id="i-xls">' + ic('file-excel') + 'Exportar</button>' : '') + '<button class="btn pri" id="i-org">' + ic('sitemap') + 'Abrir organograma</button>', 'house') +
+    '<div class="ini-hero"><div class="ini-boas"><div class="sd">' + saudacao() + ', ' + esc(String(S.usuario.nome || '').split(' ')[0]) + '!</div><h2>Secretaria de Estado de Justiça</h2><p>Estrutura organizacional, cargos em comissão, funções de confiança e chefias da SEJUS, em um só lugar e sempre ligados à planilha.</p>' +
+    '<div class="ini-atalhos"><button data-h="organograma">' + ic('sitemap') + 'Organograma</button><button data-h="unidades">' + ic('magnifying-glass') + 'Buscar unidade</button><button data-h="dga">' + ic('table-cells') + 'Quadro de DGAs</button><button data-h="chefias">' + ic('user-tie') + 'Chefias</button><button data-h="territorio">' + ic('map-location-dot') + 'Mapa de MT</button></div></div>' +
+    '<div class="card ini-conf"><h3>' + ic('scale-balanced') + 'Situação da estrutura</h3><div class="anel">' + anel(confPct, confPct === 100 ? 'var(--ok)' : 'var(--alerta)') + '<div><b>Conferência com o decreto</b><div class="sub">' + (c + f) + ' de ' + (ca + fa) + ' cargos e funções do Anexo II</div></div></div>' +
+    '<div class="anel" style="margin-top:12px">' + anel(pctTit, pctTit >= 80 ? 'var(--ok)' : pctTit >= 40 ? 'var(--alerta)' : 'var(--perigo)') + '<div><b>Chefias informadas</b><div class="sub">' + comTit + ' de ' + chefiaveis.length + ' unidades com DGA têm titular</div></div></div></div></div>' +
+    '<div class="kpis">' +
+    kpi('Unidades ativas', fmtN(ativos.length), 'em ' + new Set(ativos.map(s => s.nivel)).size + ' níveis do decreto', 'building-columns', '#2563eb') +
+    kpi('Unidades prisionais', fmtN(prisionais), 'penitenciárias, CDPs e cadeias', 'building-shield', '#c2410c') +
+    kpi('Unidades socioeducativas', fmtN(socio), 'centros e casas de semiliberdade', 'people-roof', '#0891b2') +
+    kpi('Cargos e funções', fmtN(c + f), c + ' cargos · ' + f + ' funções', 'id-badge', '#7c3aed') +
+    kpi('Custo mensal DGA', fmtR(custo), fmtR(custo * 12) + ' por ano', 'sack-dollar', '#16a34a') +
+    '</div>' +
+    '<div class="grade g2" style="margin-bottom:16px"><div class="card"><h3>' + ic('wand-magic-sparkles') + 'Leitura automática</h3><div class="leitura">' + L.map(([k, t]) => '<div class="' + k + '">' + t + '</div>').join('') + '</div></div>' +
+    '<div class="card" style="padding:0;overflow:hidden"><div class="mapa-cx" id="i-mapa"><svg id="i-svg"></svg><div class="l-dica" id="i-dica"></div></div></div></div>' +
+    '<div class="card" style="margin-bottom:16px"><h3>' + ic('sitemap') + 'Áreas da Secretaria <span class="dir sub">clique para abrir no organograma</span></h3><div class="areas">' +
+    areas.sort((a, b) => num(a.s.ordem) - num(b.s.ordem)).map(o => '<button class="area" data-area="' + esc(o.s.id) + '" style="--cor:' + (COR_NIVEL[o.s.nivel] || '#2563eb') + '"><b>' + esc(nomeArea(o.s)) + '</b><div class="nums"><span><strong>' + o.n + '</strong>unidades</span><span><strong>' + (o.c + o.f) + '</strong>DGAs</span><span><strong>' + fmtR(o.custo).replace(/,\d\d$/, '') + '</strong>por mês</span></div></button>').join('') + '</div></div>' +
+    '<div class="card"><h3>' + ic('clock-rotate-left') + 'Últimas alterações' + (ve('historico') ? '<a class="dir sub" href="#historico">ver tudo</a>' : '') + '</h3>' + listaHistorico(d.historico.slice(0, 6)) + '</div>';
+  $$('#tela [data-h]').forEach(b => b.onclick = () => location.hash = b.dataset.h);
+  $$('#tela [data-area]').forEach(b => b.onclick = () => { ORG.raiz = b.dataset.area; ORG.abertos = new Set([b.dataset.area]); ORG.centrado = false; location.hash = 'organograma'; });
+  $$('#tela [data-un]').forEach(a => a.onclick = e => { e.preventDefault(); abrirUnidade(a.dataset.un); });
+  $('#i-org').onclick = () => location.hash = 'organograma';
+  if ($('#i-xls')) $('#i-xls').onclick = exportarExcel;
+  montarMapaMT($('#i-svg'), $('#i-dica'), $('#i-mapa'), S.dados.setores, { clique: unidadesDoMunicipio });
+}
+function areasResumo() {
+  const m = new Map();
+  S.dados.setores.filter(s => s.status !== 'Extinto').forEach(s => { const a = areaGabinete(s.id); if (!a) return; const o = m.get(a.id) || { s: a, n: 0, c: 0, f: 0, custo: 0 }; const r = resumoUnidade(s.id); o.n++; o.c += r.c; o.f += r.f; o.custo += r.custo; m.set(a.id, o); });
+  return [...m.values()];
+}
+const nomeArea = s => s.id === (S.idx.raiz || {}).id ? 'Gabinete do Secretário (unidades diretas)' : s.nome.replace('Gabinete do Secretário Adjunto', 'Secretaria Adjunta');
+
+/* ===================== MAPA DE MT (unidades por município) ===================== */
+function telaTerritorio() {
+  const pts = pontosMunicipios(S.dados.setores);
+  $('#tela').innerHTML = cabecalho('Mapa de Mato Grosso', 'Unidades prisionais, socioeducativas e núcleos da SEJUS por município (Administração Regionalizada e Desconcentrada)', '', 'map-location-dot') +
+    '<div class="grade" style="grid-template-columns:minmax(0,1.5fr) minmax(280px,1fr);align-items:start" id="t-grade"><div class="card" style="padding:0;overflow:hidden"><div class="mapa-cx" id="t-mapa" style="min-height:520px;display:flex;align-items:center;justify-content:center;padding:20px"><svg id="t-svg" style="max-width:720px"></svg><div class="l-dica" id="t-dica"></div></div></div>' +
+    '<div class="card"><h3>' + ic('location-dot') + 'Municípios <span class="dir sub">' + pts.length + ' com unidades</span></h3><div class="filtros"><input type="search" id="t-q" placeholder="Município ou unidade..."></div><div id="t-lista" style="max-height:560px;overflow:auto"></div></div></div>';
+  if (innerWidth < 1000) $('#t-grade').style.gridTemplateColumns = '1fr';
+  const lista = () => {
+    const t = norm($('#t-q').value).trim();
+    $('#t-lista').innerHTML = pts.filter(p => !t || tem(norm(p.c + ' ' + p.us.map(u => u.nome).join(' ')), t)).sort((a, b) => b.us.length - a.us.length || a.c.localeCompare(b.c)).map(p =>
+      '<div style="padding:10px 0;border-bottom:1px solid var(--linha)"><b>' + esc(p.c) + '</b> <span class="tag">' + p.us.length + '</span>' + p.us.map(u => '<div><a href="#" data-un="' + esc(u.id) + '" class="sub">' + esc(u.nome) + '</a></div>').join('') + '</div>').join('') || '<div class="vazio">Nada encontrado.</div>';
+    $$('#t-lista [data-un]').forEach(a => a.onclick = e => { e.preventDefault(); abrirUnidade(a.dataset.un); });
+  };
+  $('#t-q').oninput = lista; lista();
+  montarMapaMT($('#t-svg'), $('#t-dica'), $('#t-mapa'), S.dados.setores, { clique: p => { $('#t-q').value = p.c; lista(); } });
+}
+function unidadesDoMunicipio(p) { location.hash = 'territorio'; setTimeout(() => { const q = $('#t-q'); if (q) { q.value = p.c; q.dispatchEvent(new Event('input')); } }, 60); }
 
 /* ===================== PAINEL ===================== */
 function telaPainel() {
@@ -554,7 +930,7 @@ function telaPainel() {
   const porTipo = {}; ativos.forEach(s => porTipo[s.tipo || 'Outro'] = (porTipo[s.tipo || 'Outro'] || 0) + 1);
   const lt = Object.entries(porTipo).sort((a, b) => b[1] - a[1]), maxT = Math.max(1, ...lt.map(x => x[1]));
   const decreto = (d.parametros.find(p => p.id === 'decreto') || {}).valor || 'Decreto nº 2.302/2026';
-  $('#tela').innerHTML = cabecalho('Painel da estrutura', esc(decreto)) +
+  $('#tela').innerHTML = cabecalho('Indicadores', esc(decreto), '', 'chart-simple') +
     '<div class="kpis">' +
     kpi('Unidades ativas', fmtN(ativos.length), (d.setores.length - ativos.length) ? (d.setores.length - ativos.length) + ' extinta(s)' : 'em ' + porNivel.length + ' níveis') +
     kpi('Cargos em comissão', fmtN(c), 'DGA · natureza cargo') +
@@ -570,44 +946,81 @@ function telaPainel() {
     '</div>';
   $$('#tela [data-un]').forEach(a => a.onclick = e => { e.preventDefault(); abrirUnidade(a.dataset.un); });
 }
-const kpi = (t, v, s) => '<div class="kpi"><small>' + t + '</small><b>' + v + '</b><span>' + (s || '') + '</span></div>';
+const kpi = (t, v, s, i, cor) => '<div class="kpi"' + (cor ? ' style="--cor:' + cor + '"' : '') + '>' + (i ? ic(i) : '') + '<small>' + t + '</small><b>' + v + '</b><span>' + (s || '') + '</span></div>';
 function listaHistorico(l) {
   if (!l.length) return '<div class="vazio">Nenhuma alteração registrada.</div>';
   return '<ul class="lista-hist">' + l.map(h => { const s = S.idx.porId.get(h.setorId); return '<li>' + esc(h.acao) + (s ? ' · <a href="#" data-un="' + esc(s.id) + '">' + esc(s.nome) + '</a>' : '') + '<small>' + fmtData(h.data) + ' · ' + esc(h.usuario) + '</small></li>'; }).join('') + '</ul>';
 }
 
 /* ===================== ORGANOGRAMA ===================== */
-const ORG = { raiz: null, abertos: null, zoom: 1, busca: '', dgas: true, titulares: false, nivelCor: true };
+const ORG = { raiz: null, abertos: null, zoom: 1, busca: '', dgas: true, titulares: false, cor: 'nivel', filtro: null, centrado: false };
+const COR_TIPO = { 'Gabinete': '#1e3a8a', 'Conselho': '#7c3aed', 'Comissão': '#db2777', 'Ouvidoria': '#e11d48', 'Unidade': '#0e7490', 'Núcleo': '#14b8a6', 'Superintendência': '#2563eb', 'Coordenadoria': '#0891b2', 'Gerência': '#0d9488', 'Diretoria': '#ea580c', 'Subdiretoria': '#f59e0b', 'Fundação': '#a16207', 'Outro': '#64748b' };
+const PALETA_AREA = ['#1e3a8a', '#c2410c', '#0891b2', '#16a34a', '#7c3aed', '#be123c', '#a16207', '#0f766e', '#4f46e5'];
+const COR_CHEFIA = { 'Com titular': '#16a34a', 'Interino': '#2563eb', 'Em nomeação': '#d97706', 'Vago': '#dc2626', 'Sem informação': '#94a3b8' };
+function chaveCor(s) {
+  if (ORG.cor === 'tipo') return s.tipo || 'Outro';
+  if (ORG.cor === 'area') { const a = areaGabinete(s.id); return a ? nomeArea(a) : '—'; }
+  if (ORG.cor === 'chefia') { const c = S.idx.chefiaPor.get(s.id) || {}; return c.situacao === 'Vago' ? 'Vago' : c.situacao === 'Interino' ? 'Interino' : c.situacao === 'Em nomeação' ? 'Em nomeação' : c.titular ? 'Com titular' : 'Sem informação'; }
+  return s.nivel || '—';
+}
+function corDe(s) {
+  const k = chaveCor(s);
+  if (ORG.cor === 'tipo') return COR_TIPO[k] || '#64748b';
+  if (ORG.cor === 'chefia') return COR_CHEFIA[k];
+  if (ORG.cor === 'area') { const lista = areasResumo().sort((a, b) => num(a.s.ordem) - num(b.s.ordem)).map(o => nomeArea(o.s)); return PALETA_AREA[Math.max(0, lista.indexOf(k)) % PALETA_AREA.length]; }
+  return COR_NIVEL[k] || '#334155';
+}
 function telaOrganograma() {
-  if (!S.idx.raiz) { $('#tela').innerHTML = cabecalho('Organograma') + semEstrutura(); ligarSemEstrutura(); return; }
+  if (!S.idx.raiz) { $('#tela').innerHTML = cabecalho('Organograma', '', '', 'sitemap') + semEstrutura(); ligarSemEstrutura(); return; }
   if (!ORG.raiz || !S.idx.porId.has(ORG.raiz)) ORG.raiz = S.idx.raiz.id;
-  if (!ORG.abertos) { ORG.abertos = new Set([S.idx.raiz.id]); }
+  if (!ORG.abertos) ORG.abertos = new Set([S.idx.raiz.id]);
+  ORG.abertos.add(ORG.raiz);
   const opcoes = S.dados.setores.filter(s => (S.idx.filhos.get(s.id) || []).length).sort((a, b) => caminho(a.id).length - caminho(b.id).length || num(a.ordem) - num(b.ordem));
-  $('#tela').innerHTML = cabecalho('Organograma', 'Clique numa caixa para ver os detalhes; use ▾ para abrir ou fechar as subordinadas. Arraste o fundo para navegar.',
-    '<button class="btn" id="o-imp">Imprimir / PDF</button>') +
-    '<div class="org-barra">' +
-    '<label class="sub">A partir de</label><select id="o-raiz">' + opcoes.map(s => '<option value="' + s.id + '"' + (s.id === ORG.raiz ? ' selected' : '') + '>' + '&nbsp;'.repeat(Math.max(0, caminho(s.id).length - 1) * 2) + esc(s.nome) + '</option>').join('') + '</select>' +
-    '<input type="search" id="o-busca" placeholder="Localizar unidade..." value="' + esc(ORG.busca) + '" list="o-lista"><datalist id="o-lista">' + S.dados.setores.map(s => '<option value="' + esc(s.nome) + '">').join('') + '</datalist>' +
-    '<button class="btn peq" id="o-um">Abrir 1 nível</button><button class="btn peq" id="o-tudo">Abrir tudo</button><button class="btn peq" id="o-fecha">Recolher</button>' +
-    '<label class="chk" style="margin:0"><input type="checkbox" id="o-dga"' + (ORG.dgas ? ' checked' : '') + '> DGAs</label>' +
-    '<label class="chk" style="margin:0"><input type="checkbox" id="o-tit"' + (ORG.titulares ? ' checked' : '') + '> Titulares</label>' +
-    '<span style="flex:1"></span><button class="btn peq" id="o-menos" title="Diminuir">−</button><span class="sub" id="o-z">' + Math.round(ORG.zoom * 100) + '%</span><button class="btn peq" id="o-mais" title="Aumentar">+</button><button class="btn peq" id="o-ajusta">Ajustar</button>' +
-    '</div><div class="org-palco" id="palco"><div class="org" id="org"></div></div>' +
-    '<div class="legenda">' + NIVEIS.map(n => '<span><i style="background:' + COR_NIVEL[n] + '"></i>' + esc(n) + '</span>').join('') + '</div>';
+  $('#tela').innerHTML = '<div class="org-tela" id="o-tela"><div class="org-palco" id="palco"><div class="org" id="org"></div></div>' +
+    '<div class="org-flut"><div class="org-busca">' + ic('magnifying-glass') + '<input id="o-busca" placeholder="Buscar unidade, sigla ou titular" autocomplete="off" value="' + esc(ORG.busca) + '"><div class="res oculto" id="o-res"></div></div>' +
+    '<div class="pilula"><select id="o-raiz" title="Mostrar a partir de">' + opcoes.map(s => '<option value="' + s.id + '"' + (s.id === ORG.raiz ? ' selected' : '') + '>' + ' '.repeat(Math.max(0, caminho(s.id).length - 1)) + esc(s.sigla || s.nome) + '</option>').join('') + '</select>' +
+    '<select id="o-cor" title="Colorir por"><option value="nivel">Cor: nível do decreto</option><option value="tipo">Cor: tipo de unidade</option><option value="area">Cor: secretaria adjunta</option><option value="chefia">Cor: situação da chefia</option></select>' +
+    '<button class="btn fan peq" id="o-um" title="Abrir mais um nível">' + ic('angles-down') + '<span>Expandir</span></button><button class="btn fan peq" id="o-fecha" title="Recolher tudo">' + ic('angles-up') + '<span>Recolher</span></button><button class="btn fan peq" id="o-tudo" title="Abrir todos os níveis">' + ic('up-right-and-down-left-from-center') + '</button>' +
+    '<button class="btn fan peq' + (ORG.dgas ? ' ativo' : '') + '" id="o-dga" title="Mostrar cargos (C) e funções (F)">' + ic('id-badge') + '<span>DGAs</span></button><button class="btn fan peq" id="o-tit" title="Mostrar titulares">' + ic('user-tie') + '<span>Titulares</span></button>' +
+    '<button class="btn fan peq" id="o-imp" title="Imprimir ou salvar em PDF">' + ic('print') + '</button></div></div>' +
+    '<div class="org-leg" id="o-leg"></div>' +
+    '<div class="org-zoom"><button id="o-mais" title="Aproximar">' + ic('plus') + '</button><span id="o-z">100%</span><button id="o-menos" title="Afastar">' + ic('minus') + '</button><button id="o-ajusta" title="Ajustar à tela">' + ic('expand') + '</button><button id="o-centro" title="Centralizar">' + ic('crosshairs') + '</button><button id="o-leg-tg" title="Mostrar/esconder a legenda (L)" style="border-bottom:0">' + ic('list') + '</button></div>' +
+    '<div class="org-dica" id="o-dica"></div></div>';
+  $('#o-cor').value = ORG.cor;
+  const marca = () => { $('#o-dga').classList.toggle('pri', ORG.dgas); $('#o-tit').classList.toggle('pri', ORG.titulares); };
+  marca();
   ORG.centrado = false; desenharOrg();
-  $('#o-raiz').onchange = e => { ORG.raiz = e.target.value; ORG.abertos.add(ORG.raiz); ORG.centrado = false; desenharOrg(); };
-  $('#o-busca').onchange = e => localizarOrg(e.target.value);
-  $('#o-busca').onkeydown = e => { if (e.key === 'Enter') localizarOrg(e.target.value); };
+  $('#o-raiz').onchange = e => { ORG.raiz = e.target.value; ORG.abertos.add(ORG.raiz); ORG.filtro = null; ORG.centrado = false; desenharOrg(); };
+  $('#o-cor').onchange = e => { ORG.cor = e.target.value; ORG.filtro = null; desenharOrg(); };
   $('#o-um').onclick = () => { const vis = []; const v = id => { if (ORG.abertos.has(id)) (S.idx.filhos.get(id) || []).forEach(f => v(f.id)); else vis.push(id); }; v(ORG.raiz); vis.forEach(id => ORG.abertos.add(id)); desenharOrg(); };
   $('#o-tudo').onclick = () => { ORG.abertos = new Set([ORG.raiz, ...descendentes(ORG.raiz)]); desenharOrg(); };
-  $('#o-fecha').onclick = () => { ORG.abertos = new Set([ORG.raiz]); desenharOrg(); };
-  $('#o-dga').onchange = e => { ORG.dgas = e.target.checked; desenharOrg(); };
-  $('#o-tit').onchange = e => { ORG.titulares = e.target.checked; desenharOrg(); };
+  $('#o-fecha').onclick = () => { ORG.abertos = new Set([ORG.raiz]); ORG.centrado = false; desenharOrg(); };
+  $('#o-dga').onclick = () => { ORG.dgas = !ORG.dgas; marca(); desenharOrg(); };
+  $('#o-tit').onclick = () => { ORG.titulares = !ORG.titulares; marca(); desenharOrg(); };
   $('#o-mais').onclick = () => zoomOrg(ORG.zoom * 1.15); $('#o-menos').onclick = () => zoomOrg(ORG.zoom / 1.15);
-  $('#o-ajusta').onclick = () => { const o = $('#org'); o.style.zoom = 1; const w = o.scrollWidth, pw = $('#palco').clientWidth - 10; zoomOrg(Math.min(1, pw / w)); };
+  $('#o-ajusta').onclick = () => { const o = $('#org'); o.style.zoom = 1; const w = o.scrollWidth, pw = $('#palco').clientWidth - 10; zoomOrg(Math.min(1, pw / w)); centralizar(); };
+  $('#o-centro').onclick = centralizar;
+  const legTg = () => { LS.set('org-leg', LS.get('org-leg') === 'nao' ? 'sim' : 'nao'); $('#o-leg').classList.toggle('oculto', LS.get('org-leg') === 'nao'); };
+  $('#o-leg-tg').onclick = legTg; $('#o-leg').classList.toggle('oculto', LS.get('org-leg') === 'nao');
+  document.onkeydown = e => { if (S.tela === 'organograma' && e.key.toLowerCase() === 'l' && !e.ctrlKey && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName) && !$('#camada').innerHTML) legTg(); };
   $('#o-imp').onclick = () => window.print();
+  // busca com sugestões
+  const q = $('#o-busca'), res = $('#o-res'); let foco = 0, achados = [];
+  const sugerir = () => {
+    const t = norm(q.value).trim(); if (!t) { res.classList.add('oculto'); return; }
+    achados = S.dados.setores.filter(s => { const c = S.idx.chefiaPor.get(s.id) || {}; return tem(norm([s.nome, s.sigla, c.titular].join(' ')), t); }).slice(0, 12);
+    foco = Math.min(foco, Math.max(0, achados.length - 1));
+    res.innerHTML = achados.map((s, i) => '<button data-i="' + i + '"' + (i === foco ? ' class="foco"' : '') + '>' + esc(s.nome) + '<small>' + esc([s.item, s.tipo, (S.idx.porId.get(s.paiId) || {}).nome].filter(Boolean).join(' · ')) + '</small></button>').join('') || '<div class="sub" style="padding:10px">Nenhuma unidade encontrada.</div>';
+    res.classList.remove('oculto');
+    $$('#o-res button').forEach(b => b.onmousedown = e => { e.preventDefault(); ir(achados[+b.dataset.i]); });
+  };
+  const ir = s => { if (!s) return; res.classList.add('oculto'); q.value = s.nome; localizarOrg(s.id); };
+  q.oninput = () => { foco = 0; sugerir(); };
+  q.onkeydown = e => { if (e.key === 'ArrowDown') { foco++; sugerir(); e.preventDefault(); } if (e.key === 'ArrowUp') { foco = Math.max(0, foco - 1); sugerir(); e.preventDefault(); } if (e.key === 'Enter') ir(achados[foco]); if (e.key === 'Escape') res.classList.add('oculto'); };
+  q.onblur = () => setTimeout(() => res.classList.add('oculto'), 120);
   arrastarPalco($('#palco'));
 }
+function centralizar() { const p = $('#palco'), r = $('#org .no.raiz'); if (!p) return; p.scrollLeft = (p.scrollWidth - p.clientWidth) / 2; p.scrollTop = 0; if (r) { const pr = p.getBoundingClientRect(), rr = r.getBoundingClientRect(); p.scrollLeft += rr.left + rr.width / 2 - (pr.left + pr.width / 2); } }
 function zoomOrg(z) { ORG.zoom = Math.max(0.25, Math.min(2, z)); const o = $('#org'); if (!o) return; o.style.zoom = ORG.zoom; $('#o-z').textContent = Math.round(ORG.zoom * 100) + '%'; }
 function arrastarPalco(p) {
   let ini = null;
@@ -616,10 +1029,11 @@ function arrastarPalco(p) {
   window.onmouseup = () => { ini = null; p.classList.remove('arrastando'); };
   p.onwheel = e => { if (!e.ctrlKey) return; e.preventDefault(); zoomOrg(ORG.zoom * (e.deltaY < 0 ? 1.1 : 1 / 1.1)); };
 }
-function localizarOrg(txt) {
-  ORG.busca = txt; const t = norm(txt).trim(); if (!t) { desenharOrg(); return; }
-  const s = S.dados.setores.find(x => norm(x.nome) === t) || S.dados.setores.find(x => norm(x.nome).includes(t) || norm(x.sigla) === t);
+function localizarOrg(idOuTexto) {
+  let s = S.idx.porId.get(idOuTexto);
+  if (!s) { const t = norm(idOuTexto).trim(); if (!t) { desenharOrg(); return; } s = S.dados.setores.find(x => norm(x.nome) === t) || S.dados.setores.find(x => tem(norm(x.nome), t) || norm(x.sigla) === t); }
   if (!s) { aviso('Nenhuma unidade encontrada.'); return; }
+  ORG.busca = s.nome;
   const cam = caminho(s.id);
   if (!cam.some(x => x.id === ORG.raiz)) { ORG.raiz = cam[0].id; const sel = $('#o-raiz'); if (sel) sel.value = ORG.raiz; }
   cam.forEach(x => { if (x.id !== s.id) ORG.abertos.add(x.id); });
@@ -628,23 +1042,51 @@ function localizarOrg(txt) {
 function desenharOrg(destaque) {
   const r = S.idx.porId.get(ORG.raiz); if (!r) return;
   $('#org').innerHTML = '<ul>' + noOrg(r, true, destaque) + '</ul>';
-  zoomOrg(ORG.zoom);
-  $$('#org .no').forEach(el => el.addEventListener('click', e => {
-    if (e.target.closest('.abre')) { const id = el.dataset.id; ORG.abertos.has(id) ? ORG.abertos.delete(id) : ORG.abertos.add(id); desenharOrg(); return; }
-    abrirUnidade(el.dataset.id);
-  }));
+  zoomOrg(ORG.zoom); legendaOrg();
+  const dica = $('#o-dica'), tela = $('#o-tela');
+  $$('#org .no').forEach(el => {
+    el.addEventListener('click', e => {
+      if (e.target.closest('.abre')) { const id = el.dataset.id; ORG.abertos.has(id) ? ORG.abertos.delete(id) : ORG.abertos.add(id); desenharOrg(); return; }
+      abrirUnidade(el.dataset.id);
+    });
+    el.addEventListener('mouseenter', () => {
+      const s = S.idx.porId.get(el.dataset.id), r = resumoUnidade(s.id), ra = resumoArvore(s.id), ch = S.idx.chefiaPor.get(s.id) || {}, fs = (S.idx.filhos.get(s.id) || []).length;
+      dica.innerHTML = '<div class="tp" style="color:' + corDe(s) + '">' + esc(s.tipo) + (s.sigla ? ' · ' + esc(s.sigla) : '') + (s.item ? ' · item ' + esc(s.item) : '') + '</div><b>' + esc(s.nome) + '</b>' +
+        '<div class="ln">' + ic('user-tie') + ' ' + (ch.titular ? esc(ch.titular) + (ch.situacao && ch.situacao !== 'Titular' ? ' (' + esc(ch.situacao.toLowerCase()) + ')' : '') : '<span class="sub">titular não informado</span>') + '</div>' +
+        '<div class="ln">' + ic('id-badge') + ' ' + r.c + ' cargo(s) · ' + r.f + ' função(ões) · ' + fmtR(r.custo) + '/mês</div>' +
+        (fs ? '<div class="ln">' + ic('sitemap') + ' ' + fs + ' subordinada(s) direta(s) · ' + (ra.n - 1) + ' no ramo · ' + fmtR(ra.custo) + '/mês</div>' : '') +
+        '<div class="sub" style="margin-top:8px">clique: ficha completa' + (fs ? ' · ▾ abre as subordinadas' : '') + '</div>';
+      const tr = tela.getBoundingClientRect(), er = el.getBoundingClientRect();
+      dica.style.opacity = 1;
+      let x = er.right - tr.left + 12, y = er.top - tr.top;
+      if (x + dica.offsetWidth > tr.width - 10) x = er.left - tr.left - dica.offsetWidth - 12;
+      if (y + dica.offsetHeight > tr.height - 10) y = tr.height - dica.offsetHeight - 10;
+      dica.style.left = Math.max(10, x) + 'px'; dica.style.top = Math.max(70, y) + 'px';
+    });
+    el.addEventListener('mouseleave', () => dica.style.opacity = 0);
+  });
   if (destaque) { const el = $('#org .no.achado'); if (el) el.scrollIntoView({ block: 'center', inline: 'center', behavior: 'smooth' }); }
-  else if (!ORG.centrado) { const p = $('#palco'); p.scrollLeft = (p.scrollWidth - p.clientWidth) / 2; ORG.centrado = true; }
+  else if (!ORG.centrado) { centralizar(); ORG.centrado = true; }
+}
+function legendaOrg() {
+  const ids = [ORG.raiz, ...descendentes(ORG.raiz)], cont = new Map();
+  ids.forEach(id => { const s = S.idx.porId.get(id); const k = chaveCor(s); if (!cont.has(k)) cont.set(k, { n: 0, cor: corDe(s) }); cont.get(k).n++; });
+  const ordem = ORG.cor === 'nivel' ? NIVEIS : ORG.cor === 'tipo' ? TIPOS : ORG.cor === 'chefia' ? Object.keys(COR_CHEFIA) : [...cont.keys()];
+  const titulo = { nivel: 'Nível do decreto', tipo: 'Tipo de unidade', area: 'Secretaria adjunta', chefia: 'Situação da chefia' }[ORG.cor];
+  $('#o-leg').innerHTML = '<div class="lt">' + ic('palette') + titulo + ' <span class="sub">clique para destacar</span>' + (ORG.filtro ? '<button id="o-limpa" style="margin-left:auto">' + ic('xmark') + 'Limpar</button>' : '') + '</div><div class="itens">' +
+    ordem.filter(k => cont.has(k)).map(k => '<button data-k="' + esc(k) + '" class="' + (ORG.filtro === k ? 'on' : ORG.filtro ? 'apaga' : '') + '"><i class="b" style="background:' + cont.get(k).cor + '"></i>' + esc(k) + '<em>' + cont.get(k).n + '</em></button>').join('') + '</div>';
+  $$('#o-leg [data-k]').forEach(b => b.onclick = () => { ORG.filtro = ORG.filtro === b.dataset.k ? null : b.dataset.k; if (ORG.filtro) { ids.forEach(id => { if (chaveCor(S.idx.porId.get(id)) === ORG.filtro) caminho(id).forEach(x => { if (x.id !== id) ORG.abertos.add(x.id); }); }); } desenharOrg(); });
+  if ($('#o-limpa')) $('#o-limpa').onclick = () => { ORG.filtro = null; desenharOrg(); };
 }
 function caixaNo(s, raiz, destaque) {
   const fs = S.idx.filhos.get(s.id) || [], ab = ORG.abertos.has(s.id), r = resumoUnidade(s.id), ch = S.idx.chefiaPor.get(s.id);
-  const cor = COR_NIVEL[s.nivel] || '#334155';
-  return '<div class="no' + (raiz ? ' raiz' : '') + (s.id === destaque ? ' achado' : '') + (s.status === 'Extinto' ? ' extinto' : '') + '" data-id="' + esc(s.id) + '" title="' + esc((s.item ? s.item + ' · ' : '') + s.nome) + '">' +
+  const cor = corDe(s), apaga = ORG.filtro && chaveCor(s) !== ORG.filtro;
+  return '<div class="no' + (raiz ? ' raiz' : '') + (s.id === destaque ? ' achado' : '') + (s.status === 'Extinto' ? ' extinto' : '') + (apaga ? ' apagado' : '') + '" data-id="' + esc(s.id) + '"' + (raiz ? ' style="--cor-raiz:' + cor + '"' : '') + '>' +
     '<div class="faixa" style="background:' + cor + '"></div><div class="corpo">' +
-    '<div class="tp"><span>' + esc(s.tipo || '') + '</span><span>' + esc(s.sigla || '') + '</span></div>' +
+    '<div class="tp">' + esc(s.tipo || '') + (s.sigla ? ' · ' + esc(s.sigla) : '') + '</div>' +
     '<div class="nm">' + esc(s.nome) + '</div>' +
-    (ORG.titulares ? '<div class="tit">' + (ch && ch.titular ? '👤 ' + esc(ch.titular) : '<span class="sub">titular não informado</span>') + '</div>' : '') +
-    ((ORG.dgas && (r.c || r.f)) || s.status !== 'Ativo' ? '<div class="rd">' + (ORG.dgas && r.c ? '<span class="pill c" title="Cargos em comissão">C ' + r.c + '</span>' : '') + (ORG.dgas && r.f ? '<span class="pill f" title="Funções de confiança">F ' + r.f + '</span>' : '') + (s.status && s.status !== 'Ativo' ? '<span class="pill">' + esc(s.status) + '</span>' : '') + '</div>' : '') +
+    ((ORG.dgas && (r.c || r.f)) || (s.status && s.status !== 'Ativo') ? '<div class="rd">' + (ORG.dgas && r.c ? '<span class="pill c" title="Cargos em comissão">C ' + r.c + '</span>' : '') + (ORG.dgas && r.f ? '<span class="pill f" title="Funções de confiança">F ' + r.f + '</span>' : '') + (s.status && s.status !== 'Ativo' ? '<span class="pill">' + esc(s.status) + '</span>' : '') + '</div>' : '') +
+    (ORG.titulares ? '<div class="tit">' + (ch && ch.titular ? esc(ch.titular) : 'titular não informado') + '</div>' : '') +
     '</div>' + (fs.length ? '<span class="abre" title="' + (ab ? 'Recolher' : 'Abrir') + ' subordinadas">' + (ab ? '▴' : '▾') + ' ' + fs.length + '</span>' : '') + '</div>';
 }
 function noOrg(s, raiz, destaque) { return '<li>' + caixaNo(s, raiz, destaque) + filhosOrg(s, destaque) + '</li>'; }
@@ -690,7 +1132,7 @@ function unidadesFiltradas() {
     if (FU.nivel && s.nivel !== FU.nivel) return false; if (FU.tipo && s.tipo !== FU.tipo) return false;
     if (FU.grupo && s.grupo !== FU.grupo) return false; if (FU.status && (s.status || 'Ativo') !== FU.status) return false;
     if (FU.area) { const a = areaGabinete(s.id); if (!a || a.id !== FU.area) return false; }
-    if (t) { const ch = S.idx.chefiaPor.get(s.id) || {}; if (!norm([s.nome, s.sigla, s.item, s.grupo, ch.titular, s.responsavel].join(' ')).includes(t)) return false; }
+    if (t) { const ch = S.idx.chefiaPor.get(s.id) || {}; if (!tem(norm([s.nome, s.sigla, s.item, s.grupo, ch.titular, s.responsavel].join(' ')), t)) return false; }
     return true;
   });
 }
@@ -731,7 +1173,7 @@ function abrirUnidade(id, aba) {
   desenharGaveta();
 }
 function fecharCamada() { $('#camada').innerHTML = ''; }
-document.addEventListener('keydown', e => { if (e.key !== 'Escape' || !$('#camada').innerHTML) return; const m = $$('#camada .veu.m'); if (m.length) m[m.length - 1].parentNode.remove(); else fecharCamada(); });
+document.addEventListener('keydown', e => { if (e.key !== 'Escape' || !$('#camada').innerHTML) return; const m = $$('#camada .veu.m'), ult = m[m.length - 1]; if (ult && ult.parentNode !== $('#camada')) ult.parentNode.remove(); else fecharCamada(); });
 function desenharGaveta() {
   const s = S.idx.porId.get(GAV.id); if (!s) { fecharCamada(); return; }
   const cam = caminho(s.id), r = resumoUnidade(s.id), ra = resumoArvore(s.id), fs = S.idx.filhos.get(s.id) || [];
@@ -739,11 +1181,14 @@ function desenharGaveta() {
   const abas = [['dados', 'Dados'], ['dgas', 'DGAs (' + (r.c + r.f) + ')'], ['chefia', 'Chefia'], ['subs', 'Subordinadas (' + fs.length + ')'], ['vinculos', 'Vínculos (' + vincs.length + ')'], ['hist', 'Histórico']]
     .filter(([k]) => (k !== 'dgas' || ve('dga')) && (k !== 'chefia' || ve('chefias')) && (k !== 'hist' || ve('historico')));
   if (!abas.some(a => a[0] === GAV.aba)) GAV.aba = 'dados';
-  $('#g-cab').innerHTML = '<div class="sub">' + cam.slice(0, -1).map(x => '<a href="#" data-un="' + esc(x.id) + '">' + esc(x.sigla || x.nome.replace('Gabinete do Secretário Adjunto', 'GSA').replace('Gabinete do Secretário de Estado de Justiça', 'Gabinete do Secretário')) + '</a>').join(' › ') + '</div>' +
-    '<h2>' + esc(s.nome) + (s.sigla ? ' <span class="tag azul">' + esc(s.sigla) + '</span>' : '') + '</h2>' +
-    '<div class="sub">' + [s.item ? 'Item ' + esc(s.item) : '', esc(s.tipo), '<span style="color:' + (COR_NIVEL[s.nivel] || '#334155') + ';font-weight:600">' + esc(s.nivel || '') + '</span>', esc(s.grupo)].filter(Boolean).join(' · ') + '</div>' +
-    '<div class="sub" style="margin-top:4px">Na unidade: <b>' + r.c + '</b> cargo(s), <b>' + r.f + '</b> função(ões), ' + fmtR(r.custo) + '/mês' + (fs.length ? ' · Com subordinadas (' + (ra.n - 1) + '): <b>' + ra.c + '</b> C, <b>' + ra.f + '</b> F, ' + fmtR(ra.custo) + '/mês' : '') + '</div>' +
+  const ch = S.idx.chefiaPor.get(s.id) || {}, cor = (typeof corDe === 'function' ? corDe(s) : COR_NIVEL[s.nivel]) || '#0f2a4a';
+  $('#g-cab').innerHTML = '<div class="gfaixa" style="background:linear-gradient(135deg,' + cor + ',color-mix(in srgb,' + cor + ' 55%,#0b1222))"><button class="x" id="g-x" title="Fechar (Esc)">' + ic('xmark') + '</button>' +
+    '<div class="sub">' + cam.slice(0, -1).map(x => '<a href="#" data-un="' + esc(x.id) + '">' + esc(x.sigla || x.nome.replace('Gabinete do Secretário Adjunto', 'GSA').replace('Gabinete do Secretário de Estado de Justiça', 'Gabinete do Secretário')) + '</a>').join(' › ') + '</div>' +
+    '<h2>' + esc(s.nome) + '</h2>' +
+    '<div class="sub">' + [s.item ? 'Item ' + esc(s.item) : '', esc(s.tipo) + (s.sigla ? ' · ' + esc(s.sigla) : ''), esc(s.nivel || ''), esc(s.grupo)].filter(Boolean).join(' · ') + (s.status && s.status !== 'Ativo' ? ' · <b>' + esc(s.status) + '</b>' : '') + '</div></div>' +
+    '<div class="gnums"><div><b>' + r.c + ' C · ' + r.f + ' F</b><span>cargos e funções</span></div><div><b>' + fmtR(r.custo).replace(/,\d\d$/, '') + '</b><span>custo mensal</span></div><div><b>' + fs.length + (fs.length ? ' / ' + (ra.n - 1) : '') + '</b><span>subordinadas / no ramo</span></div><div><b style="font-size:13.5px;line-height:1.45;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + (ch.titular ? esc(ch.titular) : '—') + '</b><span>titular</span></div></div>' +
     '<div class="abas">' + abas.map(([k, t]) => '<button data-aba="' + k + '"' + (k === GAV.aba ? ' class="ativo"' : '') + '>' + t + '</button>').join('') + '</div>';
+  $('#g-x').onclick = fecharCamada;
   $$('#g-cab [data-aba]').forEach(b => b.onclick = () => { GAV.aba = b.dataset.aba; desenharGaveta(); });
   $$('#g-cab [data-un]').forEach(a => a.onclick = e => { e.preventDefault(); abrirUnidade(a.dataset.un, GAV.aba); });
   ({ dados: gavDados, dgas: gavDgas, chefia: gavChefia, subs: gavSubs, vinculos: gavVinculos, hist: gavHist })[GAV.aba](s);
@@ -841,14 +1286,14 @@ function gavChefia(s) {
   const c = S.idx.chefiaPor.get(s.id) || { id: novoId('c'), setorId: s.id }, pode = P.chefias();
   const princ = (S.idx.dgasPor.get(s.id) || []).slice().sort((a, b) => num(simbKey(a.simbolo).slice(4)) - num(simbKey(b.simbolo).slice(4)))[0];
   $('#g-corpo').innerHTML = (princ ? '<p class="sub" style="margin-top:0">Chefia prevista no decreto: <b>' + esc(princ.denominacao) + '</b> · ' + esc(princ.simbolo) + ' (' + esc(natKey(princ.natureza).toLowerCase()) + ')</p>' : '') +
-    '<div class="form2">' + campo('c-tit', 'Titular', c.titular, { larga: true, ro: !pode }) + campo('c-sit', 'Situação', c.situacao, { ops: SIT_CHEFIA, vazio: '—', ro: !pode }) + campo('c-desde', 'Desde', c.desde, { tipo: 'date', ro: !pode }) +
+    '<div class="form2">' + campo('c-tit', 'Titular', c.titular, { larga: true, ro: !pode }) + campo('ch-sit', 'Situação', c.situacao, { ops: SIT_CHEFIA, vazio: '—', ro: !pode }) + campo('c-desde', 'Desde', c.desde, { tipo: 'date', ro: !pode }) +
     campo('c-ato', 'Ato de nomeação (nº / DOE)', c.atoNomeacao, { larga: true, ro: !pode }) + campo('c-sub', 'Substituto', c.substituto, { ro: !pode }) + campo('c-atosub', 'Ato do substituto', c.atoSubstituto, { ro: !pode }) +
     campo('c-cont', 'Contato', c.contato, { larga: true, ro: !pode }) + campo('c-obs', 'Observação', c.observacao, { area: true, larga: true, ro: !pode }) + '</div>' +
     (c.atualizadoEm ? '<p class="sub">Atualizado em ' + fmtData(c.atualizadoEm) + ' por ' + esc(c.atualizadoPor) + '</p>' : '');
   $('#g-rod').innerHTML = pode ? (S.idx.chefiaPor.get(s.id) && exclui('chefias') ? '<button class="btn perigo" id="c-limpa">Apagar registro</button><span style="flex:1"></span>' : '') + '<button class="btn pri" id="c-salvar">Salvar chefia</button>' : '';
   if (!pode) return;
   $('#c-salvar').onclick = async () => {
-    const rec = { id: c.id, setorId: s.id, titular: $('#c-tit').value.trim(), situacao: $('#c-sit').value, desde: $('#c-desde').value, atoNomeacao: $('#c-ato').value.trim(), substituto: $('#c-sub').value.trim(), atoSubstituto: $('#c-atosub').value.trim(), contato: $('#c-cont').value.trim(), observacao: $('#c-obs').value.trim() };
+    const rec = { id: c.id, setorId: s.id, titular: $('#c-tit').value.trim(), situacao: $('#ch-sit').value, desde: $('#c-desde').value, atoNomeacao: $('#c-ato').value.trim(), substituto: $('#c-sub').value.trim(), atoSubstituto: $('#c-atosub').value.trim(), contato: $('#c-cont').value.trim(), observacao: $('#c-obs').value.trim() };
     if (['titular', 'situacao', 'desde', 'atoNomeacao', 'substituto', 'atoSubstituto', 'contato', 'observacao'].every(k => String(rec[k] || '') === String(c[k] || ''))) return aviso('Nada mudou.');
     const acao = rec.titular !== (c.titular || '') ? 'Chefia: titular ' + (c.titular ? '"' + c.titular + '" → ' : '') + '"' + (rec.titular || 'vago') + '"' : 'Chefia atualizada';
     if (await salvar([{ op: 'upsert', table: 'chefias', record: rec }], { setorId: s.id, acao })) aviso('Chefia salva.', 'ok');
@@ -943,7 +1388,7 @@ function listaDga() {
     const s = S.idx.porId.get(x.setorId); if (!s) return;
     if (FD.simbolo && simbKey(x.simbolo) !== FD.simbolo) return; if (FD.natureza && natKey(x.natureza) !== FD.natureza) return;
     const a = areaGabinete(s.id); if (FD.area && (!a || a.id !== FD.area)) return;
-    if (t && !norm(s.nome + ' ' + x.denominacao + ' ' + s.sigla).includes(t)) return;
+    if (t && !tem(norm(s.nome + ' ' + x.denominacao + ' ' + s.sigla), t)) return;
     const k = a ? a.id : ''; if (!grupos.has(k)) grupos.set(k, { a, l: [] }); grupos.get(k).l.push([s, x]);
   });
   let tc = 0, tf = 0, tv = 0, html = '';
@@ -978,7 +1423,7 @@ function listaChefias() {
     const c = S.idx.chefiaPor.get(s.id) || {};
     if (FC.tipo && s.tipo !== FC.tipo) return false;
     if (FC.sit === '__sem' ? (c.titular || c.situacao) : FC.sit && c.situacao !== FC.sit) return false;
-    return !t || norm([s.nome, s.sigla, c.titular, c.substituto].join(' ')).includes(t);
+    return !t || tem(norm([s.nome, s.sigla, c.titular, c.substituto].join(' ')), t);
   });
   $('#c-lista').innerHTML = l.length ? '<div class="tab-wrap"><table class="t"><thead><tr><th>Unidade</th><th>Cargo de chefia</th><th>Titular</th><th>Situação</th><th>Desde</th><th>Ato</th><th>Substituto</th></tr></thead><tbody>' + l.map(s => {
     const c = S.idx.chefiaPor.get(s.id) || {}, pr = (S.idx.dgasPor.get(s.id) || []).slice().sort((a, b) => num(simbKey(a.simbolo).slice(4)) - num(simbKey(b.simbolo).slice(4)))[0];
@@ -1017,20 +1462,24 @@ let FH = '';
 function telaHistorico() {
   $('#tela').innerHTML = cabecalho('Histórico de alterações', 'As ' + S.dados.historico.length + ' alterações mais recentes feitas pelo sistema') +
     '<div class="filtros"><input type="search" id="h-busca" placeholder="Filtrar por texto, unidade ou pessoa..." value="' + esc(FH) + '"></div><div class="card" id="h-lista"></div>';
-  const lista = () => { const t = norm(FH).trim(); const l = S.dados.historico.filter(h => !t || norm(h.acao + ' ' + h.usuario + ' ' + ((S.idx.porId.get(h.setorId) || {}).nome || '')).includes(t)).slice(0, 500); $('#h-lista').innerHTML = listaHistorico(l); $$('#h-lista [data-un]').forEach(a => a.onclick = e => { e.preventDefault(); abrirUnidade(a.dataset.un); }); };
+  const lista = () => { const t = norm(FH).trim(); const l = S.dados.historico.filter(h => !t || tem(norm(h.acao + ' ' + h.usuario + ' ' + ((S.idx.porId.get(h.setorId) || {}).nome || '')), t)).slice(0, 500); $('#h-lista').innerHTML = listaHistorico(l); $$('#h-lista [data-un]').forEach(a => a.onclick = e => { e.preventDefault(); abrirUnidade(a.dataset.un); }); };
   $('#h-busca').oninput = e => { FH = e.target.value; lista(); };
   lista();
 }
 
 /* ===================== ADMINISTRAÇÃO ===================== */
-let ADM = { usuarios: null, perfis: null, acessos: null };
+let ADM = { usuarios: null, perfis: null, acessos: null, aba: 'usuarios' };
 async function telaAdmin() {
-  $('#tela').innerHTML = cabecalho('Administração', 'Usuários, perfis de acesso, registro de acessos e carga da estrutura') +
-    '<div class="grade g2"><div class="card" style="grid-column:1/-1"><h3 style="display:flex;justify-content:space-between;align-items:center">Usuários <button class="btn pri peq" id="a-novo">+ Novo usuário</button></h3><div id="a-usuarios"><div class="carregando"><div class="giro"></div></div></div></div>' +
-    '<div class="card"><h3 style="display:flex;justify-content:space-between;align-items:center">Perfis de acesso <button class="btn peq" id="a-perfil">+ Perfil personalizado</button></h3><div id="a-perfis"></div></div>' +
-    '<div class="card"><h3>Estrutura do decreto</h3><p class="sub" style="margin-top:0">Carrega de uma vez as 162 unidades, a hierarquia (arts. 6º a 14), os 285 DGAs do Anexo I, a tabela de valores e o Anexo II. Chefias e histórico são mantidos.</p><button class="btn ouro" id="a-carga">Carregar / restaurar estrutura do Decreto 2.302</button>' +
-    (P.exportar() ? '<p class="sub" style="margin-top:14px">Cópia de segurança de todas as abas de dados:</p><button class="btn" id="a-xls">Exportar tudo para Excel (.xlsx)</button>' : '') + '</div>' +
-    '<div class="card" style="grid-column:1/-1"><h3 style="display:flex;justify-content:space-between;align-items:center">Registro de acessos <button class="btn peq" id="a-ac">Atualizar</button></h3><div id="a-acessos"></div></div></div>';
+  const aba = ADM.aba || 'usuarios';
+  $('#tela').innerHTML = cabecalho('Administração', 'Usuários, perfis de acesso, registro de acessos e carga da estrutura', '<button class="btn" id="a-perfil">' + ic('id-badge') + 'Novo perfil</button><button class="btn pri" id="a-novo">' + ic('user-plus') + 'Novo usuário</button>') +
+    '<div class="seg" id="a-abas"><button data-aba="usuarios">' + ic('users') + 'Usuários e senhas</button><button data-aba="perfis">' + ic('id-badge') + 'Perfis</button><button data-aba="acessos">' + ic('clock-rotate-left') + 'Registro de acessos</button><button data-aba="estrutura">' + ic('database') + 'Estrutura e cópias</button></div>' +
+    '<div class="card" data-painel="usuarios"><h3>' + ic('users') + 'Usuários</h3><div id="a-usuarios"><div class="carregando"><div class="giro"></div></div></div></div>' +
+    '<div class="card" data-painel="perfis"><h3>' + ic('id-badge') + 'Perfis de acesso</h3><div id="a-perfis"></div></div>' +
+    '<div class="card" data-painel="acessos"><h3>' + ic('clock-rotate-left') + 'Registro de acessos <span class="dir"><button class="btn peq" id="a-ac">' + ic('rotate') + 'Atualizar</button></span></h3><div id="a-acessos"></div></div>' +
+    '<div class="grade g2" data-painel="estrutura"><div class="card"><h3>' + ic('scale-balanced') + 'Estrutura do decreto</h3><p class="sub" style="margin-top:0">Carrega de uma vez as 162 unidades, a hierarquia (arts. 6º a 14), os 285 DGAs do Anexo I, a tabela de valores e o Anexo II. Chefias e histórico são mantidos.</p><button class="btn ouro" id="a-carga">' + ic('rotate-left') + 'Carregar / restaurar estrutura do Decreto 2.302</button></div>' +
+    (P.exportar() ? '<div class="card"><h3>' + ic('file-excel') + 'Cópia de segurança</h3><p class="sub" style="margin-top:0">Todas as abas de dados num arquivo Excel: estrutura, conferência do Anexo II, DGAs, chefias, vínculos, valores e histórico.</p><button class="btn" id="a-xls">' + ic('download') + 'Exportar tudo para Excel (.xlsx)</button></div>' : '') + '</div>';
+  const mostra = a => { ADM.aba = a; $$('#a-abas button').forEach(b => b.classList.toggle('ativo', b.dataset.aba === a)); $$('#tela [data-painel]').forEach(el => el.classList.toggle('oculto', el.dataset.painel !== a)); };
+  $$('#a-abas button').forEach(b => b.onclick = () => mostra(b.dataset.aba)); mostra(aba);
   $('#a-novo').onclick = () => modalUsuario();
   $('#a-perfil').onclick = () => modalPerfil();
   $('#a-carga').onclick = () => carregarDecreto(true);
@@ -1145,6 +1594,75 @@ async function exportarExcel() {
   add('Valores DGA', d.valores.map(v => ({ 'Simbologia': v.simbolo, 'Natureza': v.natureza, 'Valor mensal (R$)': num(v.valor), 'Fonte': v.fonte })), [12, 10, 16, 50]);
   add('Histórico', d.historico.map(h => ({ 'Data': h.data, 'Usuário': h.usuario, 'Unidade': nm(h.setorId), 'Ação': h.acao })), [22, 22, 50, 90]);
   XLSX.writeFile(wb, 'GABOrg-SEJUS-' + new Date().toLocaleDateString('sv-SE') + '.xlsx');
+}
+
+/* ===================== mapa da tela de entrada ===================== */
+const MT_CONTORNO = [[-61.5,-8.8],[-60.6,-8.3],[-60.0,-8.0],[-58.9,-7.6],[-58.3,-7.35],[-57.9,-8.0],[-57.6,-8.6],[-56.9,-9.0],[-56.5,-9.2],[-55.6,-9.35],[-55.0,-9.3],[-54.2,-9.25],[-53.7,-9.2],[-52.8,-9.25],[-52.0,-9.3],[-51.3,-9.4],[-50.8,-9.6],[-50.4,-10.2],[-50.2,-11.0],[-50.4,-11.8],[-50.6,-12.5],[-50.7,-13.5],[-51.1,-14.3],[-51.5,-15.0],[-52.2,-15.8],[-52.8,-16.6],[-53.1,-17.4],[-53.3,-18.0],[-53.7,-17.8],[-54.0,-17.6],[-55.0,-17.4],[-56.0,-17.2],[-57.0,-17.4],[-57.8,-17.6],[-58.3,-17.3],[-58.4,-16.8],[-58.2,-16.4],[-59.2,-16.3],[-60.2,-16.3],[-60.2,-15.1],[-60.6,-14.9],[-60.4,-13.6],[-60.9,-13.0],[-61.3,-11.9],[-61.6,-10.6],[-61.5,-9.6]];
+const MT_CIDADES = { 'Cuiabá':[-56.1,-15.6], 'Várzea Grande':[-56.13,-15.65], 'Rondonópolis':[-54.64,-16.47], 'Sinop':[-55.5,-11.86], 'Água Boa':[-52.16,-14.05], 'Cáceres':[-57.68,-16.07], 'Barra do Garças':[-52.26,-15.89], 'Lucas do Rio Verde':[-55.9,-13.05], 'Juína':[-58.74,-11.38], 'Tangará da Serra':[-57.5,-14.62], 'Pontes e Lacerda':[-59.33,-15.22], 'Peixoto de Azevedo':[-54.98,-10.22], 'Alta Floresta':[-56.09,-9.87], 'Sorriso':[-55.71,-12.55], 'Barra do Bugres':[-57.18,-15.07], 'Campo Novo do Parecis':[-57.89,-13.67], "Mirassol D'Oeste":[-58.1,-15.68], 'Araputanga':[-58.34,-15.47], 'Arenápolis':[-56.84,-14.45], 'Colíder':[-55.46,-10.81], 'Colniza':[-59.03,-9.46], 'Comodoro':[-59.79,-13.66], 'Diamantino':[-56.45,-14.41], 'Juara':[-57.52,-11.26], 'Nobres':[-56.33,-14.72], 'Nortelândia':[-56.8,-14.45], 'Porto dos Gaúchos':[-57.41,-11.53], 'Alto Araguaia':[-53.22,-17.31], 'Jaciara':[-54.97,-15.96], 'Nova Xavantina':[-52.35,-14.67], 'Paranatinga':[-54.05,-14.43], 'Porto Alegre do Norte':[-51.63,-10.88], 'Primavera do Leste':[-54.3,-15.56], 'Vila Rica':[-51.12,-10.01], 'Chapada dos Guimarães':[-55.75,-15.46], 'São Félix do Araguaia':[-50.67,-11.62], 'Palmeiras':[-56.1,-15.95] };
+// município de cada unidade: o campo Município, se preenchido; senão, deduzido do nome da unidade
+function cidadeDe(s) {
+  if (s.municipio && MT_CIDADES[s.municipio]) return s.municipio;
+  const nome = s.nome || '';
+  if (/Central do Estado|Ana Maria do Couto May|Segurança Máxima de Cuiabá/.test(nome)) return 'Cuiabá';
+  if (/Ahmenon/.test(nome)) return 'Várzea Grande';
+  return Object.keys(MT_CIDADES).sort((a, b) => b.length - a.length).find(c => nome.endsWith(' ' + c) || nome.includes(' ' + c + ' '));
+}
+function pontosMunicipios(unidades) {
+  const porCid = new Map();
+  unidades.filter(s => s.status !== 'Extinto' && (s.municipio || (/^(Diretoria|Subdiretoria|Gerência|Núcleo de (Saúde|Inteligência))/.test(s.nome) && /Regionalizada/.test(s.nivel || '')))).forEach(s => {
+    const c = cidadeDe(s); if (!c) return;
+    if (!porCid.has(c)) porCid.set(c, { c, se: 0, pe: 0, us: [], dir: [] });
+    const o = porCid.get(c); o.us.push(s);
+    if (s.tipo === 'Diretoria') { o.dir.push(s); if (/Socioeducativ|Semiliberdade/.test(s.nome)) o.se++; else o.pe++; }
+  });
+  return [...porCid.values()].filter(p => MT_CIDADES[p.c]);
+}
+function montarMapaMT(svg, dica, palco, unidades, op) {
+  op = op || {};
+  const k = 50, X = lon => (lon + 61.9) * k, Y = lat => (-lat - 7.05) * k, W = 12.0 * k, H = 11.3 * k;
+  svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H); svg.classList.add('mapa-mt');
+  const d = 'M' + MT_CONTORNO.map(([a, b]) => X(a).toFixed(1) + ' ' + Y(b).toFixed(1)).join('L') + 'Z';
+  const pts = pontosMunicipios(unidades).map(p => Object.assign(p, { x: X(MT_CIDADES[p.c][0]), y: Y(MT_CIDADES[p.c][1]) }));
+  const cap = { x: X(-56.1), y: Y(-15.6) };
+  svg.innerHTML = '<defs><linearGradient id="g-uf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#16385f"/><stop offset="1" stop-color="#0b1f38"/></linearGradient></defs>' +
+    '<path class="uf" d="' + d + '"/>' +
+    pts.map(p => '<line class="rede" x1="' + cap.x + '" y1="' + cap.y + '" x2="' + p.x.toFixed(1) + '" y2="' + p.y.toFixed(1) + '"/>').join('') +
+    '<path class="uf-borda" d="' + d + '"/>' +
+    pts.map((p, i) => { const r = 3.2 + Math.min(4.5, p.dir.length * 0.9); return '<g class="pt' + (p.pe || !p.se ? '' : ' se') + '" data-i="' + i + '" tabindex="0"><circle class="halo" cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) + '" r="' + r + '" style="animation-delay:' + (i * 0.17 % 2.6).toFixed(2) + 's"/><circle class="nucleo" cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) + '" r="' + r + '"/></g>'; }).join('') +
+    '<g class="capital"><text x="' + (cap.x + 12) + '" y="' + (cap.y - 10) + '">Cuiabá</text></g>';
+  const mostra = g => {
+    const p = pts[+g.dataset.i]; svg.querySelectorAll('.pt').forEach(x => x.classList.toggle('ativo', x === g));
+    const l = (p.dir.length ? p.dir : p.us).map(s => s.nome.replace(/^Diretoria d[aoe] /, ''));
+    dica.innerHTML = '<b>' + esc(p.c) + '</b><ul>' + l.slice(0, 8).map(n => '<li>' + esc(n) + '</li>').join('') + (l.length > 8 ? '<li>+ ' + (l.length - 8) + '</li>' : '') + '</ul>' + (op.clique ? '<div style="margin-top:6px;color:#93a9c4;font-size:11.5px">clique para ver as unidades</div>' : '');
+    const r = palco.getBoundingClientRect(), gr = g.getBoundingClientRect();
+    let x = gr.left - r.left + gr.width / 2 + 14, y = gr.top - r.top - 10;
+    dica.style.opacity = 1; const dw = dica.offsetWidth, dh = dica.offsetHeight;
+    if (x + dw > r.width) x = gr.left - r.left - dw - 14; if (y + dh > r.height) y = r.height - dh;
+    dica.style.left = Math.max(0, x) + 'px'; dica.style.top = Math.max(0, y) + 'px';
+  };
+  svg.querySelectorAll('.pt').forEach(g => {
+    g.onmouseenter = () => mostra(g); g.onfocus = () => mostra(g);
+    g.onclick = () => { mostra(g); if (op.clique) op.clique(pts[+g.dataset.i]); };
+    g.onmouseleave = () => { dica.style.opacity = 0; g.classList.remove('ativo'); };
+  });
+  return pts;
+}
+function desenharMapaLogin() {
+  const svg = $('#mapa-mt'); if (!svg || svg.dataset.desenhado) return; svg.dataset.desenhado = 1;
+  const unid = (SEED && SEED.setores) || [];
+  montarMapaMT(svg, $('#l-dica'), $('#l-palco'), unid);
+  // leve inclinação acompanhando o mouse
+  const lado = $('#l-mapa');
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    lado.onmousemove = e => { const r = lado.getBoundingClientRect(), dx = (e.clientX - r.left) / r.width - .5, dy = (e.clientY - r.top) / r.height - .5; svg.style.transform = 'perspective(900px) rotateY(' + (dx * 7).toFixed(2) + 'deg) rotateX(' + (-dy * 7).toFixed(2) + 'deg)'; };
+    lado.onmouseleave = () => svg.style.transform = '';
+  }
+  const nPris = unid.filter(s => s.tipo === 'Diretoria' && /Regional/.test(s.grupo || '')).length, nSe = unid.filter(s => s.tipo === 'Diretoria' && /Socioeducativ|Semiliberdade/.test(s.nome)).length;
+  const dg = ((SEED && SEED.dgas) || []).reduce((t, x) => t + num(x.quantidade), 0);
+  const nums = [[unid.length, 'unidades administrativas'], [nPris, 'unidades prisionais'], [nSe, 'unidades socioeducativas'], [dg, 'cargos e funções DGA']];
+  $('#l-numeros').innerHTML = nums.map(([v, t]) => '<div><b data-v="' + v + '">0</b><span>' + t + '</span></div>').join('');
+  const t0 = performance.now(), anima = t => { const f = Math.min(1, (t - t0) / 1200), e = 1 - Math.pow(1 - f, 3); $$('#l-numeros b').forEach(b => b.textContent = Math.round(+b.dataset.v * e)); if (f < 1) requestAnimationFrame(anima); };
+  requestAnimationFrame(anima);
 }
 
 /* ===================== partida ===================== */
