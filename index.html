@@ -437,12 +437,36 @@ details.cfg{margin-top:14px;font-size:13px;color:var(--mut)}details.cfg summary{
         <label class="chk"><input type="checkbox" id="l-lembrar"> Manter conectado neste aparelho (30 dias)</label>
         <div id="l-msg"></div>
         <button class="btn pri lg" type="submit" id="l-botao">Entrar</button>
+        <div style="text-align:right;margin-top:6px"><button class="btn link" type="button" id="l-esqueci-bt">Esqueci minha senha</button></div>
       </form>
       <button class="btn lg" style="margin-top:10px" id="l-demo" type="button">Ver demonstração (sem planilha)</button>
       <details class="cfg"><summary>Endereço do Apps Script</summary>
         <div class="campo" style="margin-top:8px"><label for="l-url">Endereço /exec do App da Web</label><input id="l-url" placeholder="https://script.google.com/macros/s/.../exec"></div>
         <button class="btn peq" type="button" id="l-testar">Testar conexão</button> <span id="l-teste" class="sub"></span>
       </details>
+    </div>
+    <div id="l-esqueci" class="oculto">
+      <h2>Esqueci minha senha</h2>
+      <div id="e-passo1">
+        <p class="sub" style="margin-top:-6px">Informe o seu usuário ou e-mail. Se houver e-mail cadastrado, você recebe um código de 6 dígitos para criar uma nova senha. Se não houver, o pedido vai para os administradores.</p>
+        <form id="f-esqueci">
+          <div class="campo"><label for="e-usuario">Usuário ou e-mail</label><input id="e-usuario" autocomplete="username" required></div>
+          <div id="e-msg1"></div>
+          <button class="btn pri lg" type="submit" id="e-enviar">Enviar código</button>
+          <div style="display:flex;justify-content:space-between;margin-top:6px"><button class="btn link" type="button" data-volta>Voltar para o login</button><button class="btn link" type="button" id="e-ja">Já tenho um código</button></div>
+        </form>
+      </div>
+      <div id="e-passo2" class="oculto">
+        <div id="e-msg2"></div>
+        <form id="f-codigo" autocomplete="off">
+          <div class="campo"><label for="e-codigo">Código recebido por e-mail</label><input id="e-codigo" inputmode="numeric" maxlength="7" placeholder="000000" style="font-size:22px;letter-spacing:8px;text-align:center;font-weight:700" required></div>
+          <div class="campo"><label for="e-nova">Nova senha (8+ caracteres, com letras e números)</label><input id="e-nova" type="password" autocomplete="new-password" required></div>
+          <div class="campo"><label for="e-conf">Repita a nova senha</label><input id="e-conf" type="password" autocomplete="new-password" required></div>
+          <div id="e-msg3"></div>
+          <button class="btn pri lg" type="submit" id="e-salvar">Criar nova senha e entrar</button>
+          <div style="display:flex;justify-content:space-between;margin-top:6px"><button class="btn link" type="button" data-volta>Voltar para o login</button><button class="btn link" type="button" id="e-reenviar">Reenviar código</button></div>
+        </form>
+      </div>
     </div>
     <div id="l-troca" class="oculto">
       <h2>Defina uma nova senha</h2>
@@ -585,7 +609,7 @@ function entrarDemo() {
 /* ===================== login ===================== */
 function telaLogin(msg, tipo) {
   $('#app').classList.add('oculto'); $('#login').classList.remove('oculto');
-  $('#l-entrar').classList.remove('oculto'); $('#l-troca').classList.add('oculto');
+  $('#l-entrar').classList.remove('oculto'); $('#l-troca').classList.add('oculto'); $('#l-esqueci').classList.add('oculto');
   $('#l-url').value = S.url || '';
   $('#l-msg').innerHTML = msg ? '<div class="msg ' + (tipo || 'erro') + '">' + esc(msg) + '</div>' : '';
   if (!S.url) $('details.cfg').open = true;
@@ -594,9 +618,57 @@ function telaLogin(msg, tipo) {
 }
 function mostrarTroca() {
   $('#app').classList.add('oculto'); $('#login').classList.remove('oculto');
-  $('#l-entrar').classList.add('oculto'); $('#l-troca').classList.remove('oculto'); $('#t-msg').innerHTML = ''; desenharMapaLogin();
+  $('#l-entrar').classList.add('oculto'); $('#l-esqueci').classList.add('oculto'); $('#l-troca').classList.remove('oculto'); $('#t-msg').innerHTML = ''; desenharMapaLogin();
   setTimeout(() => $('#t-atual').focus(), 50);
 }
+/* ---------- esqueci minha senha ---------- */
+const ESQ = { login: '', espera: null };
+function mostrarEsqueci(passo) {
+  $('#l-entrar').classList.add('oculto'); $('#l-troca').classList.add('oculto'); $('#l-esqueci').classList.remove('oculto');
+  $('#e-passo1').classList.toggle('oculto', passo === 2); $('#e-passo2').classList.toggle('oculto', passo !== 2);
+  if (passo !== 2) { $('#e-msg1').innerHTML = ''; $('#e-usuario').value = ESQ.login || $('#l-usuario').value.trim(); setTimeout(() => $('#e-usuario').focus(), 30); }
+  else { $('#e-msg3').innerHTML = ''; setTimeout(() => $('#e-codigo').focus(), 30); }
+}
+const msgEsq = (id, t, tipo) => $(id).innerHTML = t ? '<div class="msg ' + (tipo || 'erro') + '">' + esc(t) + '</div>' : '';
+function urlParaEsqueci(alvo) {
+  const url = $('#l-url').value.trim(); if (url) { S.url = url; LS.set('url', url); }
+  if (!S.url) { msgEsq(alvo, 'Informe antes o endereço do Apps Script (em "Endereço do Apps Script", na tela de entrada).'); return false; }
+  S.modo = 'planilha'; S.token = ''; return true;
+}
+function contarReenvio() {
+  clearInterval(ESQ.espera); let n = 60; const b = $('#e-reenviar'); b.disabled = true;
+  const t = () => { b.textContent = n > 0 ? 'Reenviar código (' + n + ' s)' : 'Reenviar código'; if (n-- <= 0) { clearInterval(ESQ.espera); b.disabled = false; } };
+  t(); ESQ.espera = setInterval(t, 1000);
+}
+async function pedirCodigo(alvo) {
+  if (!urlParaEsqueci(alvo)) return false;
+  const bt = $('#e-enviar'); bt.disabled = true;
+  try { const r = await api('forgot_request', { login: ESQ.login }); msgEsq('#e-msg2', r.message, 'info'); contarReenvio(); return true; }
+  catch (e) { msgEsq(alvo, e.message); return false; }
+  finally { bt.disabled = false; }
+}
+$('#l-esqueci-bt').onclick = () => mostrarEsqueci(1);
+$$('#l-esqueci [data-volta]').forEach(b => b.onclick = () => telaLogin());
+$('#e-ja').onclick = () => { ESQ.login = $('#e-usuario').value.trim(); if (!ESQ.login) return msgEsq('#e-msg1', 'Informe o seu usuário ou e-mail.'); msgEsq('#e-msg2', 'Digite o código que chegou no e-mail de ' + ESQ.login + '.', 'info'); mostrarEsqueci(2); };
+$('#f-esqueci').addEventListener('submit', async ev => {
+  ev.preventDefault(); ESQ.login = $('#e-usuario').value.trim(); if (!ESQ.login) return;
+  if (await pedirCodigo('#e-msg1')) mostrarEsqueci(2);
+});
+$('#e-reenviar').onclick = () => pedirCodigo('#e-msg3');
+$('#e-codigo').oninput = e => { e.target.value = e.target.value.replace(/\D/g, '').slice(0, 6); };
+$('#f-codigo').addEventListener('submit', async ev => {
+  ev.preventDefault();
+  if ($('#e-nova').value !== $('#e-conf').value) return msgEsq('#e-msg3', 'As duas senhas novas não são iguais.');
+  if (!urlParaEsqueci('#e-msg3')) return;
+  const bt = $('#e-salvar'); bt.disabled = true;
+  try {
+    const r = await api('forgot_reset', { login: ESQ.login, codigo: $('#e-codigo').value, novaSenha: $('#e-nova').value });
+    S.token = r.token; S.usuario = r.usuario; LS.set('token', r.token);
+    ['#e-codigo', '#e-nova', '#e-conf'].forEach(x => $(x).value = ''); clearInterval(ESQ.espera);
+    aviso('Senha criada. Bem-vindo(a) de volta!', 'ok'); iniciarApp();
+  } catch (e) { msgEsq('#e-msg3', e.message); }
+  finally { bt.disabled = false; }
+});
 $('#f-login').addEventListener('submit', async ev => {
   ev.preventDefault();
   const url = $('#l-url').value.trim(); if (url) { S.url = url; LS.set('url', url); }
@@ -649,7 +721,7 @@ async function iniciarApp() {
 }
 async function recarregar() {
   const r = await api('read');
-  S.dados = Object.assign(VAZIO(), r.dados); S.versao = r.versao; if (r.usuario) S.usuario = r.usuario;
+  S.dados = Object.assign(VAZIO(), r.dados); S.versao = r.versao; if (r.usuario) S.usuario = r.usuario; S.pedidosSenha = Number(r.pedidosSenha) || 0;
   S.ultimaSinc = new Date(); indexar(); atualizarSinc();
 }
 async function verificarVersao() {
@@ -752,7 +824,7 @@ function montarTopo() {
   let g = null, h = '<button type="button" class="lado-busca" id="bt-paleta" title="Busca rápida (Ctrl + K)">' + ic('magnifying-glass') + '<span>Buscar...</span><kbd>Ctrl K</kbd></button>';
   TELAS.filter(t => t.ve()).forEach(t => {
     if (t.grupo !== g) { g = t.grupo; if (g) h += '<h6>' + esc(g) + '</h6>'; }
-    h += '<a class="nav-b" href="#' + t.id + '" data-t="' + t.id + '" title="' + esc(t.nome) + '">' + ic(t.ico) + '<span>' + esc(t.nome) + '</span>' + (t.id === 'chefias' ? '<span class="qt oculto" id="qt-chefias"></span>' : '') + '</a>';
+    h += '<a class="nav-b" href="#' + t.id + '" data-t="' + t.id + '" title="' + esc(t.nome) + '">' + ic(t.ico) + '<span>' + esc(t.nome) + '</span>' + (t.id === 'chefias' ? '<span class="qt oculto" id="qt-chefias"></span>' : t.id === 'admin' ? '<span class="qt oculto" id="qt-admin"></span>' : '') + '</a>';
   });
   $('#menu').innerHTML = h;
   $('#bt-paleta').onclick = abrirPaleta;
@@ -768,6 +840,7 @@ function contarPendencias() {
   const b = $('#qt-chefias'); if (!b || !S.idx) return;
   const n = S.dados.chefias.filter(c => c.situacao === 'Vago').length;
   b.textContent = n; b.classList.toggle('oculto', !n); b.title = n + ' chefia(s) vaga(s)';
+  const a = $('#qt-admin'); if (a) { const p = S.pedidosSenha || 0; a.textContent = p; a.classList.toggle('oculto', !p); a.title = p + ' pedido(s) de nova senha'; }
 }
 $('#avatar').onclick = e => { e.stopPropagation(); $('#menu-u').classList.toggle('oculto'); };
 document.addEventListener('click', e => { if (!e.target.closest('#menu-u') && !e.target.closest('#avatar')) $('#menu-u').classList.add('oculto'); });
@@ -860,6 +933,7 @@ function telaInicio() {
   const areas = areasResumo().sort((a, b) => b.custo - a.custo);
   if (areas.length) L.push(['', '<b>' + esc(nomeArea(areas[0].s)) + '</b> concentra ' + Math.round(areas[0].custo * 100 / Math.max(1, custo)) + '% do custo mensal dos DGAs (' + fmtR(areas[0].custo) + ') e ' + areas[0].n + ' unidades.']);
   if (semDga) L.push(['', '<b>' + semDga + '</b> unidade(s) sem cargo nem função vinculados (núcleos de inteligência e similares).']);
+  if (P.admin() && S.pedidosSenha) L.unshift(['alerta', '<b>' + S.pedidosSenha + ' pessoa(s)</b> pediram uma nova senha em "Esqueci minha senha". <a href="#admin">Atender agora</a>']);
   const ult = d.historico[0];
   if (ult) L.push(['', 'Última alteração: ' + esc(ult.acao) + ' <span class="sub">(' + fmtData(ult.data) + ' · ' + esc(ult.usuario) + ')</span>']);
   const anel = (p, cor) => { const r = 34, cc = 2 * Math.PI * r; return '<svg width="88" height="88" viewBox="0 0 88 88"><circle cx="44" cy="44" r="' + r + '" fill="none" stroke="var(--sup3)" stroke-width="9"/><circle cx="44" cy="44" r="' + r + '" fill="none" stroke="' + cor + '" stroke-width="9" stroke-linecap="round" stroke-dasharray="' + (cc * p / 100).toFixed(1) + ' ' + cc.toFixed(1) + '" transform="rotate(-90 44 44)"/><text x="44" y="50" text-anchor="middle" font-size="19" font-weight="800" fill="var(--txt)">' + p + '%</text></svg>'; };
@@ -1493,9 +1567,10 @@ async function telaAdmin() {
 }
 function desenharUsuarios() {
   const l = ADM.usuarios.slice().sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'));
-  $('#a-usuarios').innerHTML = '<div class="tab-wrap" style="box-shadow:none"><table class="t"><thead><tr><th>Nome</th><th>Login</th><th>Perfil</th><th>Situação</th><th>Último acesso</th><th></th></tr></thead><tbody>' + l.map(u =>
+  const ped = ADM.usuarios.filter(u => u.pedidoSenha); S.pedidosSenha = ped.length; contarPendencias();
+  $('#a-usuarios').innerHTML = (ped.length ? '<div class="msg alerta" style="margin-top:0"><b>' + ped.length + ' pedido(s) de nova senha</b> feitos em "Esqueci minha senha" por quem não recebeu o código por e-mail. Clique em <b>Senha provisória</b> e entregue a senha à pessoa: ' + ped.map(u => esc(u.nome) + ' <span class="sub">(' + fmtData(u.pedidoSenha) + ')</span>').join(', ') + '</div>' : '') + '<div class="tab-wrap" style="box-shadow:none"><table class="t"><thead><tr><th>Nome</th><th>Login</th><th>Perfil</th><th>Situação</th><th>Último acesso</th><th></th></tr></thead><tbody>' + l.map(u =>
     '<tr><td>' + esc(u.nome) + '<div class="sub">' + esc(u.email || '') + '</div></td><td>' + esc(u.login) + '</td><td><span class="tag" style="background:' + ((u.acesso || {}).cor || '#64748b') + '22;color:' + ((u.acesso || {}).cor || '#334155') + '">' + esc(u.perfil) + '</span></td><td>' +
-    (u.ativo !== 'Sim' ? '<span class="tag">desativado</span>' : u.bloqueado ? '<span class="tag erro">bloqueado</span>' : u.trocarSenha === 'Sim' ? '<span class="tag alerta">aguardando 1º acesso</span>' : '<span class="tag ok">ativo</span>') + '</td><td class="sub">' + fmtData(u.ultimoAcesso) + '</td>' +
+    (u.ativo !== 'Sim' ? '<span class="tag">desativado</span>' : u.bloqueado ? '<span class="tag erro">bloqueado</span>' : u.trocarSenha === 'Sim' ? '<span class="tag alerta">aguardando 1º acesso</span>' : '<span class="tag ok">ativo</span>') + (u.pedidoSenha ? ' <span class="tag erro" title="Pedido em ' + esc(fmtData(u.pedidoSenha)) + '">pediu nova senha</span>' : '') + (u.email ? '' : ' <span class="tag" title="Sem e-mail, não recebe código de recuperação">sem e-mail</span>') + '</td><td class="sub">' + fmtData(u.ultimoAcesso) + '</td>' +
     '<td style="white-space:nowrap"><button class="btn peq" data-ed="' + u.id + '">Editar</button> <button class="btn peq" data-rs="' + u.id + '">Senha provisória</button> ' + (u.bloqueado ? '<button class="btn peq" data-ub="' + u.id + '">Desbloquear</button> ' : '') + '<button class="btn peq" data-lo="' + u.id + '" title="Desconecta todos os aparelhos">Desconectar</button> ' + (u.id !== S.usuario.id ? '<button class="btn peq perigo" data-rm="' + u.id + '">Excluir</button>' : '') + '</td></tr>').join('') + '</tbody></table></div>';
   const acha = id => ADM.usuarios.find(u => u.id === id);
   $$('#a-usuarios [data-ed]').forEach(b => b.onclick = () => modalUsuario(acha(b.dataset.ed)));
@@ -1514,7 +1589,7 @@ function mostrarSenha(u, senha) {
 }
 function modalUsuario(u) {
   const perfis = (ADM.perfis || []).map(p => [p.nome, p.nome + (p.sistema ? '' : ' (personalizado)')]);
-  modal(u ? 'Editar usuário' : 'Novo usuário', '<div class="form2">' + campo('u-nome', 'Nome', u ? u.nome : '', { larga: true }) + campo('u-login', 'Login', u ? u.login : '') + campo('u-email', 'E-mail (opcional)', u ? u.email : '') +
+  modal(u ? 'Editar usuário' : 'Novo usuário', '<div class="form2">' + campo('u-nome', 'Nome', u ? u.nome : '', { larga: true }) + campo('u-login', 'Login', u ? u.login : '') + campo('u-email', 'E-mail (para "Esqueci minha senha")', u ? u.email : '', { tipo: 'email' }) +
     campo('u-perfil', 'Perfil', u ? u.perfil : 'Leitor', { ops: perfis }) + campo('u-ativo', 'Situação', u ? u.ativo : 'Sim', { ops: [['Sim', 'Ativo'], ['Não', 'Desativado']] }) + '</div>' +
     '<div class="sub" id="u-desc"></div>' + (u ? '' : '<p class="sub">Uma senha provisória será gerada e mostrada uma única vez.</p>'),
     'Salvar', async () => {
