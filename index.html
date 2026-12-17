@@ -16,20 +16,20 @@
   --bg:#f3f5f9;--sup:#fff;--sup2:#f8fafc;--sup3:#f1f5f9;
   --linha:#e2e8f0;--linha2:#cbd5e1;
   --txt:#0f172a;--txt2:#334155;--mut:#64748b;--mut2:#94a3b8;
-  --marca:#2563eb;--marca2:#1d4ed8;--marca-bg:#eff6ff;--ouro:#c08a1e;
+  --marca:#0891b2;--marca2:#0e7490;--marca-bg:#ecfeff;--ouro:#06b6d4;
   --lado:#0b1222;--lado2:#111a2e;--lado-txt:#cbd5e1;
   --ok:#16a34a;--alerta:#d97706;--perigo:#dc2626;--info:#0891b2;
   --raio:12px;--raio-s:8px;
   --sombra:0 1px 2px rgba(15,23,42,.05),0 10px 28px -14px rgba(15,23,42,.28);
   --sombra-g:0 24px 60px -20px rgba(15,23,42,.45);
   /* nomes antigos usados por partes do sistema */
-  --azul:#0f2a4a;--azul2:#173c66;--fundo:var(--bg);--card:var(--sup);--borda:var(--linha);--texto:var(--txt);--suave:var(--mut);--erro:var(--perigo)
+  --azul:#0f2a4a;--azul2:#0f2533;--fundo:var(--bg);--card:var(--sup);--borda:var(--linha);--texto:var(--txt);--suave:var(--mut);--erro:var(--perigo)
 }
 html[data-tema="escuro"]{
   --bg:#0a1020;--sup:#131c2e;--sup2:#0f1727;--sup3:#1a2438;
   --linha:#25324a;--linha2:#33435f;
   --txt:#e2e8f0;--txt2:#cbd5e1;--mut:#94a3b8;--mut2:#64748b;
-  --marca:#3b82f6;--marca2:#60a5fa;--marca-bg:#13254a;
+  --marca:#22d3ee;--marca2:#67e8f9;--marca-bg:#083344;
   --lado:#060b17;--lado2:#0c1426;
   --sombra:0 1px 2px rgba(0,0,0,.3),0 10px 28px -14px rgba(0,0,0,.7);
   --azul:#93c5fd;--azul2:#93c5fd;color-scheme:dark
@@ -50,7 +50,7 @@ a{color:var(--marca)}
 .btn:active{transform:scale(.97)}
 .btn:disabled{opacity:.5;cursor:not-allowed}
 .btn.pri{background:var(--marca);border-color:var(--marca);color:#fff;box-shadow:0 6px 16px -8px var(--marca)}.btn.pri:hover{background:var(--marca2)}
-.btn.ouro{background:var(--ouro);border-color:var(--ouro);color:#fff}
+.btn.ouro{background:#0f172a;border-color:#0f172a;color:#fff}
 .btn.fan{border-color:transparent;background:none;color:var(--mut)}.btn.fan:hover{background:var(--sup3);color:var(--txt)}
 .btn.perigo{color:var(--perigo);border-color:color-mix(in srgb,var(--perigo) 30%,var(--linha))}.btn.perigo:hover{background:color-mix(in srgb,var(--perigo) 8%,var(--sup))}
 .btn.peq{height:30px;padding:0 10px;font-size:12px;border-radius:8px}
@@ -121,8 +121,8 @@ table.t select{min-width:96px}
 .lado-vaga{width:236px;flex:none;transition:width .22s cubic-bezier(.2,.8,.2,1)}
 .lado{position:fixed;left:0;top:0;bottom:0;width:236px;background:var(--lado);color:var(--lado-txt);display:flex;flex-direction:column;border-right:1px solid #1e293b;z-index:40;transition:width .22s cubic-bezier(.2,.8,.2,1),box-shadow .22s}
 .lado-logo{height:66px;display:flex;align-items:center;gap:11px;padding:0 16px;border-bottom:1px solid #1e293b;flex:none;overflow:hidden}
-.lado-logo .ic{width:36px;height:36px;border-radius:10px;flex:none;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#173c66,#0e7490)}
-.lado-logo b{font-size:19px;font-weight:900;color:#fff;letter-spacing:-.03em;white-space:nowrap}.lado-logo b span{color:#f3c56b}
+.lado-logo .ic{width:36px;height:36px;border-radius:10px;flex:none;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#0f2533,#155e75)}
+.lado-logo b{font-size:19px;font-weight:900;color:#fff;letter-spacing:-.03em;white-space:nowrap}.lado-logo b span{color:#22d3ee}
 .lado-logo small{display:block;font-size:10.5px;color:#64748b;font-weight:600;white-space:nowrap}
 .lado-tg{position:absolute;top:21px;right:-13px;width:26px;height:26px;border-radius:50%;background:var(--sup);color:var(--txt2);border:1px solid var(--linha2);box-shadow:var(--sombra);font-size:11px;display:flex;align-items:center;justify-content:center;z-index:2}
 .lado-tg:hover{color:var(--marca);border-color:var(--marca)}
@@ -179,10 +179,10 @@ body.lado-mini .menu-u{left:80px}
 
 /* ===================== INÍCIO ===================== */
 .ini-hero{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;margin-bottom:16px}
-.ini-boas{border-radius:16px;padding:24px 26px;color:#e6edf6;position:relative;overflow:hidden;background:radial-gradient(120% 120% at 0% 0%,#173c66 0%,#0b1f38 55%,#08162a 100%);box-shadow:var(--sombra)}
+.ini-boas{border-radius:16px;padding:24px 26px;color:#e6edf6;position:relative;overflow:hidden;background:radial-gradient(120% 120% at 0% 0%,#0f2533 0%,#0a1520 55%,#070d15 100%);box-shadow:var(--sombra)}
 .ini-boas::after{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(148,178,214,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(148,178,214,.06) 1px,transparent 1px);background-size:36px 36px;mask-image:linear-gradient(90deg,transparent,#000);pointer-events:none}
 .ini-boas>*{position:relative;z-index:1}
-.ini-boas .sd{color:#f3c56b;font-weight:700;font-size:13px}
+.ini-boas .sd{color:#67e8f9;font-weight:700;font-size:13px}
 .ini-boas h2{margin:4px 0 6px;font-size:26px;font-weight:800;letter-spacing:-.02em;color:#fff}
 .ini-boas p{margin:0;color:#a9bdd6;font-size:13.5px;max-width:560px}
 .ini-atalhos{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
@@ -204,7 +204,7 @@ body.lado-mini .menu-u{left:80px}
 .area b{display:block;font-size:13.5px;line-height:1.3}
 .area .nums{display:flex;gap:12px;margin-top:8px;font-size:12px;color:var(--mut)}
 .area .nums strong{color:var(--txt);font-size:15px;display:block}
-.mapa-cx{border-radius:14px;overflow:hidden;position:relative;background:radial-gradient(120% 90% at 30% 35%,#102a4a 0%,#0a1b31 55%,#060f1d 100%);min-height:300px}
+.mapa-cx{border-radius:14px;overflow:hidden;position:relative;background:radial-gradient(120% 90% at 30% 35%,#0f1b2b 0%,#0a121e 55%,#05090f 100%);min-height:300px}
 .mapa-cx{display:flex;align-items:center;justify-content:center;padding:18px}
 .mapa-cx svg{width:100%;max-width:440px;max-height:400px;height:auto;display:block;overflow:visible}
 
@@ -266,7 +266,7 @@ body.lado-mini .menu-u{left:80px}
 .no .pill.c{background:#e0e7ff;color:#3730a3}.no .pill.f{background:#dcfce7;color:#166534}
 html[data-tema="escuro"] .no .pill.c{background:#1e2a5a;color:#c7d2fe}html[data-tema="escuro"] .no .pill.f{background:#123524;color:#86efac}
 .no.raiz{width:250px;background:var(--cor-raiz,#0f2a4a);border-color:transparent}
-.no.raiz .tp{color:#bcd0ea}.no.raiz .nm{color:#fff;font-size:13.5px}.no.raiz .faixa{background:#f3c56b!important}
+.no.raiz .tp{color:#bcd0ea}.no.raiz .nm{color:#fff;font-size:13.5px}.no.raiz .faixa{background:#22d3ee!important}
 .no.achado{outline:3px solid var(--ouro);outline-offset:3px}
 .no.apagado{opacity:.22}
 .no.extinto .nm{text-decoration:line-through}
@@ -367,26 +367,26 @@ html[data-tema="escuro"] .no .pill.c{background:#1e2a5a;color:#c7d2fe}html[data-
 /* ===================== TELA DE ENTRADA ===================== */
 /* ---------- login ---------- */
 #login{min-height:100%;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);background:var(--sup)}
-.l-mapa{position:relative;overflow:hidden;color:#e6edf6;padding:32px 40px 28px;display:flex;flex-direction:column;gap:14px;background:radial-gradient(120% 90% at 30% 35%,#102a4a 0%,#0a1b31 55%,#060f1d 100%)}
+.l-mapa{position:relative;overflow:hidden;color:#e6edf6;padding:32px 40px 28px;display:flex;flex-direction:column;gap:14px;background:radial-gradient(120% 90% at 30% 35%,#0f1b2b 0%,#0a121e 55%,#05090f 100%)}
 .l-mapa::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(148,178,214,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(148,178,214,.06) 1px,transparent 1px);background-size:44px 44px;mask-image:radial-gradient(80% 70% at 45% 50%,#000 30%,transparent 100%);pointer-events:none}
 .l-logo{display:flex;align-items:center;gap:14px;position:relative;z-index:1}
 .l-logo b{font-size:22px;letter-spacing:.2px;color:#fff;display:block}
 .l-logo small{color:#93a9c4;font-size:13px}
 .l-palco{position:relative;flex:1;min-height:320px;display:flex;align-items:center;justify-content:center;z-index:1}
 #mapa-mt{width:100%;max-width:640px;height:auto;overflow:visible;transition:transform .25s ease-out}
-.mapa-mt .uf{fill:url(#g-uf);stroke:#3f6694;stroke-width:1.6;filter:drop-shadow(0 18px 40px rgba(0,0,0,.55))}
-.mapa-mt .uf-borda{fill:none;stroke:#c08a1e;stroke-width:1.2;stroke-dasharray:6 10;opacity:.55;animation:borda 40s linear infinite}
+.mapa-mt .uf{fill:url(#g-uf);stroke:#2a4d66;stroke-width:1.6;filter:drop-shadow(0 18px 40px rgba(0,0,0,.55))}
+.mapa-mt .uf-borda{fill:none;stroke:#22d3ee;stroke-width:1.2;stroke-dasharray:6 10;opacity:.55;animation:borda 40s linear infinite}
 @keyframes borda{to{stroke-dashoffset:-800}}
 .mapa-mt .rede{stroke:#5b86b8;stroke-width:.7;opacity:.22}
 .mapa-mt .pt{cursor:pointer}
-.mapa-mt .pt .nucleo{fill:#f3c56b;stroke:#0a1b31;stroke-width:1.2}
-.mapa-mt .pt .halo{fill:#f3c56b;opacity:.35;transform-box:fill-box;transform-origin:center;animation:pulso 2.6s ease-out infinite}
-.mapa-mt .pt.se .nucleo,.mapa-mt .pt.se .halo{fill:#7dd3fc}
+.mapa-mt .pt .nucleo{fill:#22d3ee;stroke:#0a121e;stroke-width:1.2}
+.mapa-mt .pt .halo{fill:#22d3ee;opacity:.35;transform-box:fill-box;transform-origin:center;animation:pulso 2.6s ease-out infinite}
+.mapa-mt .pt.se .nucleo,.mapa-mt .pt.se .halo{fill:#ffffff}
 .mapa-mt .pt:hover .nucleo,.mapa-mt .pt.ativo .nucleo{fill:#fff}
 .mapa-mt .capital text{fill:#cfe0f3;font-size:11px;font-weight:600}
 @keyframes pulso{0%{transform:scale(.6);opacity:.55}100%{transform:scale(2.6);opacity:0}}
 .l-dica{position:absolute;pointer-events:none;background:rgba(6,15,29,.92);border:1px solid #2c4a70;border-radius:10px;padding:10px 12px;font-size:12.5px;max-width:300px;box-shadow:0 10px 30px rgba(0,0,0,.4);opacity:0;transition:opacity .15s;z-index:3}
-.l-dica b{color:#f3c56b;font-size:13.5px;display:block;margin-bottom:4px}
+.l-dica b{color:#22d3ee;font-size:13.5px;display:block;margin-bottom:4px}
 .l-dica ul{margin:0;padding-left:16px;color:#d5e2f1}
 .l-numeros{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;position:relative;z-index:1}
 .l-numeros div{border:1px solid rgba(148,178,214,.18);background:rgba(255,255,255,.03);border-radius:12px;padding:10px 12px}
@@ -395,10 +395,10 @@ html[data-tema="escuro"] .no .pill.c{background:#1e2a5a;color:#c7d2fe}html[data-
 .l-leg{display:flex;gap:16px;font-size:12px;color:#93a9c4;position:relative;z-index:1;flex-wrap:wrap}
 .l-leg i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:0}
 .l-form{display:flex;align-items:center;justify-content:center;padding:40px 28px;background:var(--sup);position:relative}
-.l-form::after{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(#c08a1e,#0f2a4a)}
+.l-form::after{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(#22d3ee,#0e7490)}
 .cx-login{width:100%;max-width:400px}
 .l-gov{margin-bottom:26px}
-.l-gov span{display:block;font-size:13px;font-weight:700;color:#c08a1e;text-transform:uppercase;letter-spacing:.12em}
+.l-gov span{display:block;font-size:13px;font-weight:700;color:var(--marca2);text-transform:uppercase;letter-spacing:.12em}
 .l-gov h1{font-size:30px;line-height:1.12;margin:6px 0 8px;color:var(--azul)}
 .l-gov p{margin:0;color:var(--suave);font-size:14px}
 .cx-login .campo input{padding:12px 13px;font-size:15px;border-radius:10px}
@@ -418,8 +418,8 @@ details.cfg{margin-top:14px;font-size:13px;color:var(--mut)}details.cfg summary{
 #login .l-mapa{padding:40px 48px;justify-content:space-between;gap:0}
 #login #mapa-mt{position:absolute;left:50%;top:50%;width:min(88%,720px);max-width:none;height:auto;transform:translate(-50%,-50%);opacity:.55;pointer-events:none;z-index:0}
 #login #mapa-mt .rede,#login #mapa-mt .capital,#login #mapa-mt .uf-borda{display:none}
-#login #mapa-mt .uf{filter:none;stroke:#2d527d;stroke-width:1.2}
-#login #mapa-mt .pt .nucleo{r:2.6px;fill:#f3c56b;stroke:none}
+#login #mapa-mt .uf{filter:none;stroke:#1f3b52;stroke-width:1.2}
+#login #mapa-mt .pt .nucleo{r:2.6px;fill:#22d3ee;stroke:none}
 #login #mapa-mt .pt .halo{opacity:.25}
 #login .l-mapa::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,15,29,.55) 0%,rgba(6,15,29,0) 30%,rgba(6,15,29,0) 60%,rgba(6,15,29,.75) 100%);z-index:0;pointer-events:none}
 #login .l-logo{gap:12px}#login .l-logo b{font-size:20px}
@@ -432,6 +432,54 @@ details.cfg{margin-top:14px;font-size:13px;color:var(--mut)}details.cfg summary{
 .l-links #l-demo{color:var(--mut)}
 details.cfg{margin-top:26px;font-size:12px;color:var(--mut2)}
 @media (max-width:900px){#login .l-mapa{min-height:260px;padding:24px}#login #mapa-mt{width:90%;transform:translate(-50%,-50%)}.l-frase h2{font-size:26px}}
+
+/* ===================== MOVIMENTO E INTERAÇÃO ===================== */
+@keyframes aparece{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes cresce{from{transform:scaleX(0)}}
+@keyframes brilho{0%{background-position:-400px 0}100%{background-position:400px 0}}
+@keyframes anelc{from{stroke-dasharray:0 999}}
+@keyframes onda{from{transform:scale(0);opacity:.35}to{transform:scale(1);opacity:0}}
+@keyframes prog{0%{left:-35%;right:100%}60%{left:100%;right:-90%}100%{left:100%;right:-90%}}
+@keyframes surge{from{opacity:0;transform:translateY(-8px) scale(.96)}}
+.rolagem>*,.org-tela{animation:aparece .38s cubic-bezier(.2,.8,.2,1) both}
+.rolagem>*:nth-child(2){animation-delay:.05s}.rolagem>*:nth-child(3){animation-delay:.1s}.rolagem>*:nth-child(4){animation-delay:.15s}.rolagem>*:nth-child(5){animation-delay:.2s}.rolagem>*:nth-child(n+6){animation-delay:.25s}
+.kpis>.kpi,.areas>.area,.leitura>div,.grade>.card{animation:aparece .45s cubic-bezier(.2,.8,.2,1) both}
+.kpis>:nth-child(2),.areas>:nth-child(2),.leitura>:nth-child(2),.grade>:nth-child(2){animation-delay:.06s}
+.kpis>:nth-child(3),.areas>:nth-child(3),.leitura>:nth-child(3){animation-delay:.12s}
+.kpis>:nth-child(4),.areas>:nth-child(4),.leitura>:nth-child(4){animation-delay:.18s}
+.kpis>:nth-child(5),.areas>:nth-child(5),.leitura>:nth-child(5){animation-delay:.24s}
+.areas>:nth-child(n+6),.leitura>:nth-child(n+6){animation-delay:.3s}
+.kpi{transition:transform .2s,box-shadow .2s}
+.kpi:hover{transform:translateY(-3px);box-shadow:0 14px 30px -16px rgba(15,23,42,.45)}
+.kpi:hover>i{transform:scale(1.1) rotate(-6deg)}.kpi>i{transition:transform .25s}
+.kpi.clic{cursor:pointer}.kpi.on{outline:2px solid var(--cor);outline-offset:2px}
+.card{transition:box-shadow .2s,border-color .2s}.card:hover{box-shadow:0 1px 2px rgba(15,23,42,.05),0 18px 40px -20px rgba(15,23,42,.35)}
+.barras .enche{transform-origin:left;animation:cresce .9s cubic-bezier(.2,.8,.2,1) both}
+.barras .lin:nth-child(2) .enche{animation-delay:.05s}.barras .lin:nth-child(3) .enche{animation-delay:.1s}.barras .lin:nth-child(4) .enche{animation-delay:.15s}.barras .lin:nth-child(n+5) .enche{animation-delay:.2s}
+.barras .lin.clic{padding:6px 8px;margin:0 -8px;transition:background .15s}.barras .lin.clic:hover{background:var(--sup3)}
+.anel circle:last-of-type{animation:anelc 1.2s cubic-bezier(.2,.8,.2,1) both}
+table.t tbody tr{transition:background .12s}
+table.t tbody tr.clic:hover td:first-child{box-shadow:inset 3px 0 0 var(--marca)}
+mark{background:color-mix(in srgb,#22d3ee 35%,transparent);color:inherit;border-radius:3px;padding:0 1px}
+.btn,.nav-b,.ini-atalhos button,.seg button{position:relative;overflow:hidden}
+.onda{position:absolute;border-radius:50%;background:currentColor;pointer-events:none;animation:onda .6s ease-out forwards}
+.nav-b i{transition:transform .2s}.nav-b:hover i{transform:scale(1.15)}
+.nav-b.ativo::before{content:'';position:absolute;left:0;top:8px;bottom:8px;width:3px;border-radius:0 3px 3px 0;background:#22d3ee}
+.area{transition:border-color .15s,transform .2s,box-shadow .2s}.area:hover{transform:translateY(-3px)}
+.ini-boas::before{content:'';position:absolute;width:420px;height:420px;right:-120px;top:-160px;border-radius:50%;background:radial-gradient(circle,rgba(34,211,238,.18),transparent 65%);animation:flutua 9s ease-in-out infinite alternate;z-index:0}
+@keyframes flutua{to{transform:translate(-60px,50px) scale(1.15)}}
+.no.novo{animation:aparece .35s cubic-bezier(.2,.8,.2,1) both}
+.no.caminho{box-shadow:0 0 0 2px var(--marca),0 8px 22px -8px rgba(8,145,178,.5)}
+.org-dica{transition:opacity .12s,transform .12s;transform:translateY(4px)}.org-dica[style*="opacity: 1"]{transform:none}
+.gcorpo.entra{animation:aparece .28s ease-out both}
+.modal,.paleta,.menu-u:not(.oculto){animation:surge .2s cubic-bezier(.2,.8,.2,1) both}
+.veu{animation:aparece .2s ease-out both}
+.esq{border-radius:8px;background:linear-gradient(90deg,var(--sup3) 0px,var(--linha) 120px,var(--sup3) 240px);background-size:800px 100%;animation:brilho 1.3s linear infinite}
+#barra-prog{position:fixed;top:0;left:0;right:0;height:3px;z-index:90;pointer-events:none;opacity:0;transition:opacity .2s;overflow:hidden}
+#barra-prog.on{opacity:1}
+#barra-prog::after{content:'';position:absolute;top:0;bottom:0;background:linear-gradient(90deg,var(--marca),#22d3ee);border-radius:3px;animation:prog 1.3s cubic-bezier(.4,0,.2,1) infinite}
+html.trocando-tema *{transition:background-color .35s,color .35s,border-color .35s!important}
+.lado-pe .av{transition:transform .2s}.lado-pe .av:hover{transform:scale(1.08)}
 </style>
 </head>
 <body>
@@ -439,10 +487,10 @@ details.cfg{margin-top:26px;font-size:12px;color:var(--mut2)}
   <section class="l-mapa" id="l-mapa">
     <svg id="mapa-mt" aria-hidden="true"></svg>
     <div class="l-logo">
-      <svg width="44" height="44" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#173c66"/><path d="M32 12v40M20 52h24M14 22h36" stroke="#c08a1e" stroke-width="3.5" stroke-linecap="round"/><path d="M14 22l-7 14h14zM50 22l-7 14h14z" fill="none" stroke="#fff" stroke-width="2.6" stroke-linejoin="round"/><path d="M7 36a7 4 0 0 0 14 0M43 36a7 4 0 0 0 14 0" fill="#fff"/></svg>
+      <svg width="44" height="44" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#0f2533"/><path d="M32 12v40M20 52h24M14 22h36" stroke="#22d3ee" stroke-width="3.5" stroke-linecap="round"/><path d="M14 22l-7 14h14zM50 22l-7 14h14z" fill="none" stroke="#fff" stroke-width="2.6" stroke-linejoin="round"/><path d="M7 36a7 4 0 0 0 14 0M43 36a7 4 0 0 0 14 0" fill="#fff"/></svg>
       <b>GABOrg SEJUS</b>
     </div>
-    <div class="l-frase"><h2>Estrutura organizacional</h2><p>Unidades, cargos e chefias da Secretaria de Estado de Justiça em um só lugar.</p></div>
+    <div class="l-frase"><h2>Estrutura organizacional</h2></div>
   </section>
   <section class="l-form">
   <div class="cx-login">
@@ -505,7 +553,7 @@ details.cfg{margin-top:26px;font-size:12px;color:var(--mut2)}
 <div id="app" class="oculto">
   <div class="lado-vaga"></div>
   <aside class="lado">
-    <div class="lado-logo"><span class="ic"><svg width="22" height="22" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 10v42M20 54h24M12 22h40" stroke="#f3c56b" stroke-width="5" stroke-linecap="round"/><path d="M12 22l-7 14h14zM52 22l-7 14h14z" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round"/></svg></span><div><b>GAB<span>Org</span> SEJUS</b><small>Decreto nº 2.302/2026</small></div></div>
+    <div class="lado-logo"><span class="ic"><svg width="22" height="22" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 10v42M20 54h24M12 22h40" stroke="#22d3ee" stroke-width="5" stroke-linecap="round"/><path d="M12 22l-7 14h14zM52 22l-7 14h14z" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round"/></svg></span><div><b>GAB<span>Org</span> SEJUS</b><small>Decreto nº 2.302/2026</small></div></div>
     <button type="button" class="lado-tg" id="lado-tg" title="Fixar o menu aberto (tecla [ )"><i class="fa-solid fa-thumbtack"></i></button>
     <nav id="menu"></nav>
     <div class="lado-pe">
@@ -521,6 +569,7 @@ details.cfg{margin-top:26px;font-size:12px;color:var(--mut2)}
   </main>
   <div class="menu-u oculto" id="menu-u"></div>
 </div>
+<div id="barra-prog"></div>
 <div id="camada"></div>
 <div id="avisos"></div>
 
@@ -552,6 +601,17 @@ const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&a
 const norm = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 // busca por palavras: todas precisam aparecer, em qualquer ordem ("cadeia sorriso" acha "Diretoria da Cadeia Pública de Sorriso")
 const tem = (txt, t) => t.split(/\s+/).every(w => txt.includes(w));
+// realça (com <mark>) as palavras buscadas, ignorando acentos e maiúsculas
+function realce(txt, q) {
+  const o = String(txt == null ? '' : txt), ws = norm(q).trim().split(/\s+/).filter(w => w.length > 1);
+  if (!ws.length) return esc(o);
+  const base = Array.from(o).map(c => norm(c)).join(''), marcas = new Array(o.length).fill(false);
+  if (base.length !== o.length) return esc(o);
+  ws.forEach(w => { let k = base.indexOf(w); while (k >= 0) { for (let i = k; i < k + w.length; i++) marcas[i] = true; k = base.indexOf(w, k + 1); } });
+  let h = '', ab = false;
+  Array.from(o).forEach((c, i) => { if (marcas[i] && !ab) { h += '<mark>'; ab = true; } if (!marcas[i] && ab) { h += '</mark>'; ab = false; } h += esc(c); });
+  return h + (ab ? '</mark>' : '');
+}
 const novoId = p => p + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
 function num(v) {
   if (v == null || v === '') return 0;
@@ -629,6 +689,7 @@ function telaLogin(msg, tipo) {
   $('#l-entrar').classList.remove('oculto'); $('#l-troca').classList.add('oculto'); $('#l-esqueci').classList.add('oculto');
   $('#l-url').value = S.url || '';
   $('#l-msg').innerHTML = msg ? '<div class="msg ' + (tipo || 'erro') + '">' + esc(msg) + '</div>' : '';
+  $('details.cfg').classList.toggle('oculto', !!S.url && !new URLSearchParams(location.search).has('config'));
   if (!S.url) $('details.cfg').open = true;
   desenharMapaLogin();
   setTimeout(() => $('#l-usuario').focus(), 50);
@@ -735,14 +796,15 @@ function sair(msg) {
 async function iniciarApp() {
   $('#login').classList.add('oculto'); $('#app').classList.remove('oculto');
   $('#faixa-demo').classList.toggle('oculto', S.modo !== 'demo');
-  $('#tela').innerHTML = '<div class="carregando"><div class="giro"></div> Lendo a planilha...</div>';
+  $('#tela').innerHTML = '<div class="topo"><div><div class="esq" style="width:180px;height:20px"></div><div class="esq" style="width:320px;height:12px;margin-top:8px"></div></div></div><div class="rolagem"><div class="kpis">' + '<div class="kpi"><div class="esq" style="width:60%;height:12px"></div><div class="esq" style="width:45%;height:26px;margin-top:10px"></div></div>'.repeat(5) + '</div><div class="grade g2"><div class="card"><div class="esq" style="height:180px"></div></div><div class="card"><div class="esq" style="height:180px"></div></div></div><p class="sub" style="text-align:center;margin-top:18px">Lendo a planilha...</p></div>';
   try { await recarregar(); } catch (e) { if (tratarErroSessao(e)) return; $('#tela').innerHTML = '<div class="msg erro">' + esc(e.message) + '</div>'; return; }
   montarTopo(); irPara(location.hash.slice(1) || 'painel');
   clearInterval(S.timer);
   if (S.modo === 'planilha') S.timer = setInterval(verificarVersao, 20000);
 }
 async function recarregar() {
-  const r = await api('read');
+  progresso(true);
+  let r; try { r = await api('read'); } finally { progresso(false); }
   S.dados = Object.assign(VAZIO(), r.dados); S.versao = r.versao; if (r.usuario) S.usuario = r.usuario; S.pedidosSenha = Number(r.pedidosSenha) || 0;
   S.ultimaSinc = new Date(); indexar(); atualizarSinc();
 }
@@ -754,7 +816,7 @@ async function verificarVersao() {
     else { S.ultimaSinc = new Date(); S.erroSinc = false; atualizarSinc(); }
   } catch (e) { if (!tratarErroSessao(e)) { S.erroSinc = true; atualizarSinc(); } }
 }
-function atualizarSinc() { const el = $('#sinc'); if (!el) return; const [c, t] = S.modo === 'demo' ? ['demo', 'demonstração'] : S.pendentes ? ['env', 'gravando...'] : S.erroSinc ? ['erro', 'sem conexão'] : S.ultimaSinc ? ['ok', 'sincronizado ' + S.ultimaSinc.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })] : ['', '—']; el.className = 'sync ' + c; el.querySelector('span').textContent = t; }
+function atualizarSinc() { progresso(S.pendentes > 0); const el = $('#sinc'); if (!el) return; const [c, t] = S.modo === 'demo' ? ['demo', 'demonstração'] : S.pendentes ? ['env', 'gravando...'] : S.erroSinc ? ['erro', 'sem conexão'] : S.ultimaSinc ? ['ok', 'sincronizado ' + S.ultimaSinc.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })] : ['', '—']; el.className = 'sync ' + c; el.querySelector('span').textContent = t; }
 
 /* Grava um lote: aplica na hora na tela e manda para a planilha; se der erro, relê a planilha. */
 async function salvar(ops, historico) {
@@ -878,6 +940,7 @@ $('#menu-u').addEventListener('click', async e => {
 $('#bt-tema').onclick = () => alternarTema();
 $('#bt-sair').onclick = () => sair();
 function alternarTema() {
+  document.documentElement.classList.add('trocando-tema'); setTimeout(() => document.documentElement.classList.remove('trocando-tema'), 450);
   const esc_ = document.documentElement.dataset.tema === 'escuro';
   if (esc_) delete document.documentElement.dataset.tema; else document.documentElement.dataset.tema = 'escuro';
   LS.set('tema', esc_ ? 'claro' : 'escuro');
@@ -903,6 +966,7 @@ function renderTela(manter) {
   ({ inicio: telaInicio, organograma: telaOrganograma, unidades: telaUnidades, dga: telaDga, chefias: telaChefias, valores: telaValores, territorio: telaTerritorio, indicadores: telaPainel, historico: telaHistorico, admin: telaAdmin })[S.tela]();
   pr.scrollTop = manter ? y : 0;
   contarPendencias();
+  if (!manter) animarTela();
 }
 // cabeçalho fixo da página (ícone, título, descrição e ações); o conteúdo que vem depois fica na área de rolagem
 const ICO_TITULO = { 'Unidades administrativas': 'list-ul', 'Quadro de cargos em comissão e funções de confiança': 'table-cells', 'Chefias das unidades': 'user-tie', 'Valores DGA': 'sack-dollar', 'Histórico de alterações': 'clock-rotate-left', 'Administração': 'user-shield' };
@@ -964,14 +1028,14 @@ function telaInicio() {
     (P.exportar() ? '<button class="btn" id="i-xls">' + ic('file-excel') + 'Exportar</button>' : '') + '<button class="btn pri" id="i-org">' + ic('sitemap') + 'Abrir organograma</button>', 'house') +
     '<div class="ini-hero"><div class="ini-boas"><div class="sd">' + saudacao() + ', ' + esc(String(S.usuario.nome || '').split(' ')[0]) + '!</div><h2>Secretaria de Estado de Justiça</h2><p>Estrutura organizacional, cargos em comissão, funções de confiança e chefias da SEJUS, em um só lugar e sempre ligados à planilha.</p>' +
     '<div class="ini-atalhos"><button data-h="organograma">' + ic('sitemap') + 'Organograma</button><button data-h="unidades">' + ic('magnifying-glass') + 'Buscar unidade</button><button data-h="dga">' + ic('table-cells') + 'Quadro de DGAs</button><button data-h="chefias">' + ic('user-tie') + 'Chefias</button><button data-h="territorio">' + ic('map-location-dot') + 'Mapa de MT</button></div></div>' +
-    '<div class="card ini-conf"><h3>' + ic('scale-balanced') + 'Situação da estrutura</h3><div class="anel">' + anel(confPct, confPct === 100 ? 'var(--ok)' : 'var(--alerta)') + '<div><b>Conferência com o decreto</b><div class="sub">' + (c + f) + ' de ' + (ca + fa) + ' cargos e funções do Anexo II</div></div></div>' +
-    '<div class="anel" style="margin-top:12px">' + anel(pctTit, pctTit >= 80 ? 'var(--ok)' : pctTit >= 40 ? 'var(--alerta)' : 'var(--perigo)') + '<div><b>Chefias informadas</b><div class="sub">' + comTit + ' de ' + chefiaveis.length + ' unidades com DGA têm titular</div></div></div></div></div>' +
+    '<div class="card ini-conf"><h3>' + ic('scale-balanced') + 'Situação da estrutura</h3><div class="anel">' + anel(confPct, confPct === 100 ? 'var(--marca)' : 'var(--alerta)') + '<div><b>Conferência com o decreto</b><div class="sub">' + (c + f) + ' de ' + (ca + fa) + ' cargos e funções do Anexo II</div></div></div>' +
+    '<div class="anel" style="margin-top:12px">' + anel(pctTit, pctTit >= 80 ? 'var(--marca)' : pctTit >= 40 ? 'var(--alerta)' : 'var(--perigo)') + '<div><b>Chefias informadas</b><div class="sub">' + comTit + ' de ' + chefiaveis.length + ' unidades com DGA têm titular</div></div></div></div></div>' +
     '<div class="kpis">' +
-    kpi('Unidades ativas', fmtN(ativos.length), 'em ' + new Set(ativos.map(s => s.nivel)).size + ' níveis do decreto', 'building-columns', '#2563eb') +
-    kpi('Unidades prisionais', fmtN(prisionais), 'penitenciárias, CDPs e cadeias', 'building-shield', '#c2410c') +
-    kpi('Unidades socioeducativas', fmtN(socio), 'centros e casas de semiliberdade', 'people-roof', '#0891b2') +
-    kpi('Cargos e funções', fmtN(c + f), c + ' cargos · ' + f + ' funções', 'id-badge', '#7c3aed') +
-    kpi('Custo mensal DGA', fmtR(custo), fmtR(custo * 12) + ' por ano', 'sack-dollar', '#16a34a') +
+    kpi('Unidades ativas', fmtN(ativos.length), 'em ' + new Set(ativos.map(s => s.nivel)).size + ' níveis do decreto', 'building-columns', 'var(--marca)') +
+    kpi('Unidades prisionais', fmtN(prisionais), 'penitenciárias, CDPs e cadeias', 'building-shield', 'var(--marca)') +
+    kpi('Unidades socioeducativas', fmtN(socio), 'centros e casas de semiliberdade', 'people-roof', 'var(--marca)') +
+    kpi('Cargos e funções', fmtN(c + f), c + ' cargos · ' + f + ' funções', 'id-badge', 'var(--marca)') +
+    kpi('Custo mensal DGA', fmtR(custo), fmtR(custo * 12) + ' por ano', 'sack-dollar', 'var(--marca)') +
     '</div>' +
     '<div class="grade g2" style="margin-bottom:16px"><div class="card"><h3>' + ic('wand-magic-sparkles') + 'Leitura automática</h3><div class="leitura">' + L.map(([k, t]) => '<div class="' + k + '">' + t + '</div>').join('') + '</div></div>' +
     '<div class="card" style="padding:0;overflow:hidden"><div class="mapa-cx" id="i-mapa"><svg id="i-svg"></svg><div class="l-dica" id="i-dica"></div></div></div></div>' +
@@ -1010,6 +1074,33 @@ function telaTerritorio() {
 }
 function unidadesDoMunicipio(p) { location.hash = 'territorio'; setTimeout(() => { const q = $('#t-q'); if (q) { q.value = p.c; q.dispatchEvent(new Event('input')); } }, 60); }
 
+
+/* ===================== ANIMAÇÕES ===================== */
+const SEM_MOV = matchMedia('(prefers-reduced-motion: reduce)').matches;
+// números dos cartões contam a partir de zero (inteiros, "R$" e "x / y")
+function animarNumeros(raiz) {
+  if (SEM_MOV) return;
+  $$('.kpi b, .area .nums strong, .gnums b', raiz).forEach(el => {
+    const txt = el.textContent.trim(); if (el.dataset.animado) return;
+    const m = txt.match(/^(R\$\s?)?([\d.]+)(,\d{2})?(\s*\/\s*[\d.]+)?$/); if (!m) return;
+    const alvo = num((m[2] || '') + (m[3] || '')), moeda = !!m[1], resto = m[4] || ''; if (!alvo) return;
+    el.dataset.animado = 1; const t0 = performance.now(), dur = 900;
+    const passo = t => { const f = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - f, 3), v = alvo * e;
+      el.textContent = (moeda ? fmtR(v) : fmtN(Math.round(v))) + resto; if (f < 1) requestAnimationFrame(passo); else el.textContent = txt; };
+    requestAnimationFrame(passo);
+  });
+}
+function animarTela() { animarNumeros($('#tela')); }
+// efeito de onda nos botões
+document.addEventListener('pointerdown', e => {
+  const b = e.target.closest('.btn, .nav-b, .ini-atalhos button, .seg button'); if (!b || SEM_MOV) return;
+  const r = b.getBoundingClientRect(), o = document.createElement('span'), d = Math.max(r.width, r.height) * 2;
+  o.className = 'onda'; o.style.cssText = 'width:' + d + 'px;height:' + d + 'px;left:' + (e.clientX - r.left - d / 2) + 'px;top:' + (e.clientY - r.top - d / 2) + 'px';
+  b.appendChild(o); setTimeout(() => o.remove(), 600);
+});
+// barra de progresso no topo enquanto grava ou lê a planilha
+function progresso(on) { const b = $('#barra-prog'); if (b) b.classList.toggle('on', !!on); }
+
 /* ===================== PAINEL ===================== */
 function telaPainel() {
   const d = S.dados, ativos = d.setores.filter(s => s.status !== 'Extinto');
@@ -1028,19 +1119,20 @@ function telaPainel() {
   const decreto = (d.parametros.find(p => p.id === 'decreto') || {}).valor || 'Decreto nº 2.302/2026';
   $('#tela').innerHTML = cabecalho('Indicadores', esc(decreto), '', 'chart-simple') +
     '<div class="kpis">' +
-    kpi('Unidades ativas', fmtN(ativos.length), (d.setores.length - ativos.length) ? (d.setores.length - ativos.length) + ' extinta(s)' : 'em ' + porNivel.length + ' níveis') +
-    kpi('Cargos em comissão', fmtN(c), 'DGA · natureza cargo') +
-    kpi('Funções de confiança', fmtN(f), 'DGA · natureza função') +
-    kpi('Custo mensal dos DGAs', fmtR(custo), fmtR(custo * 12) + ' por ano') +
+    kpi('Unidades ativas', fmtN(ativos.length), (d.setores.length - ativos.length) ? (d.setores.length - ativos.length) + ' extinta(s)' : 'em ' + porNivel.length + ' níveis', 'building-columns', 'var(--marca)') +
+    kpi('Cargos em comissão', fmtN(c), 'DGA · natureza cargo', 'user-tie', 'var(--marca)') +
+    kpi('Funções de confiança', fmtN(f), 'DGA · natureza função', 'id-badge', 'var(--marca)') +
+    kpi('Custo mensal dos DGAs', fmtR(custo), fmtR(custo * 12) + ' por ano', 'sack-dollar', 'var(--marca)') +
     kpi('Chefias informadas', comTit + ' / ' + ativos.length, ativos.length ? Math.round(comTit * 100 / ativos.length) + '% das unidades' : '') +
     '</div>' + (conf ? '<p style="margin:-4px 0 14px">' + conf + ' <a href="#dga" class="sub">ver conferência</a></p>' : '') +
     '<div class="grade g2">' +
-    '<div class="card"><h3>Custo mensal dos DGAs por área</h3><div class="barras">' + la.map(o => '<div class="lin"><span class="rot" title="' + esc(o.s.nome) + '">' + esc(o.s.nome.replace('Gabinete do Secretário Adjunto', 'GSA').replace('Gabinete do Secretário de Estado de Justiça', 'Gabinete do Secretário (direto)')) + '</span><div class="trilho"><div class="enche" style="width:' + (o.custo * 100 / maxA).toFixed(1) + '%"></div></div><span class="val">' + fmtR(o.custo) + '<br><span class="sub">' + o.n + ' un. · ' + o.c + ' C · ' + o.f + ' F</span></span></div>').join('') + '</div></div>' +
-    '<div class="card"><h3>Unidades por nível do decreto</h3><div class="barras">' + porNivel.map(x => '<div class="lin"><span class="rot">' + esc(x.n) + '</span><div class="trilho"><div class="enche" style="background:' + (COR_NIVEL[x.n] || '#334155') + ';width:' + (x.q * 100 / maxN).toFixed(1) + '%"></div></div><span class="val">' + x.q + '</span></div>').join('') + '</div>' +
-    '<h3 style="margin-top:16px">Unidades por tipo</h3><div class="barras">' + lt.map(([t, q]) => '<div class="lin"><span class="rot">' + esc(t) + '</span><div class="trilho"><div class="enche" style="background:#64748b;width:' + (q * 100 / maxT).toFixed(1) + '%"></div></div><span class="val">' + q + '</span></div>').join('') + '</div></div>' +
+    '<div class="card"><h3>Custo mensal dos DGAs por área</h3><div class="barras">' + la.map(o => '<div class="lin clic" data-f="area" data-v="' + esc(o.s.id) + '" title="Ver as unidades desta área"><span class="rot" title="' + esc(o.s.nome) + '">' + esc(o.s.nome.replace('Gabinete do Secretário Adjunto', 'GSA').replace('Gabinete do Secretário de Estado de Justiça', 'Gabinete do Secretário (direto)')) + '</span><div class="trilho"><div class="enche" style="width:' + (o.custo * 100 / maxA).toFixed(1) + '%"></div></div><span class="val">' + fmtR(o.custo) + '<br><span class="sub">' + o.n + ' un. · ' + o.c + ' C · ' + o.f + ' F</span></span></div>').join('') + '</div></div>' +
+    '<div class="card"><h3>Unidades por nível do decreto</h3><div class="barras">' + porNivel.map(x => '<div class="lin clic" data-f="nivel" data-v="' + esc(x.n) + '" title="Ver as unidades deste nível"><span class="rot">' + esc(x.n) + '</span><div class="trilho"><div class="enche" style="background:' + (COR_NIVEL[x.n] || '#334155') + ';width:' + (x.q * 100 / maxN).toFixed(1) + '%"></div></div><span class="val">' + x.q + '</span></div>').join('') + '</div>' +
+    '<h3 style="margin-top:16px">Unidades por tipo</h3><div class="barras">' + lt.map(([t, q]) => '<div class="lin clic" data-f="tipo" data-v="' + esc(t) + '" title="Ver as unidades deste tipo"><span class="rot">' + esc(t) + '</span><div class="trilho"><div class="enche" style="background:#64748b;width:' + (q * 100 / maxT).toFixed(1) + '%"></div></div><span class="val">' + q + '</span></div>').join('') + '</div></div>' +
     '<div class="card"><h3>Últimas alterações</h3>' + listaHistorico(d.historico.slice(0, 8)) + (ve('historico') ? '<a href="#historico" class="sub">ver todo o histórico</a>' : '') + '</div>' +
     '</div>';
   $$('#tela [data-un]').forEach(a => a.onclick = e => { e.preventDefault(); abrirUnidade(a.dataset.un); });
+  $$('#tela .lin.clic').forEach(l => l.onclick = () => { Object.assign(FU, { busca: '', nivel: '', tipo: '', grupo: '', status: '', area: '' }); FU[l.dataset.f] = l.dataset.v; location.hash = 'unidades'; });
 }
 const kpi = (t, v, s, i, cor) => '<div class="kpi"' + (cor ? ' style="--cor:' + cor + '"' : '') + '>' + (i ? ic(i) : '') + '<small>' + t + '</small><b>' + v + '</b><span>' + (s || '') + '</span></div>';
 function listaHistorico(l) {
@@ -1088,7 +1180,7 @@ function telaOrganograma() {
   ORG.centrado = false; desenharOrg();
   $('#o-raiz').onchange = e => { ORG.raiz = e.target.value; ORG.abertos.add(ORG.raiz); ORG.filtro = null; ORG.centrado = false; desenharOrg(); };
   $('#o-cor').onchange = e => { ORG.cor = e.target.value; ORG.filtro = null; desenharOrg(); };
-  $('#o-um').onclick = () => { const vis = []; const v = id => { if (ORG.abertos.has(id)) (S.idx.filhos.get(id) || []).forEach(f => v(f.id)); else vis.push(id); }; v(ORG.raiz); vis.forEach(id => ORG.abertos.add(id)); desenharOrg(); };
+  $('#o-um').onclick = () => { const vis = []; const v = id => { if (ORG.abertos.has(id)) (S.idx.filhos.get(id) || []).forEach(f => v(f.id)); else vis.push(id); }; v(ORG.raiz); vis.forEach(id => ORG.abertos.add(id)); ORG.recem = new Set(vis); desenharOrg(); };
   $('#o-tudo').onclick = () => { ORG.abertos = new Set([ORG.raiz, ...descendentes(ORG.raiz)]); desenharOrg(); };
   $('#o-fecha').onclick = () => { ORG.abertos = new Set([ORG.raiz]); ORG.centrado = false; desenharOrg(); };
   $('#o-dga').onclick = () => { ORG.dgas = !ORG.dgas; marca(); desenharOrg(); };
@@ -1137,15 +1229,16 @@ function localizarOrg(idOuTexto) {
 }
 function desenharOrg(destaque) {
   const r = S.idx.porId.get(ORG.raiz); if (!r) return;
-  $('#org').innerHTML = '<ul>' + noOrg(r, true, destaque) + '</ul>';
+  $('#org').innerHTML = '<ul>' + noOrg(r, true, destaque) + '</ul>'; ORG.recem = null;
   zoomOrg(ORG.zoom); legendaOrg();
   const dica = $('#o-dica'), tela = $('#o-tela');
   $$('#org .no').forEach(el => {
     el.addEventListener('click', e => {
-      if (e.target.closest('.abre')) { const id = el.dataset.id; ORG.abertos.has(id) ? ORG.abertos.delete(id) : ORG.abertos.add(id); desenharOrg(); return; }
+      if (e.target.closest('.abre')) { const id = el.dataset.id; if (ORG.abertos.has(id)) ORG.abertos.delete(id); else { ORG.abertos.add(id); ORG.recem = new Set([id]); } desenharOrg(); return; }
       abrirUnidade(el.dataset.id);
     });
     el.addEventListener('mouseenter', () => {
+      caminho(el.dataset.id).slice(0, -1).forEach(x => { const n = $('#org .no[data-id="' + x.id + '"]'); if (n) n.classList.add('caminho'); });
       const s = S.idx.porId.get(el.dataset.id), r = resumoUnidade(s.id), ra = resumoArvore(s.id), ch = S.idx.chefiaPor.get(s.id) || {}, fs = (S.idx.filhos.get(s.id) || []).length;
       dica.innerHTML = '<div class="tp" style="color:' + corDe(s) + '">' + esc(s.tipo) + (s.sigla ? ' · ' + esc(s.sigla) : '') + (s.item ? ' · item ' + esc(s.item) : '') + '</div><b>' + esc(s.nome) + '</b>' +
         '<div class="ln">' + ic('user-tie') + ' ' + (ch.titular ? esc(ch.titular) + (ch.situacao && ch.situacao !== 'Titular' ? ' (' + esc(ch.situacao.toLowerCase()) + ')' : '') : '<span class="sub">titular não informado</span>') + '</div>' +
@@ -1159,7 +1252,7 @@ function desenharOrg(destaque) {
       if (y + dica.offsetHeight > tr.height - 10) y = tr.height - dica.offsetHeight - 10;
       dica.style.left = Math.max(10, x) + 'px'; dica.style.top = Math.max(70, y) + 'px';
     });
-    el.addEventListener('mouseleave', () => dica.style.opacity = 0);
+    el.addEventListener('mouseleave', () => { dica.style.opacity = 0; $$('#org .no.caminho').forEach(n => n.classList.remove('caminho')); });
   });
   if (destaque) { const el = $('#org .no.achado'); if (el) el.scrollIntoView({ block: 'center', inline: 'center', behavior: 'smooth' }); }
   else if (!ORG.centrado) { centralizar(); ORG.centrado = true; }
@@ -1176,8 +1269,8 @@ function legendaOrg() {
 }
 function caixaNo(s, raiz, destaque) {
   const fs = S.idx.filhos.get(s.id) || [], ab = ORG.abertos.has(s.id), r = resumoUnidade(s.id), ch = S.idx.chefiaPor.get(s.id);
-  const cor = corDe(s), apaga = ORG.filtro && chaveCor(s) !== ORG.filtro;
-  return '<div class="no' + (raiz ? ' raiz' : '') + (s.id === destaque ? ' achado' : '') + (s.status === 'Extinto' ? ' extinto' : '') + (apaga ? ' apagado' : '') + '" data-id="' + esc(s.id) + '"' + (raiz ? ' style="--cor-raiz:' + cor + '"' : '') + '>' +
+  const cor = corDe(s), apaga = ORG.filtro && chaveCor(s) !== ORG.filtro, novo = ORG.recem && ORG.recem.has(s.paiId);
+  return '<div class="no' + (raiz ? ' raiz' : '') + (s.id === destaque ? ' achado' : '') + (s.status === 'Extinto' ? ' extinto' : '') + (apaga ? ' apagado' : '') + (novo ? ' novo' : '') + '" data-id="' + esc(s.id) + '"' + (raiz ? ' style="--cor-raiz:' + cor + '"' : '') + '>' +
     '<div class="faixa" style="background:' + cor + '"></div><div class="corpo">' +
     '<div class="tp">' + esc(s.tipo || '') + (s.sigla ? ' · ' + esc(s.sigla) : '') + '</div>' +
     '<div class="nm">' + esc(s.nome) + '</div>' +
@@ -1238,9 +1331,9 @@ function listaUnidades() {
   const linhas = l.map(([s, d]) => {
     const r = resumoUnidade(s.id), sup = S.idx.porId.get(s.paiId), ch = S.idx.chefiaPor.get(s.id) || {};
     tc += r.c; tf += r.f; tv += r.custo;
-    return '<tr class="clic" data-id="' + esc(s.id) + '"><td class="sub">' + esc(s.item) + '</td><td style="padding-left:' + (10 + (filtro ? 0 : d * 14)) + 'px"><b style="font-weight:' + (d < 2 ? 600 : 400) + '">' + esc(s.nome) + '</b>' + (s.sigla ? ' <span class="tag azul">' + esc(s.sigla) + '</span>' : '') + (s.status && s.status !== 'Ativo' ? ' <span class="tag alerta">' + esc(s.status) + '</span>' : '') + (filtro && sup ? '<div class="sub">↳ ' + esc(sup.nome) + '</div>' : '') + '</td>' +
+    return '<tr class="clic" data-id="' + esc(s.id) + '"><td class="sub">' + esc(s.item) + '</td><td style="padding-left:' + (10 + (filtro ? 0 : d * 14)) + 'px"><b style="font-weight:' + (d < 2 ? 600 : 400) + '">' + realce(s.nome, FU.busca) + '</b>' + (s.sigla ? ' <span class="tag azul">' + esc(s.sigla) + '</span>' : '') + (s.status && s.status !== 'Ativo' ? ' <span class="tag alerta">' + esc(s.status) + '</span>' : '') + (filtro && sup ? '<div class="sub">↳ ' + esc(sup.nome) + '</div>' : '') + '</td>' +
       '<td>' + esc(s.tipo) + '</td><td><span class="tag" style="background:' + (COR_NIVEL[s.nivel] || '#64748b') + '1a;color:' + (COR_NIVEL[s.nivel] || '#334155') + '">' + esc(s.nivel || '—') + '</span></td>' +
-      '<td>' + esc(ch.titular || '') + '</td><td class="n">' + (r.c || '') + '</td><td class="n">' + (r.f || '') + '</td><td class="n">' + (r.custo ? fmtR(r.custo) : '') + '</td></tr>';
+      '<td>' + realce(ch.titular || '', FU.busca) + '</td><td class="n">' + (r.c || '') + '</td><td class="n">' + (r.f || '') + '</td><td class="n">' + (r.custo ? fmtR(r.custo) : '') + '</td></tr>';
   });
   $('#u-lista').innerHTML = l.length ? '<div class="tab-wrap"><table class="t"><thead><tr><th>Item</th><th>Unidade</th><th>Tipo</th><th>Nível</th><th>Titular</th><th class="n">Cargos</th><th class="n">Funções</th><th class="n">Custo mensal</th></tr></thead><tbody>' + linhas.join('') +
     '<tr class="total"><td></td><td>' + l.length + ' unidade(s)</td><td></td><td></td><td></td><td class="n">' + tc + '</td><td class="n">' + tf + '</td><td class="n">' + fmtR(tv) + '</td></tr></tbody></table></div>' : '<div class="vazio card">Nenhuma unidade com esses filtros.</div>';
@@ -1271,6 +1364,7 @@ function abrirUnidade(id, aba) {
 function fecharCamada() { $('#camada').innerHTML = ''; }
 document.addEventListener('keydown', e => { if (e.key !== 'Escape' || !$('#camada').innerHTML) return; const m = $$('#camada .veu.m'), ult = m[m.length - 1]; if (ult && ult.parentNode !== $('#camada')) ult.parentNode.remove(); else fecharCamada(); });
 function desenharGaveta() {
+  if (!GAV || !$('#g-cab')) return; // a gaveta pode ter sido fechada enquanto gravava
   const s = S.idx.porId.get(GAV.id); if (!s) { fecharCamada(); return; }
   const cam = caminho(s.id), r = resumoUnidade(s.id), ra = resumoArvore(s.id), fs = S.idx.filhos.get(s.id) || [];
   const vincs = S.dados.vinculos.filter(v => v.origemId === s.id || v.destinoId === s.id);
@@ -1288,6 +1382,7 @@ function desenharGaveta() {
   $$('#g-cab [data-aba]').forEach(b => b.onclick = () => { GAV.aba = b.dataset.aba; desenharGaveta(); });
   $$('#g-cab [data-un]').forEach(a => a.onclick = e => { e.preventDefault(); abrirUnidade(a.dataset.un, GAV.aba); });
   ({ dados: gavDados, dgas: gavDgas, chefia: gavChefia, subs: gavSubs, vinculos: gavVinculos, hist: gavHist })[GAV.aba](s);
+  const gc = $('#g-corpo'); gc.classList.remove('entra'); void gc.offsetWidth; gc.classList.add('entra');
 }
 function campo(id, rot, v, o = {}) {
   const dis = o.ro ? ' disabled' : '';
@@ -1506,8 +1601,9 @@ function telaChefias() {
   const cont = { Titular: 0, Interino: 0, Vago: 0, 'Em nomeação': 0, sem: 0 };
   ativos.forEach(s => { const c = S.idx.chefiaPor.get(s.id); if (c && c.situacao && cont[c.situacao] != null) cont[c.situacao]++; else if (c && c.titular) cont.Titular++; else cont.sem++; });
   $('#tela').innerHTML = cabecalho('Chefias das unidades', 'Titular, substituto e atos de nomeação de cada unidade (aba Chefias da planilha)') +
-    '<div class="kpis">' + kpi('Com titular', cont.Titular) + kpi('Interinos', cont.Interino) + kpi('Vagas', cont.Vago) + kpi('Em nomeação', cont['Em nomeação']) + kpi('Sem informação', cont.sem) + '</div>' +
+    '<div class="kpis">' + [['Com titular', cont.Titular, 'Titular', 'circle-check', '#16a34a'], ['Interinos', cont.Interino, 'Interino', 'user-clock', '#2563eb'], ['Vagas', cont.Vago, 'Vago', 'user-slash', '#dc2626'], ['Em nomeação', cont['Em nomeação'], 'Em nomeação', 'file-signature', '#d97706'], ['Sem informação', cont.sem, '__sem', 'circle-question', '#94a3b8']].map(([t, v, f, i, c]) => kpi(t, v, FC.sit === f ? 'filtrando · clique para limpar' : 'clique para filtrar', i, c).replace('<div class="kpi"', '<div class="kpi clic' + (FC.sit === f ? ' on' : '') + '" data-sit="' + f + '"')).join('') + '</div>' +
     '<div class="filtros"><input type="search" id="c-busca" placeholder="Buscar unidade ou pessoa..." value="' + esc(FC.busca) + '">' + sel('c-sit', 'Todas as situações', SIT_CHEFIA.map(x => [x, x]).concat([['__sem', 'Sem informação']]), FC.sit) + sel('c-tipo', 'Todos os tipos', TIPOS.map(x => [x, x]), FC.tipo) + '</div><div id="c-lista"></div>';
+  $$('#tela .kpi[data-sit]').forEach(k => k.onclick = () => { FC.sit = FC.sit === k.dataset.sit ? '' : k.dataset.sit; telaChefias(); });
   $('#c-busca').oninput = e => { FC.busca = e.target.value; listaChefias(); };
   $('#c-sit').onchange = e => { FC.sit = e.target.value; listaChefias(); };
   $('#c-tipo').onchange = e => { FC.tipo = e.target.value; listaChefias(); };
@@ -1591,9 +1687,9 @@ async function telaAdmin() {
   try {
     const [u, p] = await Promise.all([api('users_list'), api('profiles_list')]);
     ADM.usuarios = u.usuarios; ADM.perfis = p.perfis; ADM.email = u.email || null; desenharUsuarios(); desenharPerfis(); carregarAcessos(); desenharEmail();
-  } catch (e) { if (!tratarErroSessao(e)) $('#a-usuarios').innerHTML = '<div class="msg erro">' + esc(e.message) + '</div>'; }
+  } catch (e) { if (!tratarErroSessao(e) && $('#a-usuarios')) $('#a-usuarios').innerHTML = '<div class="msg erro">' + esc(e.message) + '</div>'; }
 }
-function desenharUsuarios() {
+function desenharUsuarios() { if (!$('#a-usuarios')) return;
   const l = ADM.usuarios.slice().sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'));
   const ped = ADM.usuarios.filter(u => u.pedidoSenha); S.pedidosSenha = ped.length; contarPendencias();
   const em = ADM.email, falha = em && (!em.autorizado || (em.em && !em.ok));
@@ -1644,7 +1740,7 @@ function modalUsuario(u) {
   if (!u) $('#u-nome').oninput = () => { if (!$('#u-login').dataset.mexeu) $('#u-login').value = norm($('#u-nome').value).trim().split(/\s+/).filter(Boolean).slice(0, 1).concat(norm($('#u-nome').value).trim().split(/\s+/).slice(-1)).filter((x, i, a) => a.indexOf(x) === i).join('.').replace(/[^a-z0-9.]/g, ''); };
   $('#u-login').oninput = e => e.target.dataset.mexeu = 1;
 }
-function desenharPerfis() {
+function desenharPerfis() { if (!$('#a-perfis')) return;
   $('#a-perfis').innerHTML = '<ul class="lista-hist">' + ADM.perfis.map(p => '<li><span class="tag" style="background:' + p.cor + '22;color:' + p.cor + '">' + esc(p.nome) + '</span> ' + (p.sistema ? '<span class="sub">do sistema</span>' : '<button class="btn peq" data-pe="' + esc(p.id) + '">Editar</button> <button class="btn peq perigo" data-px="' + esc(p.id) + '">Excluir</button>') + '<small>' + esc(p.descricao || Object.keys(SECOES).map(k => SECOES[k] + ': ' + NIVEIS_SEC[p.secoes[k]]).join(' · ')) + '</small></li>').join('') + '</ul>';
   $$('#a-perfis [data-pe]').forEach(b => b.onclick = () => modalPerfil(ADM.perfis.find(p => p.id === b.dataset.pe)));
   $$('#a-perfis [data-px]').forEach(b => b.onclick = () => confirmar('Excluir perfil', 'Excluir este perfil? (só é possível se nenhum usuário o usar)', 'Excluir', async () => { try { const r = await api('profile_delete', { id: b.dataset.px }); ADM.perfis = r.perfis; desenharPerfis(); } catch (e) { aviso(e.message, 'erro'); return false; } }, true));
@@ -1663,9 +1759,10 @@ function modalPerfil(p) {
     });
 }
 async function carregarAcessos() {
-  if (S.modo === 'demo') return;
+  if (S.modo === 'demo' || !$('#a-acessos')) return;
   try {
     const r = await api('access_log', { limite: 200 });
+    if (!$('#a-acessos')) return;
     $('#a-acessos').innerHTML = r.acessos.length ? '<div class="tab-wrap" style="box-shadow:none;max-height:420px"><table class="t"><thead><tr><th>Data</th><th>Evento</th><th>Usuário</th><th>Detalhe</th><th>Feito por</th></tr></thead><tbody>' + r.acessos.map(a => '<tr><td class="sub" style="white-space:nowrap">' + fmtData(a.data) + '</td><td>' + esc(a.evento) + '</td><td>' + esc(a.nome || a.login) + '</td><td class="sub">' + esc(a.detalhe) + '</td><td class="sub">' + esc(a.autor) + '</td></tr>').join('') + '</tbody></table></div>' : '<div class="vazio">Sem registros.</div>';
   } catch (e) { if (!tratarErroSessao(e)) $('#a-acessos').innerHTML = '<div class="msg erro">' + esc(e.message) + '</div>'; }
 }
@@ -1741,7 +1838,7 @@ function montarMapaMT(svg, dica, palco, unidades, op) {
   const d = 'M' + MT_CONTORNO.map(([a, b]) => X(a).toFixed(1) + ' ' + Y(b).toFixed(1)).join('L') + 'Z';
   const pts = pontosMunicipios(unidades).map(p => Object.assign(p, { x: X(MT_CIDADES[p.c][0]), y: Y(MT_CIDADES[p.c][1]) }));
   const cap = { x: X(-56.1), y: Y(-15.6) };
-  svg.innerHTML = '<defs><linearGradient id="g-uf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#16385f"/><stop offset="1" stop-color="#0b1f38"/></linearGradient></defs>' +
+  svg.innerHTML = '<defs><linearGradient id="g-uf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#13263a"/><stop offset="1" stop-color="#0a1520"/></linearGradient></defs>' +
     '<path class="uf" d="' + d + '"/>' +
     pts.map(p => '<line class="rede" x1="' + cap.x + '" y1="' + cap.y + '" x2="' + p.x.toFixed(1) + '" y2="' + p.y.toFixed(1) + '"/>').join('') +
     '<path class="uf-borda" d="' + d + '"/>' +
