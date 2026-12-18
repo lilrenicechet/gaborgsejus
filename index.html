@@ -544,7 +544,7 @@ body.apresentando{overflow:hidden}
 .ap-top{display:grid;grid-template-columns:1fr 1fr;gap:12px 3vw}
 .ap-top div{border-bottom:1px solid rgba(103,232,249,.15);padding:8px 0}
 .ap-top b{display:block;color:#fff;font-size:clamp(15px,1.4vw,21px)}.ap-top span{color:#8fa9bd;font-size:13px}
-.ap-mapa-g svg{width:100%;height:auto;max-height:72vh;overflow:visible}
+.ap-mapa-g>svg{width:100%;height:auto;max-height:72vh;overflow:visible}
 #ap-mapa-t .uf{fill:rgba(34,211,238,.07);stroke:rgba(103,232,249,.5);filter:none}#ap-mapa-t .rede{stroke:#22d3ee;opacity:.25}
 .ap-dga{display:grid;grid-template-columns:repeat(10,1fr);gap:1.4vw;align-items:end;height:42vh;max-width:1300px}
 .ap-col{display:flex;flex-direction:column;align-items:center;height:100%;justify-content:flex-end;gap:6px}
@@ -576,6 +576,62 @@ body.apresentando{overflow:hidden}
 .ap-bts button:hover{background:rgba(34,211,238,.15);color:#fff}
 .ap-tempo{position:absolute;left:0;right:0;top:-1px;height:2px}.ap-tempo i{display:block;height:100%;width:0;background:#22d3ee}
 @media (max-width:820px){.ap-area,.ap-terr,.ap-chefias{grid-template-columns:1fr}.ap-dga{gap:4px}.ap-marca{display:none}.ap-pontos{display:none}.ap-rod{justify-content:flex-end}.ap-slide{padding:5vh 6vw 3vh;overflow:auto;justify-content:flex-start}.capa .ap-mapa{opacity:.3;width:120vw}.ap-anel-n{position:static;width:auto;text-align:left}}
+
+/* ===================== MAPA SATÉLITE ===================== */
+.geo-tela{background:#05090f}
+.geo-tela .org-flut{z-index:900}
+.geo-tela .org-busca .res{z-index:901}
+.geo-mapa{position:absolute;inset:0;background:#05090f}
+.geo-mapa .carregando{color:#9fb6c9;height:100%}
+.leaflet-container{font-family:Inter,system-ui,sans-serif;background:#05090f}
+.geo-borda{animation:geoTraco 30s linear infinite;filter:drop-shadow(0 0 4px rgba(34,211,238,.9))}
+@keyframes geoTraco{to{stroke-dashoffset:-600}}
+.geo-brilho{filter:blur(3px)}
+.geo-linha{stroke-dasharray:4 7;animation:geoTraco 14s linear infinite reverse;transition:opacity .3s}
+.sem-linhas .geo-linha{opacity:0}
+.geo-pino{display:flex;align-items:center;justify-content:center;animation:geoPop .5s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes geoPop{from{transform:scale(0);opacity:0}}
+.geo-pino b{position:relative;z-index:2;min-width:24px;height:24px;padding:0 6px;border-radius:99px;background:#0e7490;border:2px solid #22d3ee;color:#fff;font:800 11.5px/20px Inter,system-ui;text-align:center;box-shadow:0 4px 14px rgba(0,0,0,.5)}
+.geo-pino.se b{background:#0f172a;border-color:#fff}.geo-pino.nuc b{background:#312e81;border-color:#a5b4fc}.geo-pino.out b{background:#78350f;border-color:#fbbf24}
+.geo-pino .pulso{position:absolute;inset:0;border-radius:50%;background:rgba(34,211,238,.45);animation:geoPulso 2.4s ease-out infinite}
+.geo-pino.se .pulso{background:rgba(255,255,255,.4)}
+@keyframes geoPulso{0%{transform:scale(.5);opacity:.9}100%{transform:scale(2.2);opacity:0}}
+.geo-pino:hover b{background:#22d3ee;color:#05090f}
+.geo-un{animation:geoPop .4s cubic-bezier(.3,1.6,.5,1) both}
+.geo-un i{display:block;width:16px;height:16px;border-radius:50%;background:#22d3ee;border:3px solid #05090f;box-shadow:0 0 0 2px #22d3ee,0 0 14px #22d3ee}
+.geo-un.se i{background:#fff;box-shadow:0 0 0 2px #fff,0 0 14px #fff}.geo-un.nuc i{background:#a5b4fc;box-shadow:0 0 0 2px #a5b4fc}.geo-un.out i{background:#fbbf24;box-shadow:0 0 0 2px #fbbf24}
+.leaflet-popup-content-wrapper{border-radius:14px;background:var(--sup);color:var(--txt);box-shadow:var(--sombra-g)}
+.leaflet-popup-tip{background:var(--sup)}
+.leaflet-popup-content{margin:14px 16px;min-width:230px}
+.geo-pop>b{display:block;font-size:15px}.geo-pop ul{list-style:none;margin:8px 0 0;padding:0;max-height:240px;overflow:auto}
+.geo-pop li{display:flex;gap:8px;padding:6px 0;border-top:1px solid var(--linha);font-size:12.5px}
+.geo-pop li i.b{width:9px;height:9px;border-radius:50%;flex:none;margin-top:4px;box-shadow:0 0 0 1px var(--linha2)}
+.geo-pop li a{font-weight:600;color:var(--marca2);text-decoration:none}.geo-pop small{display:block;color:var(--mut)}
+.leaflet-control-layers{border-radius:12px!important;border:1px solid var(--linha)!important;box-shadow:var(--sombra)!important;background:var(--sup)!important;color:var(--txt)}
+.leaflet-control-zoom a{background:var(--sup)!important;color:var(--txt2)!important;border-color:var(--linha)!important}
+.leaflet-control-attribution{font-size:10px;background:rgba(5,9,15,.6)!important;color:#9fb6c9!important}.leaflet-control-attribution a{color:#67e8f9!important}
+.leaflet-control-layers.leaflet-control{margin-top:74px}
+.geo-f i.b{width:10px;height:10px;border-radius:50%;display:inline-block;box-shadow:0 0 0 1px var(--linha2)}
+.geo-f:not(.on){opacity:.45}
+.geo-painel{position:absolute;left:16px;bottom:30px;top:76px;width:min(320px,calc(100% - 32px));background:color-mix(in srgb,var(--sup) 94%,transparent);backdrop-filter:blur(8px);border:1px solid var(--linha);border-radius:14px;box-shadow:var(--sombra-g);z-index:800;display:flex;flex-direction:column;overflow:hidden;animation:aparece .4s ease-out .3s both}
+.gp-cab{display:flex;gap:12px;align-items:center;padding:14px 14px 12px;border-bottom:1px solid var(--linha)}
+.gp-cab>i{width:36px;height:36px;border-radius:10px;background:var(--marca-bg);color:var(--marca);display:flex;align-items:center;justify-content:center;flex:none}
+.gp-cab div{flex:1;min-width:0}.gp-cab b{display:block;font-size:15px}.gp-cab span{font-size:12px;color:var(--mut)}
+.gp-lista,.gp-uns{overflow:auto;padding:6px}
+.gp-lista button{display:flex;justify-content:space-between;width:100%;border:0;background:none;padding:8px 10px;border-radius:8px;color:var(--txt);font-size:13px;text-align:left}
+.gp-lista button span{background:var(--sup3);border-radius:99px;padding:0 8px;font-weight:700;font-size:12px;color:var(--marca2)}
+.gp-lista button:hover,.gp-uns button:hover{background:var(--sup3)}
+.gp-uns button{display:block;width:100%;text-align:left;border:0;border-left:3px solid var(--cor);background:none;padding:9px 11px;margin-bottom:4px;border-radius:0 8px 8px 0;color:var(--txt)}
+.gp-uns b{display:block;font-size:13px}.gp-uns span{font-size:11.5px;color:var(--mut)}
+.geo-tour{position:absolute;left:50%;bottom:34px;transform:translateX(-50%);z-index:800;background:rgba(5,9,15,.85);backdrop-filter:blur(6px);border:1px solid rgba(103,232,249,.35);color:#fff;border-radius:14px;padding:12px 20px 14px;text-align:center;min-width:240px;overflow:hidden;animation:surge .3s ease-out}
+.geo-tour span{font-size:11px;color:#67e8f9;letter-spacing:.1em}.geo-tour b{display:block;font-size:20px;margin:2px 0}.geo-tour em{font-style:normal;font-size:12.5px;color:#9fb6c9}
+.geo-tour i{position:absolute;left:0;bottom:0;height:3px;background:#22d3ee;animation:geoBarra linear forwards}
+@keyframes geoBarra{from{width:0}to{width:100%}}
+.ap-geo{width:100%;height:68vh;border-radius:18px;overflow:hidden;border:1px solid rgba(103,232,249,.25);box-shadow:0 30px 80px -30px rgba(34,211,238,.35)}
+.ap-top div{transition:background .3s,border-color .3s,padding .3s}
+.ap-top div.on{background:rgba(34,211,238,.12);border-bottom-color:#22d3ee;padding-left:10px}
+.ap-top div.on b{color:#67e8f9}
+@media (max-width:820px){.geo-painel{top:auto;height:38vh;bottom:8px}.leaflet-control-layers.leaflet-control{margin-top:120px}.geo-tour{bottom:calc(38vh + 20px)}}
 </style>
 </head>
 <body>
@@ -995,7 +1051,7 @@ const TELAS = [
   { id: 'chefias', nome: 'Chefias', ico: 'user-tie', grupo: 'Estrutura organizacional', ve: () => ve('chefias') },
   { id: 'dga', nome: 'Quadro de DGAs', ico: 'table-cells', grupo: 'Cargos e custos', ve: () => ve('dga') },
   { id: 'valores', nome: 'Valores DGA', ico: 'sack-dollar', grupo: 'Cargos e custos', ve: () => ve('valores') || ve('dga') },
-  { id: 'territorio', nome: 'Mapa de MT', ico: 'map-location-dot', grupo: 'Território e painéis', ve: () => true },
+  { id: 'territorio', nome: 'Mapa satélite', ico: 'satellite', grupo: 'Território e painéis', ve: () => true },
   { id: 'indicadores', nome: 'Indicadores', ico: 'chart-simple', grupo: 'Território e painéis', ve: () => true },
   { id: 'historico', nome: 'Histórico', ico: 'clock-rotate-left', grupo: 'Sistema', ve: () => ve('historico') },
   { id: 'admin', nome: 'Administração', ico: 'user-shield', grupo: 'Sistema', ve: () => P.admin() }
@@ -1061,6 +1117,8 @@ function irPara(t) {
 function renderTela(manter) {
   if (!S.dados) return;
   const pr = $('#principal'), y = pr.scrollTop;
+  if (typeof pararTour === 'function') pararTour();
+  if (GEO.mapa) { GEO.mapa.remove(); GEO.mapa = null; }
   ({ inicio: telaInicio, organograma: telaOrganograma, unidades: telaUnidades, dga: telaDga, chefias: telaChefias, valores: telaValores, territorio: telaTerritorio, indicadores: telaPainel, historico: telaHistorico, admin: telaAdmin })[S.tela]();
   pr.scrollTop = manter ? y : 0;
   contarPendencias();
@@ -1156,22 +1214,180 @@ function areasResumo() {
 const nomeArea = s => s.id === (S.idx.raiz || {}).id ? 'Gabinete do Secretário (unidades diretas)' : s.nome.replace('Gabinete do Secretário Adjunto', 'Secretaria Adjunta');
 
 /* ===================== MAPA DE MT (unidades por município) ===================== */
-function telaTerritorio() {
-  const pts = pontosMunicipios(S.dados.setores);
-  $('#tela').innerHTML = cabecalho('Mapa de Mato Grosso', 'Unidades prisionais, socioeducativas e núcleos da SEJUS por município (Administração Regionalizada e Desconcentrada)', '', 'map-location-dot') +
-    '<div class="grade" style="grid-template-columns:minmax(0,1.5fr) minmax(280px,1fr);align-items:start" id="t-grade"><div class="card" style="padding:0;overflow:hidden"><div class="mapa-cx" id="t-mapa" style="min-height:520px;display:flex;align-items:center;justify-content:center;padding:20px"><svg id="t-svg" style="max-width:720px"></svg><div class="l-dica" id="t-dica"></div></div></div>' +
-    '<div class="card"><h3>' + ic('location-dot') + 'Municípios <span class="dir sub">' + pts.length + ' com unidades</span></h3><div class="filtros"><input type="search" id="t-q" placeholder="Município ou unidade..."></div><div id="t-lista" style="max-height:560px;overflow:auto"></div></div></div>';
-  if (innerWidth < 1000) $('#t-grade').style.gridTemplateColumns = '1fr';
-  const lista = () => {
-    const t = norm($('#t-q').value).trim();
-    $('#t-lista').innerHTML = pts.filter(p => !t || tem(norm(p.c + ' ' + p.us.map(u => u.nome).join(' ')), t)).sort((a, b) => b.us.length - a.us.length || a.c.localeCompare(b.c)).map(p =>
-      '<div style="padding:10px 0;border-bottom:1px solid var(--linha)"><b>' + esc(p.c) + '</b> <span class="tag">' + p.us.length + '</span>' + p.us.map(u => '<div><a href="#" data-un="' + esc(u.id) + '" class="sub">' + esc(u.nome) + '</a></div>').join('') + '</div>').join('') || '<div class="vazio">Nada encontrado.</div>';
-    $$('#t-lista [data-un]').forEach(a => a.onclick = e => { e.preventDefault(); abrirUnidade(a.dataset.un); });
-  };
-  $('#t-q').oninput = lista; lista();
-  montarMapaMT($('#t-svg'), $('#t-dica'), $('#t-mapa'), S.dados.setores, { clique: p => { $('#t-q').value = p.c; lista(); } });
+/* ===================== MAPA GEORREFERENCIADO (Leaflet + satélite) =====================
+   Cada unidade fica na latitude/longitude própria (campos Latitude e Longitude da aba Setores) ou, se estiverem
+   vazios, ao redor da sede do município (coordenadas oficiais do IBGE). Camadas: satélite (Esri), ruas (OpenStreetMap)
+   e escuro (CARTO). */
+let LEAFLET = null;
+function carregarLeaflet() {
+  if (window.L && L.map) return Promise.resolve();
+  if (LEAFLET) return LEAFLET;
+  LEAFLET = new Promise((ok, erro) => {
+    const css = document.createElement('link'); css.rel = 'stylesheet'; css.href = 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css'; document.head.appendChild(css);
+    const js = document.createElement('script'); js.src = 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js';
+    js.onload = ok; js.onerror = () => { LEAFLET = null; erro(new Error('Não foi possível carregar o mapa (sem internet?).')); }; document.head.appendChild(js);
+  });
+  return LEAFLET;
 }
-function unidadesDoMunicipio(p) { location.hash = 'territorio'; setTimeout(() => { const q = $('#t-q'); if (q) { q.value = p.c; q.dispatchEvent(new Event('input')); } }, 60); }
+const CAT_GEO = { pen: { nome: 'Sistema penitenciário', cor: '#22d3ee' }, se: { nome: 'Sistema socioeducativo', cor: '#ffffff' }, nuc: { nome: 'Núcleos (inteligência e saúde)', cor: '#a5b4fc' }, out: { nome: 'Outras unidades', cor: '#fbbf24' } };
+function categoriaGeo(s) { return /Socioeducativ|Semiliberdade/.test(s.nome) ? 'se' : s.tipo === 'Núcleo' ? 'nuc' : /Regionalizada/.test(s.nivel || '') ? 'pen' : 'out'; }
+// unidades com lugar no mapa: as que têm coordenadas próprias e as diretorias e núcleos do interior
+function unidadesGeo() {
+  const porCid = new Map(), lista = [];
+  S.dados.setores.filter(s => s.status !== 'Extinto').forEach(s => {
+    const lat = num(s.latitude), lon = num(s.longitude), proprio = lat && lon && Math.abs(lat) < 90 && Math.abs(lon) < 180;
+    if (!proprio && !(/Regionalizada/.test(s.nivel || '') && /^(Diretoria|Núcleo)/.test(s.nome)) && !(s.municipio && MT_CIDADES[s.municipio])) return;
+    const c = cidadeDe(s); if (!proprio && !c) return;
+    const u = { s, c: c || 'Local informado', cat: categoriaGeo(s), proprio, lat: proprio ? lat : MT_CIDADES[c][1], lon: proprio ? lon : MT_CIDADES[c][0] };
+    lista.push(u); if (!proprio) { if (!porCid.has(c)) porCid.set(c, []); porCid.get(c).push(u); }
+  });
+  // várias unidades na mesma sede: distribui num pequeno círculo (~700 m) para aparecerem separadas ao aproximar
+  porCid.forEach(l => { if (l.length < 2) return; l.forEach((u, k) => { const a = 2 * Math.PI * k / l.length; u.lat += 0.0065 * Math.sin(a); u.lon += 0.0065 * Math.cos(a) / 0.97; }); });
+  return lista;
+}
+const GEO = { mapa: null, filtros: new Set(['pen', 'se', 'nuc', 'out']), tour: null, camadaUn: null, camadaMun: null };
+function telaTerritorio() {
+  $('#tela').innerHTML = '<div class="org-tela geo-tela"><div id="geo" class="geo-mapa"><div class="carregando"><div class="giro"></div> Carregando o mapa de satélite...</div></div>' +
+    '<div class="org-flut"><div class="org-busca">' + ic('magnifying-glass') + '<input id="g-q" placeholder="Buscar município ou unidade" autocomplete="off"><div class="res oculto" id="g-res"></div></div>' +
+    '<div class="pilula" id="g-filtros">' + Object.keys(CAT_GEO).map(k => '<button class="btn fan peq geo-f on" data-cat="' + k + '"><i class="b" style="background:' + CAT_GEO[k].cor + '"></i><span>' + CAT_GEO[k].nome + '</span></button>').join('') + '</div>' +
+    '<div class="pilula"><button class="btn fan peq" id="g-tour" title="Percorrer os municípios">' + ic('play') + '<span>Tour</span></button><button class="btn fan peq" id="g-mt" title="Ver o estado inteiro">' + ic('expand') + '<span>MT inteiro</span></button><button class="btn fan peq" id="g-linhas" title="Ligações com Cuiabá">' + ic('diagram-project') + '</button></div></div>' +
+    '<div class="geo-painel" id="g-painel"></div><div class="geo-tour oculto" id="g-tour-cx"></div></div>';
+  carregarLeaflet().then(montarGeo).catch(e => { $('#geo').innerHTML = '<div class="vazio" style="padding-top:120px">' + esc(e.message) + '<br><br><button class="btn" id="g-svg">Ver o mapa simples</button></div>'; $('#g-svg').onclick = () => { $('#geo').innerHTML = '<div class="mapa-cx" style="height:100%"><svg id="g-svg-m" style="max-width:640px;max-height:80vh"></svg><div class="l-dica" id="g-dica"></div></div>'; montarMapaMT($('#g-svg-m'), $('#g-dica'), $('#geo .mapa-cx'), S.dados.setores); }; });
+}
+function camadasBase() {
+  const sat = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { maxZoom: 19, attribution: 'Imagens © Esri, Maxar, Earthstar Geographics' });
+  const rot = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}', { maxZoom: 19, opacity: .9 });
+  return {
+    'Satélite': L.layerGroup([sat, rot]),
+    'Ruas': L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '© colaboradores do OpenStreetMap' }),
+    'Escuro': L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', { maxZoom: 19, subdomains: 'abcd', attribution: '© OpenStreetMap · © CARTO' })
+  };
+}
+const MT_LATLNG = () => MT_CONTORNO.map(([lon, lat]) => [lat, lon]);
+function contornoMT(mapa, opc) {
+  const mt = MT_LATLNG();
+  // escurece o que fica fora de Mato Grosso
+  L.polygon([[[-89, -179], [-89, 179], [89, 179], [89, -179]], mt], { stroke: false, fillColor: '#05090f', fillOpacity: opc && opc.mascara != null ? opc.mascara : .5, interactive: false }).addTo(mapa);
+  L.polygon(mt, { color: '#22d3ee', weight: 6, opacity: .25, fill: false, interactive: false, className: 'geo-brilho' }).addTo(mapa);
+  L.polygon(mt, { color: '#67e8f9', weight: 2, fill: false, interactive: false, dashArray: '10 8', className: 'geo-borda' }).addTo(mapa);
+  return L.latLngBounds(mt);
+}
+function iconeMun(n, cat) { return L.divIcon({ className: 'geo-pino ' + cat, html: '<span class="pulso"></span><b>' + n + '</b>', iconSize: [30, 30], iconAnchor: [15, 15] }); }
+function iconeUn(cat) { return L.divIcon({ className: 'geo-un ' + cat, html: '<i></i>', iconSize: [16, 16], iconAnchor: [8, 8] }); }
+function popupGeo(c, us) {
+  return '<div class="geo-pop"><b>' + esc(c) + '</b><span class="sub">' + us.length + ' unidade(s)</span><ul>' +
+    us.map(u => { const ch = S.idx.chefiaPor.get(u.s.id) || {}; return '<li><i class="b" style="background:' + CAT_GEO[u.cat].cor + '"></i><div><a href="#" data-un="' + esc(u.s.id) + '">' + esc(u.s.nome) + '</a>' + (ch.titular ? '<small>' + ic('user-tie') + ' ' + esc(ch.titular) + '</small>' : '') + '</div></li>'; }).join('') + '</ul></div>';
+}
+function montarGeo() {
+  if (!$('#geo')) return;
+  if (GEO.mapa) { GEO.mapa.remove(); GEO.mapa = null; }
+  $('#geo').innerHTML = '';
+  const mapa = GEO.mapa = L.map('geo', { zoomControl: false, zoomSnap: .25, worldCopyJump: true }).setView([-14.2, -53], 4);
+  mapa.attributionControl.setPrefix('<a href="https://leafletjs.com" target="_blank" rel="noopener">Leaflet</a>');
+  const bases = camadasBase(); bases[LS.get('geo-base') || 'Satélite'].addTo(mapa);
+  mapa.on('baselayerchange', e => LS.set('geo-base', e.name));
+  L.control.zoom({ position: 'bottomright' }).addTo(mapa);
+  L.control.scale({ position: 'bottomleft', imperial: false }).addTo(mapa);
+  const linhas = L.layerGroup();
+  L.control.layers(bases, { 'Ligações com Cuiabá': linhas }, { position: 'topright' }).addTo(mapa);
+  const limites = contornoMT(mapa);
+  const us = unidadesGeo(), cuiaba = [MT_CIDADES['Cuiabá'][1], MT_CIDADES['Cuiabá'][0]];
+  const porCid = new Map(); us.forEach(u => { if (!porCid.has(u.c)) porCid.set(u.c, []); porCid.get(u.c).push(u); });
+  GEO.mun = [...porCid.entries()].map(([c, l]) => ({ c, l, lat: MT_CIDADES[c] ? MT_CIDADES[c][1] : l[0].lat, lon: MT_CIDADES[c] ? MT_CIDADES[c][0] : l[0].lon })).sort((a, b) => b.l.length - a.l.length);
+  GEO.mun.forEach(m => L.polyline([cuiaba, [m.lat, m.lon]], { color: '#22d3ee', weight: 1.4, opacity: .7, className: 'geo-linha', interactive: false }).addTo(linhas));
+  GEO.camadaMun = L.layerGroup().addTo(mapa); GEO.camadaUn = L.layerGroup();
+  const desenhar = () => {
+    GEO.camadaMun.clearLayers(); GEO.camadaUn.clearLayers();
+    GEO.mun.forEach((m, k) => {
+      const vis = m.l.filter(u => GEO.filtros.has(u.cat)); if (!vis.length) return;
+      const cat = vis.some(u => u.cat === 'pen') ? 'pen' : vis[0].cat;
+      const mk = L.marker([m.lat, m.lon], { icon: iconeMun(vis.length, cat), riseOnHover: true, title: m.c }).bindPopup(popupGeo(m.c, vis), { maxWidth: 340 });
+      mk.on('add', () => { const el = mk.getElement(); if (el) el.style.animationDelay = (k * 0.035).toFixed(2) + 's'; });
+      GEO.camadaMun.addLayer(mk);
+      vis.forEach(u => GEO.camadaUn.addLayer(L.marker([u.lat, u.lon], { icon: iconeUn(u.cat), title: u.s.nome }).bindPopup(popupGeo(u.c, [u]), { maxWidth: 340 }).bindTooltip(esc(u.s.nome), { direction: 'top', offset: [0, -8] })));
+    });
+    trocarNivel();
+  };
+  // longe: um marcador por município; perto: cada unidade no seu lugar
+  const trocarNivel = () => { const z = mapa.getZoom(), perto = z >= 12; const el = mapa.getPane('overlayPane'); if (el) el.classList.toggle('sem-linhas', z >= 9); if (perto) { mapa.removeLayer(GEO.camadaMun); GEO.camadaUn.addTo(mapa); } else { mapa.removeLayer(GEO.camadaUn); GEO.camadaMun.addTo(mapa); } };
+  mapa.on('zoomend', trocarNivel);
+  mapa.on('popupopen', e => { $$('[data-un]', e.popup.getElement()).forEach(a => a.onclick = ev => { ev.preventDefault(); abrirUnidade(a.dataset.un); }); });
+  // entrada animada: do Brasil até Mato Grosso
+  setTimeout(() => mapa.invalidateSize(), 50);
+  setTimeout(() => { mapa.flyToBounds(limites, { padding: [30, 30], duration: SEM_MOV ? 0 : 2.2 }); }, 250);
+  mapa.once('moveend', () => { desenhar(); if (LS.get('geo-linhas') !== 'nao') linhas.addTo(mapa); });
+  GEO.limites = limites; GEO.linhas = linhas;
+  painelGeo(null);
+  // filtros por categoria
+  $$('#g-filtros .geo-f').forEach(b => b.onclick = () => { const k = b.dataset.cat; GEO.filtros.has(k) ? GEO.filtros.delete(k) : GEO.filtros.add(k); b.classList.toggle('on', GEO.filtros.has(k)); desenhar(); });
+  $('#g-mt').onclick = () => { pararTour(); mapa.flyToBounds(limites, { padding: [30, 30], duration: 1.4 }); };
+  $('#g-linhas').onclick = () => { if (mapa.hasLayer(linhas)) { mapa.removeLayer(linhas); LS.set('geo-linhas', 'nao'); } else { linhas.addTo(mapa); LS.set('geo-linhas', 'sim'); } };
+  $('#g-tour').onclick = () => GEO.tour ? pararTour() : iniciarTour();
+  // busca de municípios e unidades
+  const q = $('#g-q'), res = $('#g-res'); let achados = [], foco = 0;
+  const sugerir = () => {
+    const t = norm(q.value).trim(); if (!t) { res.classList.add('oculto'); return; }
+    achados = GEO.mun.filter(m => tem(norm(m.c), t)).map(m => ({ k: 'm', m, nome: m.c, sub: m.l.length + ' unidade(s)' }))
+      .concat(us.filter(u => tem(norm(u.s.nome + ' ' + u.c), t)).slice(0, 12).map(u => ({ k: 'u', u, nome: u.s.nome, sub: u.c })));
+    foco = Math.min(foco, Math.max(0, achados.length - 1));
+    res.innerHTML = achados.map((a, i) => '<button data-i="' + i + '"' + (i === foco ? ' class="foco"' : '') + '>' + ic(a.k === 'm' ? 'city' : 'building-columns') + ' ' + esc(a.nome) + '<small>' + esc(a.sub) + '</small></button>').join('') || '<div class="sub" style="padding:10px">Nada encontrado.</div>';
+    res.classList.remove('oculto'); $$('#g-res button').forEach(b => b.onmousedown = e => { e.preventDefault(); ir(achados[+b.dataset.i]); });
+  };
+  const ir = a => { if (!a) return; res.classList.add('oculto'); q.value = a.nome; pararTour(); if (a.k === 'm') focarMunicipio(a.m); else focarUnidade(a.u.s.id); };
+  q.oninput = () => { foco = 0; sugerir(); };
+  q.onkeydown = e => { if (e.key === 'ArrowDown') { foco++; sugerir(); e.preventDefault(); } if (e.key === 'ArrowUp') { foco = Math.max(0, foco - 1); sugerir(); e.preventDefault(); } if (e.key === 'Enter') ir(achados[foco]); };
+  q.onblur = () => setTimeout(() => res.classList.add('oculto'), 150);
+  if (GEO.cidPendente) { const c = GEO.cidPendente; GEO.cidPendente = null; mapa.once('moveend', () => setTimeout(() => focarMunicipio(GEO.mun.find(m => m.c === c)), 300)); }
+  if (GEO.focoPendente) { const id = GEO.focoPendente; GEO.focoPendente = null; mapa.once('moveend', () => setTimeout(() => focarUnidade(id), 300)); }
+}
+function painelGeo(m) {
+  const p = $('#g-painel'); if (!p) return;
+  if (!m) {
+    const tot = GEO.mun ? GEO.mun.reduce((t, x) => t + x.l.length, 0) : 0;
+    p.innerHTML = '<div class="gp-cab">' + ic('map-location-dot') + '<div><b>Mato Grosso</b><span>' + (GEO.mun || []).length + ' municípios · ' + tot + ' unidades no mapa</span></div></div><div class="gp-lista">' +
+      (GEO.mun || []).map((x, k) => '<button data-m="' + k + '"><b>' + esc(x.c) + '</b><span>' + x.l.length + '</span></button>').join('') + '</div>';
+    $$('#g-painel [data-m]').forEach(b => b.onclick = () => { pararTour(); focarMunicipio(GEO.mun[+b.dataset.m]); });
+    return;
+  }
+  p.innerHTML = '<div class="gp-cab">' + ic('city') + '<div><b>' + esc(m.c) + '</b><span>' + m.l.length + ' unidade(s) · ' + (m.l[0].proprio ? 'coordenadas próprias' : 'sede do município (IBGE)') + '</span></div><button class="btn fan peq ic" id="gp-x" title="Voltar à lista">' + ic('xmark') + '</button></div><div class="gp-uns">' +
+    m.l.map(u => { const r = resumoUnidade(u.s.id), ch = S.idx.chefiaPor.get(u.s.id) || {}; return '<button data-un="' + esc(u.s.id) + '" style="--cor:' + (u.cat === 'se' ? '#94a3b8' : CAT_GEO[u.cat].cor) + '"><b>' + esc(u.s.nome) + '</b><span>' + esc(CAT_GEO[u.cat].nome) + (r.c + r.f ? ' · ' + (r.c + r.f) + ' DGAs' : '') + (ch.titular ? ' · ' + esc(ch.titular) : '') + '</span></button>'; }).join('') + '</div>';
+  $('#gp-x').onclick = () => painelGeo(null);
+  $$('#g-painel [data-un]').forEach(b => { b.onclick = () => abrirUnidade(b.dataset.un); b.onmouseenter = () => { const u = m.l.find(x => x.s.id === b.dataset.un); if (u && GEO.mapa.getZoom() >= 12) GEO.mapa.panTo([u.lat, u.lon]); }; });
+}
+function focarMunicipio(m, dur) {
+  if (!GEO.mapa || !m) return;
+  painelGeo(m);
+  GEO.mapa.flyTo([m.lat, m.lon], m.l.length > 1 ? 14.5 : 13.5, { duration: SEM_MOV ? 0 : (dur || 2) });
+}
+function focarUnidade(id) {
+  if (!GEO.mapa) { GEO.focoPendente = id; return; }
+  const m = (GEO.mun || []).find(x => x.l.some(u => u.s.id === id)); if (!m) return aviso('Esta unidade não tem localização no mapa. Informe a latitude e a longitude na ficha dela.');
+  const u = m.l.find(x => x.s.id === id); painelGeo(m);
+  GEO.mapa.flyTo([u.lat, u.lon], 16, { duration: SEM_MOV ? 0 : 2 });
+  GEO.mapa.once('moveend', () => GEO.camadaUn.eachLayer(l => { const p = l.getLatLng(); if (Math.abs(p.lat - u.lat) < 1e-7 && Math.abs(p.lng - u.lon) < 1e-7) l.openPopup(); }));
+}
+// tour: o mapa voa de município em município, do que tem mais unidades para o que tem menos
+function iniciarTour() {
+  if (!GEO.mun || !GEO.mun.length) return;
+  let k = 0; GEO.tour = true; $('#g-tour').innerHTML = ic('stop') + '<span>Parar</span>'; $('#g-tour').classList.add('pri');
+  const cx = $('#g-tour-cx'); cx.classList.remove('oculto');
+  const passo = () => {
+    if (!GEO.tour || !$('#geo')) return;
+    const m = GEO.mun[k % GEO.mun.length];
+    cx.innerHTML = '<span>' + (k % GEO.mun.length + 1) + ' / ' + GEO.mun.length + '</span><b>' + esc(m.c) + '</b><em>' + m.l.length + ' unidade(s)</em><i style="animation-duration:6.5s"></i>';
+    GEO.mapa.flyTo([m.lat, m.lon], 13.5, { duration: SEM_MOV ? 0 : 3.2 }); painelGeo(m);
+    k++; GEO.tourT = setTimeout(passo, 6500);
+  };
+  passo();
+}
+function pararTour() {
+  GEO.tour = null; clearTimeout(GEO.tourT);
+  const b = $('#g-tour'); if (b) { b.innerHTML = ic('play') + '<span>Tour</span>'; b.classList.remove('pri'); }
+  const cx = $('#g-tour-cx'); if (cx) cx.classList.add('oculto');
+}
+
+function unidadesDoMunicipio(p) { GEO.cidPendente = p.c; location.hash = 'territorio'; }
+function verNoMapa(id) { fecharCamada(); GEO.focoPendente = id; if (S.tela === 'territorio' && GEO.mapa) { GEO.focoPendente = null; focarUnidade(id); } else location.hash = 'territorio'; }
 
 
 /* ===================== ANIMAÇÕES ===================== */
@@ -1222,6 +1438,7 @@ function abrirApresentacao(inicio) {
   mostrarSlide(1);
 }
 function fecharApresentacao() {
+  if (AP.mapa) { clearTimeout(AP.mapaT); AP.mapa.remove(); AP.mapa = null; }
   clearTimeout(AP.timer); AP.auto = false;
   document.removeEventListener('keydown', teclaApres, true);
   if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
@@ -1248,6 +1465,7 @@ function agendar() {
 }
 function irSlide(n) { if (n < 0 || n >= AP.slides.length || n === AP.i) return; const dir = n > AP.i ? 1 : -1; AP.i = n; mostrarSlide(dir); }
 function mostrarSlide(dir) {
+  if (AP.mapa) { clearTimeout(AP.mapaT); AP.mapa.remove(); AP.mapa = null; }
   const sl = AP.slides[AP.i], palco = $('#ap-palco');
   const velho = palco.querySelector('.ap-slide'); if (velho) { velho.classList.add(dir > 0 ? 'sai' : 'sai-v'); setTimeout(() => velho.remove(), 450); }
   const novo = document.createElement('section'); novo.className = 'ap-slide ' + (dir > 0 ? 'entra' : 'entra-v') + ' ' + (sl.classe || '');
@@ -1258,6 +1476,34 @@ function mostrarSlide(dir) {
   $('#ap-cont').textContent = (AP.i + 1) + ' / ' + AP.slides.length;
   $$('#ap-pontos button').forEach((b, i) => { b.classList.toggle('on', i === AP.i); b.classList.toggle('feito', i < AP.i); });
   agendar();
+}
+// mapa de satélite do slide Território: entra pelo estado inteiro e voa pelos principais municípios
+function mapaApres(el, pts) {
+  const box = $('#ap-geo', el); if (!box) return;
+  const mapa = AP.mapa = L.map(box, { zoomControl: false, attributionControl: true, dragging: false, scrollWheelZoom: false, doubleClickZoom: false, boxZoom: false, keyboard: false, touchZoom: false, zoomSnap: .25 }).setView([-13, -55.5], 5);
+  mapa.attributionControl.setPrefix(false);
+  camadasBase()['Satélite'].addTo(mapa);
+  const lim = contornoMT(mapa, { mascara: .62 });
+  const cuiaba = [MT_CIDADES['Cuiabá'][1], MT_CIDADES['Cuiabá'][0]];
+  pts.forEach((p, k) => {
+    const ll = [MT_CIDADES[p.c][1], MT_CIDADES[p.c][0]];
+    L.polyline([cuiaba, ll], { color: '#22d3ee', weight: 1.2, opacity: .65, className: 'geo-linha', interactive: false }).addTo(mapa);
+    const mk = L.marker(ll, { icon: iconeMun(p.dir.length || p.us.length, p.pe || !p.se ? 'pen' : 'se'), interactive: false }).addTo(mapa);
+    const e = mk.getElement(); if (e) e.style.animationDelay = (0.6 + k * 0.04).toFixed(2) + 's';
+  });
+  setTimeout(() => mapa.invalidateSize(), 30);
+  mapa.fitBounds(lim, { padding: [10, 10] });
+  if (SEM_MOV) return;
+  const top = pts.slice(0, 8); let k = 0;
+  const passo = () => {
+    if (AP.mapa !== mapa) return;
+    $$('.ap-top [data-c]', el).forEach(x => x.classList.remove('on'));
+    if (k === top.length) { mapa.flyToBounds(lim, { padding: [10, 10], duration: 2.4 }); k = 0; AP.mapaT = setTimeout(passo, 4200); return; }
+    const p = top[k++], it = $('.ap-top [data-c="' + p.c.replace(/"/g, '') + '"]', el); if (it) it.classList.add('on');
+    mapa.flyTo([MT_CIDADES[p.c][1], MT_CIDADES[p.c][0]], 12.5, { duration: 2.6 });
+    AP.mapaT = setTimeout(passo, 4600);
+  };
+  AP.mapaT = setTimeout(passo, 2600);
 }
 function contarAp(raiz) {
   $$('[data-n]', raiz).forEach(el => {
@@ -1322,8 +1568,8 @@ function montarSlides() {
   // 6. território
   const pts = pontosMunicipios(d.setores).sort((a, b) => b.us.length - a.us.length);
   L.push({ titulo: 'Território', classe: 'terr', html: '<div class="ap-terr"><div><div class="ap-k" data-d=".05">Presença no estado</div><h2 data-d=".15">' + apN(pts.length, '', 0.3) + ' municípios com unidades da SEJUS</h2><div class="ap-top">' +
-    pts.slice(0, 8).map((p, k) => '<div data-d="' + (0.4 + k * 0.08).toFixed(2) + '"><b>' + esc(p.c) + '</b><span>' + p.dir.length + ' unidade(s) · ' + p.us.length + ' setores</span></div>').join('') + '</div></div><div class="ap-mapa-g"><svg id="ap-mapa-t"></svg></div></div>',
-    depois: el => montarMapaMT($('#ap-mapa-t', el), null, null, d.setores) });
+    pts.slice(0, 8).map((p, k) => '<div data-c="' + esc(p.c) + '" data-d="' + (0.4 + k * 0.08).toFixed(2) + '"><b>' + esc(p.c) + '</b><span>' + p.dir.length + ' unidade(s) · ' + p.us.length + ' setores</span></div>').join('') + '</div></div><div class="ap-mapa-g"><div class="ap-geo" id="ap-geo"></div><svg id="ap-mapa-t" class="oculto"></svg></div></div>',
+    depois: el => carregarLeaflet().then(() => mapaApres(el, pts)).catch(() => { $('#ap-geo', el).remove(); $('#ap-mapa-t', el).classList.remove('oculto'); montarMapaMT($('#ap-mapa-t', el), null, null, d.setores); }) });
   // 7. quadro de DGAs
   const maxS = Math.max(...SIMBOLOS.map(k => tot[k].c + tot[k].f));
   L.push({ titulo: 'Quadro de DGAs', html: '<div class="ap-k" data-d=".05">Cargos em comissão e funções de confiança</div><h2 data-d=".15">' + apN(c, '', .3) + ' cargos e ' + apN(f, '', .3) + ' funções</h2>' +
@@ -1644,17 +1890,21 @@ function gavDados(s) {
     campo('d-pai', 'Unidade superior (vínculo hierárquico)', s.paiId, { ops: sup, vazio: '— nenhuma (raiz) —', larga: true, ro: !pode }) +
     campo('d-grupo', 'Grupo / regional', s.grupo, { lista: 'd-grupos', ro: !pode }) + '<datalist id="d-grupos">' + grupos.map(g => '<option value="' + esc(g) + '">').join('') + '</datalist>' +
     campo('d-ordem', 'Ordem entre as irmãs', s.ordem, { tipo: 'number', ro: !pode }) +
-    campo('d-status', 'Situação', s.status || 'Ativo', { ops: SITUACOES, ro: !pode }) + campo('d-municipio', 'Município', s.municipio, { ro: !pode }) +
+    campo('d-status', 'Situação', s.status || 'Ativo', { ops: SITUACOES, ro: !pode }) + campo('d-municipio', 'Município', s.municipio, { ro: !pode, lista: 'd-municipios' }) + '<datalist id="d-municipios">' + Object.keys(MT_CIDADES).filter(c => c !== 'Palmeiras').map(c => '<option value="' + esc(c) + '">').join('') + '</datalist>' +
+    campo('d-lat', 'Latitude (ex.: -15,6014)', s.latitude, { ro: !pode }) + campo('d-lon', 'Longitude (ex.: -56,0979)', s.longitude, { ro: !pode }) +
+    '<p class="sub larga" style="margin:-6px 0 12px">' + ic('location-dot') + ' Coordenadas do endereço da unidade (no Google Maps: clique com o botão direito no local e copie os números). Em branco, a unidade aparece na sede do município.</p>' +
     campo('d-resp', 'Responsável (contato administrativo)', s.responsavel, { ro: !pode }) + campo('d-contato', 'Contato', s.contato, { ro: !pode }) +
     campo('d-comp', 'Competências', s.competencias, { area: true, larga: true, ro: !pode }) + campo('d-obs', 'Observação', s.observacao, { area: true, larga: true, ro: !pode }) +
     '</div><p class="sub">ID ' + esc(s.id) + (s.atualizadoEm ? ' · atualizado em ' + fmtData(s.atualizadoEm) + ' por ' + esc(s.atualizadoPor) : '') + '</p>';
   $('#g-rod').innerHTML = (P.estruturaExcluir() ? '<button class="btn perigo" id="d-exc">Excluir unidade</button><span style="flex:1"></span>' : '') +
-    '<button class="btn" id="d-org">Ver no organograma</button>' + (pode ? '<button class="btn pri" id="d-salvar">Salvar dados</button>' : '');
+    '<button class="btn" id="d-mapa">' + ic('satellite') + 'Ver no mapa</button><button class="btn" id="d-org">' + ic('sitemap') + 'Ver no organograma</button>' + (pode ? '<button class="btn pri" id="d-salvar">Salvar dados</button>' : '');
+  $('#d-mapa').onclick = () => verNoMapa(s.id);
   $('#d-org').onclick = () => { fecharCamada(); ORG.busca = s.nome; location.hash = 'organograma'; if (S.tela === 'organograma') localizarOrg(s.nome); else setTimeout(() => localizarOrg(s.nome), 30); };
   if ($('#d-salvar')) $('#d-salvar').onclick = async () => {
-    const novo = { nome: $('#d-nome').value.trim(), sigla: $('#d-sigla').value.trim(), item: $('#d-item').value.trim(), tipo: $('#d-tipo').value, nivel: $('#d-nivel').value, paiId: $('#d-pai').value, grupo: $('#d-grupo').value.trim(), ordem: $('#d-ordem').value, status: $('#d-status').value, municipio: $('#d-municipio').value.trim(), responsavel: $('#d-resp').value.trim(), contato: $('#d-contato').value.trim(), competencias: $('#d-comp').value.trim(), observacao: $('#d-obs').value.trim() };
+    const novo = { nome: $('#d-nome').value.trim(), sigla: $('#d-sigla').value.trim(), item: $('#d-item').value.trim(), tipo: $('#d-tipo').value, nivel: $('#d-nivel').value, paiId: $('#d-pai').value, grupo: $('#d-grupo').value.trim(), ordem: $('#d-ordem').value, status: $('#d-status').value, municipio: $('#d-municipio').value.trim(), latitude: $('#d-lat').value.trim().replace(',', '.'), longitude: $('#d-lon').value.trim().replace(',', '.'), responsavel: $('#d-resp').value.trim(), contato: $('#d-contato').value.trim(), competencias: $('#d-comp').value.trim(), observacao: $('#d-obs').value.trim() };
     if (!novo.nome) return aviso('Informe o nome da unidade.', 'erro');
-    const rot = { nome: 'nome', sigla: 'sigla', item: 'item', tipo: 'tipo', nivel: 'nível', paiId: 'unidade superior', grupo: 'grupo', ordem: 'ordem', status: 'situação', municipio: 'município', responsavel: 'responsável', contato: 'contato', competencias: 'competências', observacao: 'observação' };
+    if ((novo.latitude || novo.longitude) && !(Math.abs(num(novo.latitude)) <= 90 && Math.abs(num(novo.longitude)) <= 180 && num(novo.latitude) && num(novo.longitude))) return aviso('Latitude e longitude inválidas. Use números como -15.6014 e -56.0979.', 'erro');
+    const rot = { nome: 'nome', sigla: 'sigla', item: 'item', tipo: 'tipo', nivel: 'nível', paiId: 'unidade superior', grupo: 'grupo', ordem: 'ordem', status: 'situação', municipio: 'município', latitude: 'latitude', longitude: 'longitude', responsavel: 'responsável', contato: 'contato', competencias: 'competências', observacao: 'observação' };
     const mud = Object.keys(novo).filter(k => String(novo[k] || '') !== String(s[k] || ''));
     if (!mud.length) return aviso('Nada mudou.');
     const rec = { id: s.id }; mud.forEach(k => rec[k] = novo[k]);
